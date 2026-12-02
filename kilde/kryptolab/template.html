@@ -273,7 +273,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
     </div>
     <div class="out" id="dhOut" style="margin-top:14px"></div>
   </div>
-  <div class="tip">Rollespill: Tre elever. Alice og Bob sier bare p, g, A og B høyt. «Eva» hører alt. Klarer Eva å finne den felles hemmeligheten? Hva om p hadde 600 sifre?</div>
+  <div class="tip">Rollespill for tre personer: Alice og Bob sier bare p, g, A og B høyt. «Eva» hører alt. Klarer Eva å finne den felles hemmeligheten? Hva om p hadde 600 sifre?</div>
 </section>
 
 <!-- RSA -->
@@ -300,7 +300,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
       <label style="margin-top:10px">Klartekst</label><div class="out" id="rDecOut"></div>
     </div>
   </div>
-  <div class="tip">Diskuter: Hva skjer hvis en tredje elev får tak i chifferteksten <i>og</i> den offentlige nøkkelen din? Hvorfor kan du trygt poste den offentlige nøkkelen i klassechatten?</div>
+  <div class="tip">Diskuter: Hva skjer hvis en tredje person får tak i chifferteksten <i>og</i> den offentlige nøkkelen din? Hvorfor kan du trygt poste den offentlige nøkkelen i en gruppechat?</div>
 </section>
 
 <!-- SIG -->
@@ -311,7 +311,7 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
     <div class="card" style="margin:0"><h2 style="margin-top:0">Signer</h2>
       <div class="btns" style="margin-top:0"><button class="btn ghost" id="sGen">Lag signeringsnøkler</button></div>
       <label style="margin-top:10px">Min offentlige nøkkel</label><textarea id="sPub" readonly style="min-height:60px"></textarea>
-      <label for="sMsg" style="margin-top:10px">Melding</label><textarea id="sMsg">Jeg, eleven, lover å gjøre leksene til fredag.</textarea>
+      <label for="sMsg" style="margin-top:10px">Melding</label><textarea id="sMsg">Møtet er flyttet til torsdag kl. 14.00 i rom 204.</textarea>
       <div class="btns"><button class="btn" id="sSign">Signer</button></div>
       <label style="margin-top:10px">Signatur</label><div class="out" id="sOut"></div>
     </div>
@@ -350,16 +350,16 @@ footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid va
   <div class="btns noprint" style="margin-bottom:10px"><button class="btn ghost" id="mReset">Nullstill fremgang</button></div>
   <div class="grid3" id="mList"></div>
   <div class="card" style="margin-top:18px">
-    <h2 style="margin-top:0">Bonus i par (sjekkes av læreren)</h2>
+    <h2 style="margin-top:0">Bonus i par</h2>
     <ol>
-      <li>Lag RSA-nøkler (modul 07). Bytt offentlige nøkler med partneren. Send hverandre et hemmelig ord. Vis læreren at dere klarte å dekryptere.</li>
+      <li>Lag RSA-nøkler (modul 07). Bytt offentlige nøkler med partneren. Send hverandre et hemmelig ord, og dekrypter partnerens ord.</li>
       <li>Signer en melding (modul 08) og send melding, signatur og offentlig nøkkel til partneren. Partneren endrer ett tegn i meldingen. Hva skjer når signaturen kontrolleres?</li>
       <li>Gjennomfør krypteringsleken fra NDLA med din egen substitusjonsnøkkel (modul 02).</li>
     </ol>
   </div>
 </section>
 
-<footer>Kryptolab bruker nettleserens innebygde kryptografi (Web Crypto API). Fremgangen lagres bare i denne nettleseren. Laget for undervisning i Vg1 IT og medieproduksjon.</footer>
+<footer>Kryptolab bruker nettleserens innebygde kryptografi (Web Crypto API). Fremgangen lagres bare i denne nettleseren. Del av ressurssiden Datasikkerhet for Vg1 IT og medieproduksjon.</footer>
 </main>
 </div>
 

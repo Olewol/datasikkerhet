@@ -31,13 +31,27 @@ html,body{background:#121316}
 #help ol{padding-left:20px}
 #help button{all:unset;cursor:pointer;background:#111;color:#fff;border-radius:10px;padding:9px 16px;font-weight:600;margin-top:8px}
 #msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(15,15,20,.92);color:#fff;font:14px/1.4 "Segoe UI",system-ui,Arial,sans-serif;padding:10px 16px;border-radius:10px;z-index:45;display:none;max-width:90vw}
-body.receiver #bar,body.receiver #msg{display:none!important}
+/* Notatpanel */
+#np{position:fixed;z-index:30;background:#fff;color:#16181d;font:16px/1.6 "Segoe UI",system-ui,Arial,sans-serif;display:none;flex-direction:column;box-shadow:0 0 24px rgba(0,0,0,.35)}
+#np header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #e3e5e8;font-weight:700}
+#np header span{flex:1}
+#np header button{all:unset;cursor:pointer;border:1px solid #c9cdd2;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+#np header button:focus-visible{outline:3px solid #2563eb}
+#np .txt{padding:14px 18px 24px;overflow:auto;overflow-wrap:anywhere}
+#np .txt p{margin:0 0 12px}
+#np .txt a{color:#1d4ed8}
+body.np-on #np{display:flex}
+@media (min-width:900px){#np{top:0;right:0;bottom:0;width:min(420px,34vw)}body.np-on .reveal{width:calc(100% - min(420px,34vw))!important}}
+@media (max-width:899px){#np{left:0;right:0;bottom:0;height:46vh;border-radius:14px 14px 0 0}body.np-on .reveal{height:54vh!important}}
+@media (prefers-color-scheme:dark){#np{background:#16181d;color:#eef0f3}#np header{border-color:#2b2f36}#np header button{border-color:#3a3f47}#np .txt a{color:#93c5fd}}
+body.receiver #bar,body.receiver #msg,body.receiver #np{display:none!important}
 @media print{#bar,#msg,#help{display:none!important}}
 </style>
 </head>
 <body>
 <nav id="bar" aria-label="Presentasjonsverktøy">
   <a href="../../">← Alle ressurser</a>
+  <button id="bRead" aria-pressed="false" title="Viser notatene til lysbildet ved siden av (tast N)">Notater</button>
   <button id="bNotes" title="Åpner presentatørvisning med notater i et eget vindu (tast S)">Presentatørvisning</button>
   <button id="bScreen" title="Viser presentasjonen i fullskjerm på den andre skjermen">Vis på skjerm 2</button>
   <button id="bFull" title="Fullskjerm (tast F)">Fullskjerm</button>
@@ -45,6 +59,7 @@ body.receiver #bar,body.receiver #msg{display:none!important}
   <button id="bHelp" aria-haspopup="dialog">Hjelp</button>
 </nav>
 <div id="msg" role="status" aria-live="polite"></div>
+<aside id="np" aria-label="Notater til lysbildet"><header><span id="npT">Notater</span><button id="npClose">Lukk</button></header><div class="txt" id="npTxt" tabindex="0"></div></aside>
 <div id="help" role="dialog" aria-modal="true" aria-labelledby="helpT"><div class="box">
   <h2 id="helpT">Slik presenterer du med to skjermer</h2>
   <ol>
@@ -54,6 +69,7 @@ body.receiver #bar,body.receiver #msg{display:none!important}
     <li>Styr presentasjonen fra notatvinduet på din skjerm. Begge vinduene følger hverandre.</li>
   </ol>
   <p><b>Taster:</b> <kbd>→</kbd>/<kbd>Mellomrom</kbd> neste · <kbd>←</kbd> forrige · <kbd>S</kbd> notater · <kbd>F</kbd> fullskjerm · <kbd>O</kbd> oversikt · <kbd>B</kbd> svart skjerm · <kbd>Esc</kbd> avslutt.</p>
+  <p><b>Notater:</b> Knappen <b>Notater</b> (eller <kbd>N</kbd>) viser notatene til hvert lysbilde ved siden av, slik at du kan lese presentasjonen på egen hånd.</p>
   <p>Lenker på lysbildene er klikkbare og åpnes i ny fane.</p>
   <button id="helpClose">Lukk</button>
 </div></div>
@@ -63,148 +79,159 @@ body.receiver #bar,body.receiver #msg{display:none!important}
   <img class="slide" src="lysbilder/01.jpg" alt="Skadelig programvare" width="1600" height="900" >
   
   <div class="sr">Skadelig programvare · Hva er malware, hvordan blir vi smittet – og hvordan beskytter vi oss? · DATASIKKERHET · VG1 IKM</div>
-  <aside class="notes"><p>Velkommen. Presentasjonen bruker tall fra Verizon Data Breach Investigations Report 2025 og norske eksempler (Hydro, Østre Toten, Bremanger-demningen). Statistikken bør byttes ut når nyere rapporter kommer – Verizon gir ut ny rapport hvert år.</p>
-<p>Åpningsspørsmål: «Hvem har hatt virus på PC-en eller mobilen – eller kjenner noen som har det?» La noen fortelle kort. Ofte handler historiene om piratkopierte spill, «gratis» programmer eller rare nettleserutvidelser – en fin inngang til smitteveiene senere.</p>
-<p>Malware = malicious software = skadelig programvare (NSM bruker også ordet «skadevare»).</p></aside>
+  <aside class="notes"><p>Denne presentasjonen handler om skadelig programvare: hva det er, hvordan det sprer seg, hvilke angrep som har rammet Norge, og hvilke vaner som beskytter deg. Tallene er hentet fra Verizon Data Breach Investigations Report 2025. Verizon gir ut en ny rapport hvert år, så tallene endrer seg.</p>
+<p>Et spørsmål å tenke på: Har du hatt virus på PC-en eller mobilen – eller kjenner du noen som har det? Ofte handler slike historier om piratkopierte spill, «gratis» programmer eller rare nettleserutvidelser. Det kommer vi tilbake til når det gjelder smitteveier.</p>
+<p>Malware = malicious software = skadelig programvare. NSM bruker også ordet «skadevare».</p></aside>
 </section>
 <section data-title="Kompetansemål og læringsutbytte">
   <img class="slide" src="lysbilder/02.jpg" alt="Kompetansemål og læringsutbytte" width="1600" height="900" >
   <a class="hot" href="https://www.udir.no/lk20/ikm01-01/kompetansemaal-og-vurdering/kv235" target="_blank" rel="noopener" style="left:80px;top:832px;width:1360px;height:48px" aria-label="Kilde: Udir – Læreplan i Vg1 informasjonsteknologi og medieproduksjon (IKM01-01) (åpnes i ny fane)" title="https://www.udir.no/lk20/ikm01-01/kompetansemaal-og-vurdering/kv235"></a>
-  <div class="sr">Kompetansemål og læringsutbytte · Kompetansemål – LK20, Vg1 IT og medieproduksjon Teknologiforståelse «utforske og beskrive digitale trusler, verdier og sårbarheter i samfunnet» Teknologiforståelse «vurdere, anbefale og kvalitetssikre tiltak som reduserer risiko for uønsket spredning av data» Produksjon og historiefortelling «utøve kildekritikk og etisk refleksjon og anvende relevante regelverk i egen produksjon» Produksjon og historiefortelling «forstå hvordan teknologi og sikkerhet kan påvirke åpne og demokratiske prosesser og utøve etisk refleksjon knyttet til hvordan teknologi kan påvirke disse prosessene» · Etter denne økta skal du kunne · skille mellom de vanligste typene skadelig programvare forklare hvordan skadevare kommer inn på en enhet eller i et nettverk bruke norske eksempler til å beskrive konsekvenser for virksomheter og samfunn anbefale og begrunne tiltak, blant annet oppdatering og backup etter 3-2-1 avsløre phishing og vurdere kilder kritisk · Kilde: Udir – Læreplan i Vg1 informasjonsteknologi og medieproduksjon (IKM01-01) · 2</div>
-  <aside class="notes"><p>Kompetansemålene er sitert ordrett fra læreplanen (IKM01-01), programfagene Teknologiforståelse og Produksjon og historiefortelling. Læringsutbyttet til høyre er en konkretisering av hva eleven skal kunne vise etter arbeidet med temaet – bruk det gjerne som kriterier i vurderingen og som «sjekkliste» elevene kan krysse av på til slutt.</p>
-<p>Vurderingsforslag:<br>• Lav måloppnåelse: kan gjengi begreper og gi enkle eksempler.<br>• Middels: kan forklare sammenhenger og bruke begrepene på egne eksempler.<br>• Høy: kan vurdere, begrunne og anbefale tiltak i nye situasjoner, og drøfte fordeler og ulemper.</p>
-<p>Kobling til læreplanen: Typer skadevare og eksempler som Hydro, Østre Toten og Bremanger handler om digitale trusler, verdier og sårbarheter i samfunnet (T10). «Seks vaner» og 3-2-1-backup er tiltak mot uønsket spredning og tap av data (T12). Phishing og falske nyheter krever kildekritikk (P7). Bremanger-angrepet, der målet ifølge PST var å skape frykt og uro, kan brukes til å drøfte hvordan sikkerhet påvirker åpne og demokratiske prosesser (P11).</p></aside>
+  <div class="sr">Kompetansemål og læringsutbytte · Kompetansemål – LK20, Vg1 IT og medieproduksjon Teknologiforståelse «utforske og beskrive digitale trusler, verdier og sårbarheter i samfunnet» Teknologiforståelse «vurdere, anbefale og kvalitetssikre tiltak som reduserer risiko for uønsket spredning av data» Produksjon og historiefortelling «utøve kildekritikk og etisk refleksjon og anvende relevante regelverk i egen produksjon» Produksjon og historiefortelling «forstå hvordan teknologi og sikkerhet kan påvirke åpne og demokratiske prosesser og utøve etisk refleksjon knyttet til hvordan teknologi kan påvirke disse prosessene» · Etter dette temaet skal du kunne · skille mellom de vanligste typene skadelig programvare forklare hvordan skadevare kommer inn på en enhet eller i et nettverk bruke norske eksempler til å beskrive konsekvenser for virksomheter og samfunn anbefale og begrunne tiltak, blant annet oppdatering og backup etter 3-2-1 avsløre phishing og vurdere kilder kritisk · Kilde: Udir – Læreplan i Vg1 informasjonsteknologi og medieproduksjon (IKM01-01) · 2</div>
+  <aside class="notes"><p>Kompetansemålene er sitert ordrett fra læreplanen (IKM01-01), programfagene Teknologiforståelse og Produksjon og historiefortelling. Læringsutbyttet til høyre beskriver mer konkret hva du skal kunne etter å ha jobbet med temaet. Bruk lista som sjekkliste: Kan du forklare hvert punkt med egne ord og et eget eksempel? Arbeidsboka for temaet har en egenvurdering du kan fylle ut før og etter.</p>
+<p>Kobling til læreplanen: Typer skadevare og eksempler som Hydro, Østre Toten og Bremanger handler om digitale trusler, verdier og sårbarheter i samfunnet (T10). «Seks vaner» og 3-2-1-backup er tiltak mot uønsket spredning og tap av data (T12). Phishing og falske nyheter krever kildekritikk (P7). Bremanger-angrepet, der målet ifølge PST var å skape frykt og uro, viser hvordan sikkerhet kan påvirke åpne og demokratiske prosesser (P11).</p></aside>
+</section>
+<section data-title="Arbeidsboka: før, underveis og etter">
+  <img class="slide" src="lysbilder/03.jpg" alt="Arbeidsboka: før, underveis og etter" width="1600" height="900" loading="lazy">
+  <a class="hot" href="../../apper/arbeidsbok/?tema=2" target="_blank" rel="noopener" style="left:80px;top:584px;width:832px;height:152px" aria-label="https://olewol.github.io/datasikkerhet/apper/arbeidsbok/?tema=2 (åpnes i ny fane)" title="../../apper/arbeidsbok/?tema=2"></a>
+  <div class="sr">Arbeidsboka: før, underveis og etter · Før Hva vet du fra før? Vurder deg selv mot læringsmålene. · Underveis Praktiske oppgaver og notater til aktivitetene i presentasjonen. · Etter Refleksjon og ny egenvurdering. Last ned alt som Word-dokument eller PDF. · Åpne arbeidsbok 2 Lagres i nettleseren din – ingenting sendes · Refleksjonsspørsmålene i «Etter» må besvares før dokumentet kan lastes ned. · 3</div>
+  <aside class="notes"><p>Arbeidsboka hører til denne presentasjonen og kan brukes før, under og etter.</p>
+<p>• Før: Skriv kort hva du kan fra før, og vurder deg selv mot læringsmålene på forrige lysbilde.<br>• Underveis: Skjemaer og sjekklister til aktivitetene, slik at du har notatene samlet ett sted.<br>• Etter: Refleksjonsspørsmål og en ny egenvurdering. Sammenlign med det du svarte før.</p>
+<p>Svarene lagres automatisk i nettleseren din, og ingenting sendes noe sted. Når refleksjonsspørsmålene er besvart, kan du laste ned alt som Word-dokument eller skrive ut / lagre som PDF.</p>
+<p>Arbeidsboka ligger på https://olewol.github.io/datasikkerhet/apper/arbeidsbok/?tema=2</p></aside>
 </section>
 <section data-title="Hvorfor lager noen skadelig programvare?">
-  <img class="slide" src="lysbilder/03.jpg" alt="Hvorfor lager noen skadelig programvare?" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/04.jpg" alt="Hvorfor lager noen skadelig programvare?" width="1600" height="900" loading="lazy">
   
-  <div class="sr">Hvorfor lager noen skadelig programvare? · FØR Eksperiment og skøyerstreker Morris-ormen (1988) var et eksperiment som kom ut av kontroll. · NÅ · Stjele data Passord, bank og persondata · Tjene penger Løsepenger og svindel · Sabotasje Stoppe kraft, vann, sykehus · Påvirkning Statlige aktører vil skape frykt · 3</div>
-  <aside class="notes"><p>Fra originalnotatene: De første virusene og den første internett-ormen ble laget som skøyerstreker eller eksperimenter, uten at de var ment å gjøre stor skade. Morris-ormen (1988) var et eksperiment som kom ut av kontroll og lammet en stor del av datidens internett.</p>
-<p>I dag er malware en industri. Målene er:<br>• Stjele data – passord, bankinformasjon, bedriftshemmeligheter, persondata som kan selges.<br>• Tjene penger – løsepengevirus, svindel, utnytte maskinen din til kryptoutvinning.<br>• Sabotasje – stoppe systemer fra å virke (kraft, vann, sykehus).<br>• Spre seg videre – bruke din enhet i et botnett for å angripe andre.<br>• Påvirkning og frykt – statlige aktører. PST mener angrepet på en norsk demning i 2025 hadde som mål å skape frykt og uro.</p>
-<p>Mange kriminelle grupper driver som bedrifter med kundeservice og «affiliate»-modeller: Ransomware-as-a-Service, der én gruppe utvikler løsepengeviruset og andre leier det.</p></aside>
+  <div class="sr">Hvorfor lager noen skadelig programvare? · FØR Eksperiment og skøyerstreker Morris-ormen (1988) var et eksperiment som kom ut av kontroll. · NÅ · Stjele data Passord, bank og persondata · Tjene penger Løsepenger og svindel · Sabotasje Stoppe kraft, vann, sykehus · Påvirkning Statlige aktører vil skape frykt · 4</div>
+  <aside class="notes"><p>De første virusene og den første internett-ormen ble laget som skøyerstreker eller eksperimenter, uten at de var ment å gjøre stor skade. Morris-ormen (1988) var et eksperiment som kom ut av kontroll og lammet en stor del av datidens internett.</p>
+<p>I dag er skadevare en industri. Målene er:<br>• Stjele data – passord, bankinformasjon, bedriftshemmeligheter og personopplysninger som kan selges.<br>• Tjene penger – løsepengevirus, svindel, utnytte maskinen din til kryptoutvinning.<br>• Sabotasje – stoppe systemer fra å virke (kraft, vann, sykehus).<br>• Spre seg videre – bruke enheten din i et botnett for å angripe andre.<br>• Påvirkning og frykt – statlige aktører. PST mener angrepet på en norsk demning i 2025 hadde som mål å skape frykt og uro.</p>
+<p>Mange kriminelle grupper driver som bedrifter, med kundeservice og «affiliate»-modeller: Ransomware-as-a-Service betyr at én gruppe utvikler løsepengeviruset og andre leier det.</p></aside>
 </section>
 <section data-title="Typer skadelig programvare">
-  <img class="slide" src="lysbilder/04.jpg" alt="Typer skadelig programvare" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/05.jpg" alt="Typer skadelig programvare" width="1600" height="900" loading="lazy">
   
-  <div class="sr">Typer skadelig programvare · Virus Fester seg til filer og sprer seg når de kjøres · Orm Sprer seg selv gjennom nettverk · Trojaner Later som den er nyttig, men skjuler skadevare · Løsepengevirus Krypterer filer og krever løsepenger · Spionvare Overvåker hva du gjør · Passordtyver Stjeler lagrede passord og innlogginger · Reklamevare Uønsket reklame og kapret nettleser · Botnett Kaprede enheter som styres sammen · 4</div>
-  <aside class="notes"><p>Gjennomgang av typene. Forklar at ett angrep ofte kombinerer flere typer: en trojaner slipper inn en passordtyv, som gir tilgang til nettverket, der løsepengeviruset til slutt slås på.</p>
-<p>• Virus: fester seg til andre filer/programmer og sprer seg når de kjøres.<br>• Orm: sprer seg selv gjennom nettverk uten at noen trenger å klikke. WannaCry var en orm.<br>• Trojaner (trojansk hest): later som det er noe nyttig (gratis spill, crack, «PDF-leser»), men har skjult skadelig innhold.<br>• Løsepengevirus (ransomware): krypterer filene og krever betaling. I dag stjeles data ofte FØRST, slik at de kan presse offeret to ganger («dobbel utpressing»).<br>• Spionvare: følger med på hva du gjør – også «stalkerware» som installeres på partnerens mobil.<br>• Passordtyver (infostealers): NYTT i lista. Stjeler lagrede passord, cookies og innloggingsøkter fra nettleseren. Svært vanlig via falske spill-juks, «cracks» og mods – derfor relevant for elevene. Verizon fant at mange løsepengevirus-ofre hadde innloggingsdata i infostealer-logger før angrepet.<br>• Reklamevare (adware): viser uønsket reklame og endrer nettleseren.<br>• Botnett: nettverk av kaprede enheter (også smart-TV og kameraer) som styres sammen, f.eks. til DDoS.</p>
-<p>Merk: Phishing er en METODE for å lure deg (ofte for å få inn malware eller stjele passord), ikke selve malwaren.</p></aside>
+  <div class="sr">Typer skadelig programvare · Virus Fester seg til filer og sprer seg når de kjøres · Orm Sprer seg selv gjennom nettverk · Trojaner Later som den er nyttig, men skjuler skadevare · Løsepengevirus Krypterer filer og krever løsepenger · Spionvare Overvåker hva du gjør · Passordtyver Stjeler lagrede passord og innlogginger · Reklamevare Uønsket reklame og kapret nettleser · Botnett Kaprede enheter som styres sammen · 5</div>
+  <aside class="notes"><p>Ett angrep kombinerer ofte flere typer: En trojaner slipper inn en passordtyv, som gir tilgang til nettverket, der løsepengeviruset til slutt slås på.</p>
+<p>• Virus: fester seg til andre filer eller programmer og sprer seg når de kjøres.<br>• Orm: sprer seg selv gjennom nettverk uten at noen trenger å klikke. WannaCry var en orm.<br>• Trojaner (trojansk hest): later som det er noe nyttig (gratis spill, crack, «PDF-leser»), men har skjult skadelig innhold.<br>• Løsepengevirus (ransomware): krypterer filene og krever betaling. I dag stjeles data ofte FØRST, slik at angriperne kan presse offeret to ganger («dobbel utpressing»).<br>• Spionvare: følger med på hva du gjør – også «stalkerware» som installeres i hemmelighet på andres mobil.<br>• Passordtyver (infostealers): stjeler lagrede passord, cookies og innloggingsøkter fra nettleseren. Sprer seg ofte via falske spilljuks, «cracks» og mods. Verizon fant at mange ofre for løsepengevirus hadde innloggingsdata i infostealer-logger før angrepet.<br>• Reklamevare (adware): viser uønsket reklame og endrer nettleseren.<br>• Botnett: nettverk av kaprede enheter (også smart-TV-er og kameraer) som styres sammen, f.eks. til DDoS-angrep.</p>
+<p>Merk: Phishing er en METODE for å lure deg (ofte for å få inn skadevare eller stjele passord), ikke selve skadevaren.</p></aside>
 </section>
 <section data-title="Hvordan blir man smittet?">
-  <img class="slide" src="lysbilder/05.jpg" alt="Hvordan blir man smittet?" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/06.jpg" alt="Hvordan blir man smittet?" width="1600" height="900" loading="lazy">
   
-  <div class="sr">Hvordan blir man smittet? · Phishing E-post, SMS, sosiale medier og Discord · Cracks og juks «Gratis» spill, mods og juksprogrammer · Falske oppdateringer «Nettleseren din er utdatert – klikk her» · Utette hull Sårbarheter i programmer som ikke er oppdatert · Stjålne passord Rett inn via fjerntilgang eller VPN · USB-pinner Sjeldnere, men brukes mot utvalgte mål · 5</div>
+  <div class="sr">Hvordan blir man smittet? · Phishing E-post, SMS, sosiale medier og Discord · Cracks og juks «Gratis» spill, mods og juksprogrammer · Falske oppdateringer «Nettleseren din er utdatert – klikk her» · Utette hull Sårbarheter i programmer som ikke er oppdatert · Stjålne passord Rett inn via fjerntilgang eller VPN · USB-pinner Sjeldnere, men brukes mot utvalgte mål · 6</div>
   <aside class="notes"><p>De vanligste smitteveiene i dag:</p>
-<p>• Phishing på e-post, SMS, sosiale medier og Discord: lenker til falske sider eller vedlegg med skadevare.<br>• Piratkopier, «cracks», juksprogrammer og mods til spill: en klassisk vei for passordtyver. Spør klassen: hvem har lastet ned et «gratis» Minecraft-/Roblox-/Fortnite-juks?<br>• Falske oppdateringer og annonser: «Nettleseren din er utdatert – klikk her». Malvertising er skadelige annonser på ellers seriøse nettsider.<br>• Sårbarheter som ikke er tettet: Verizon DBIR 2025 fant at utnyttelse av sårbarheter økte med 34 % – særlig i VPN- og nettverksutstyr. WannaCry spredde seg via et hull som Microsoft allerede hadde laget en oppdatering for.<br>• Stjålne passord: kriminelle logger seg rett inn via fjerntilgang eller VPN – ingen malware trengs for å komme inn.<br>• USB-pinner: sjeldnere nå, men fortsatt i bruk mot spesielle mål.</p></aside>
+<p>• Phishing på e-post, SMS, sosiale medier og Discord: lenker til falske sider eller vedlegg med skadevare.<br>• Piratkopier, «cracks», juksprogrammer og mods til spill: en klassisk vei for passordtyver. Et «gratis» juks til Minecraft, Roblox eller Fortnite fra en ukjent kilde er en vanlig felle.<br>• Falske oppdateringer og annonser: «Nettleseren din er utdatert – klikk her». Malvertising er skadelige annonser på ellers seriøse nettsider.<br>• Sårbarheter som ikke er tettet: Verizon DBIR 2025 fant at utnyttelse av sårbarheter økte med 34 % – særlig i VPN- og nettverksutstyr. WannaCry spredde seg via et hull som Microsoft allerede hadde laget en oppdatering for.<br>• Stjålne passord: Kriminelle logger seg rett inn via fjerntilgang eller VPN – ingen skadevare trengs for å komme inn.<br>• USB-pinner: sjeldnere nå, men fortsatt i bruk mot spesielle mål.</p></aside>
 </section>
 <section data-title="Hva sier tallene? (Verizon DBIR 2025)">
-  <img class="slide" src="lysbilder/06.jpg" alt="Hva sier tallene? (Verizon DBIR 2025)" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/07.jpg" alt="Hva sier tallene? (Verizon DBIR 2025)" width="1600" height="900" loading="lazy">
   <a class="hot" href="https://www.verizon.com/business/resources/reports/dbir/" target="_blank" rel="noopener" style="left:80px;top:832px;width:1360px;height:48px" aria-label="Kilde: Verizon Data Breach Investigations Report 2025 (åpnes i ny fane)" title="https://www.verizon.com/business/resources/reports/dbir/"></a>
-  <div class="sr">Hva sier tallene? (Verizon DBIR 2025) · 44 % · av innbruddene involverte løsepengevirus · ≈ 60 % · hadde et menneskelig element · 30 % · involverte en tredjepart – en dobling · Kilde: Verizon Data Breach Investigations Report 2025 · 6</div>
+  <div class="sr">Hva sier tallene? (Verizon DBIR 2025) · 44 % · av innbruddene involverte løsepengevirus · ≈ 60 % · hadde et menneskelig element · 30 % · involverte en tredjepart – en dobling · Kilde: Verizon Data Breach Investigations Report 2025 · 7</div>
   <aside class="notes"><p>Verizon Data Breach Investigations Report 2025 analyserte over 22 000 sikkerhetshendelser og rundt 12 200 bekreftede datainnbrudd.</p>
-<p>Hovedfunn å trekke fram:<br>• Løsepengevirus var med i 44 % av alle innbruddene.<br>• Et menneskelig element (klikket på noe, ble lurt, gjorde en feil, gjenbrukte passord) var med i rundt 60 %.<br>• Tredjepart var involvert i 30 % – dobbelt så mye som året før. Det betyr at du kan bli rammet fordi en leverandør blir hacket.</p>
+<p>Hovedfunn:<br>• Løsepengevirus var med i 44 % av alle innbruddene.<br>• Et menneskelig element (klikket på noe, ble lurt, gjorde en feil, gjenbrukte passord) var med i rundt 60 %.<br>• En tredjepart var involvert i 30 % – dobbelt så mye som året før. Du kan altså bli rammet fordi en leverandør blir hacket.</p>
 <p>Diagrammet viser hva det «menneskelige elementet» besto av: misbruk av stjålne innlogginger (32 %), sosial manipulering som phishing (23 %), feil (14 %) og at noen kjørte skadevare (7 %). Prosentene er andel av innbrudd i datasettet (n ≈ 10 800).</p>
-<p>Poeng til elevene: De fleste angrep handler om mennesker og passord – ikke om genial hacking. Det betyr at det du gjør faktisk betyr noe.</p></aside>
+<p>De fleste angrep handler altså om mennesker og passord – ikke om genial hacking. Det betyr at vanene dine faktisk utgjør en forskjell.</p></aside>
 </section>
 <section data-title="01">
-  <img class="slide" src="lysbilder/07.jpg" alt="01" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/08.jpg" alt="01" width="1600" height="900" loading="lazy">
   
   <div class="sr">01 · Eksempler fra virkeligheten · Fra WannaCry til en norsk demning</div>
-  <aside class="notes"><p>Overgang til eksempler. Tre av fire eksempler er norske. Poenget: Dette skjer ikke bare «der ute». Spør gjerne om elevene har hørt om noen av sakene før.</p></aside>
+  <aside class="notes"><p>Tre av de fire eksemplene som kommer, er norske. Dette skjer ikke bare «der ute». Har du hørt om noen av sakene før?</p></aside>
 </section>
 <section data-title="WannaCry (2017): ormen som tok verden">
-  <img class="slide" src="lysbilder/08.jpg" alt="WannaCry (2017): ormen som tok verden" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/09.jpg" alt="WannaCry (2017): ormen som tok verden" width="1600" height="900" loading="lazy">
   <a class="hot" href="https://www.youtube.com/watch?v=88jkB1V6N9w" target="_blank" rel="noopener" style="left:864px;top:200px;width:656px;height:152px" aria-label="https://www.youtube.com/watch?v=88jkB1V6N9w (åpnes i ny fane)" title="https://www.youtube.com/watch?v=88jkB1V6N9w"></a><a class="hot" href="https://www.youtube.com/watch?v=pLluFxHrc30" target="_blank" rel="noopener" style="left:864px;top:381px;width:656px;height:152px" aria-label="https://www.youtube.com/watch?v=pLluFxHrc30 (åpnes i ny fane)" title="https://www.youtube.com/watch?v=pLluFxHrc30"></a>
-  <div class="sr">WannaCry (2017): ormen som tok verden · ≈ 230 000 maskiner i over 150 land på få dager · Utett Windows-hull Spredte seg selv via SMBv1 (EternalBlue) · Oppdateringen fantes Microsoft hadde tettet hullet to måneder før · Wana Decrypt0r (WannaCry Ransomware) Computerphile · YouTube (2017) · How WanaCrypt Encrypts Your Files Computerphile · YouTube (2017) · Lærdom: Oppdater – og ta backup. · 8</div>
+  <div class="sr">WannaCry (2017): ormen som tok verden · ≈ 230 000 maskiner i over 150 land på få dager · Utett Windows-hull Spredte seg selv via SMBv1 (EternalBlue) · Oppdateringen fantes Microsoft hadde tettet hullet to måneder før · Wana Decrypt0r (WannaCry Ransomware) Computerphile · YouTube (2017) · How WanaCrypt Encrypts Your Files Computerphile · YouTube (2017) · Lærdom: Oppdater – og ta backup. · 9</div>
   <aside class="notes"><p>WannaCry, mai 2017. Kombinerte løsepengevirus og orm.</p>
 <p>• Rammet rundt 230 000 datamaskiner i over 150 land i løpet av få dager – blant annet sykehus i det britiske helsevesenet NHS, der operasjoner måtte utsettes.<br>• Spredde seg selv gjennom en sårbarhet i Windows-protokollen SMBv1 (utnyttet med verktøyet EternalBlue, som var lekket fra amerikansk etterretning av gruppen Shadow Brokers).<br>• Microsoft hadde allerede sluppet en oppdatering i mars 2017. De som hadde oppdatert, var beskyttet.<br>• Sikkerhetsforskeren Marcus Hutchins stoppet spredningen ved å registrere et domenenavn som fungerte som «nødbryter» i koden.</p>
-<p>Læringspunkter: 1) Oppdater! 2) Gamle systemer som ikke får oppdateringer er en risiko. 3) Backup.</p>
-<p>Videoer (engelsk, Computerphile med Dr. Mike Pound): den første forklarer WannaCry, den andre hvordan den krypterer filer – fin kobling til krypteringstimen.</p></aside>
+<p>Lærdommer: 1) Oppdater! 2) Gamle systemer som ikke får oppdateringer, er en risiko. 3) Ta backup.</p>
+<p>Videoene (engelsk, Computerphile med Dr. Mike Pound): Den første forklarer WannaCry, den andre hvordan den krypterer filer. Den siste kobler til presentasjonen om kryptering.</p></aside>
 </section>
 <section data-title="Norge: Hydro (2019) og Østre Toten (2021)">
-  <img class="slide" src="lysbilder/09.jpg" alt="Norge: Hydro (2019) og Østre Toten (2021)" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/10.jpg" alt="Norge: Hydro (2019) og Østre Toten (2021)" width="1600" height="900" loading="lazy">
   <a class="hot" href="https://news.microsoft.com/source/features/digital-transformation/hackers-hit-norsk-hydro-ransomware-company-responded-transparency/" target="_blank" rel="noopener" style="left:80px;top:728px;width:704px;height:96px" aria-label="https://news.microsoft.com/source/features/digital-transformation/hackers-hit-norsk-hydro-ransomware-company-responded-transparency/ (åpnes i ny fane)" title="https://news.microsoft.com/source/features/digital-transformation/hackers-hit-norsk-hydro-ransomware-company-responded-transparency/"></a><a class="hot" href="https://digdir.no/media/2927/download" target="_blank" rel="noopener" style="left:816px;top:728px;width:704px;height:96px" aria-label="https://digdir.no/media/2927/download (åpnes i ny fane)" title="https://digdir.no/media/2927/download"></a>
-  <div class="sr">Norge: Hydro (2019) og Østre Toten (2021) · Hydro · 2019 LockerGoga rammet ≈ 22 000 PC-er i 40 land Betalte ikke – gjenopprettet fra backup Åpen krisekommunikasjon Tap: over 800 mill. kroner · Østre Toten · 2021 Data kryptert og sikkerhetskopier slettet ≈ 240 systemer nede – tilbake til penn og papir Persondata stjålet 4 mill. kr i gebyr fra Datatilsynet · Microsoft: Slik håndterte Hydro angrepet Artikkel med video · Østre Toten: erfaringer fra angrepet Kommunedirektørens presentasjon (PDF, Digdir) · 9</div>
-  <aside class="notes"><p>To norske eksempler på løsepengevirus med svært ulikt utgangspunkt.</p>
-<p>Hydro, mars 2019:<br>• Løsepengeviruset LockerGoga rammet rundt 22 000 datamaskiner på 170 lokasjoner i 40 land.<br>• Hydro betalte ikke løsepenger. De gjenopprettet fra sikkerhetskopier og kjørte deler av produksjonen manuelt.<br>• Hydro var svært åpne og holdt daglige pressekonferanser – blitt et internasjonalt eksempel på god krisehåndtering.<br>• Tapet ble anslått til over 800 millioner kroner.</p>
+  <div class="sr">Norge: Hydro (2019) og Østre Toten (2021) · Hydro · 2019 LockerGoga rammet ≈ 22 000 PC-er i 40 land Betalte ikke – gjenopprettet fra backup Åpen krisekommunikasjon Tap: over 800 mill. kroner · Østre Toten · 2021 Data kryptert og sikkerhetskopier slettet ≈ 240 systemer nede – tilbake til penn og papir Persondata stjålet 4 mill. kr i gebyr fra Datatilsynet · Microsoft: Slik håndterte Hydro angrepet Artikkel med video · Østre Toten: erfaringer fra angrepet Kommunedirektørens presentasjon (PDF, Digdir) · 10</div>
+  <aside class="notes"><p>To norske eksempler på løsepengevirus med svært ulikt utfall.</p>
+<p>Hydro, mars 2019:<br>• Løsepengeviruset LockerGoga rammet rundt 22 000 datamaskiner på 170 lokasjoner i 40 land.<br>• Hydro betalte ikke løsepenger. De gjenopprettet fra sikkerhetskopier og kjørte deler av produksjonen manuelt.<br>• Hydro var svært åpne og holdt daglige pressekonferanser. Saken er blitt et internasjonalt eksempel på god krisehåndtering.<br>• Tapet ble anslått til over 800 millioner kroner.</p>
 <p>Østre Toten kommune, januar 2021:<br>• Angriperne krypterte data og slettet sikkerhetskopiene. Rundt 240 systemer ble utilgjengelige, og ansatte måtte bruke penn og papir.<br>• Personopplysninger ble stjålet.<br>• Datatilsynet ga kommunen et overtredelsesgebyr på 4 millioner kroner for mangelfull sikkerhet.</p>
-<p>Diskusjon: Hva gjorde Hydro som Østre Toten ikke klarte? (Svar: sikkerhetskopier som angriperne ikke fikk tak i.) Hvorfor er det lurt å ikke betale løsepenger? (Ingen garanti, finansierer nye angrep, du kan bli et mål igjen.)</p></aside>
+<p>Å tenke over: Hva hadde Hydro som Østre Toten manglet? (Sikkerhetskopier som angriperne ikke fikk tak i.) Hvorfor frarådes det å betale løsepenger? (Ingen garanti for å få dataene tilbake, det finansierer nye angrep, og du kan bli et mål igjen.)</p></aside>
 </section>
 <section data-title="Bremanger (2025): hackere åpnet en demning">
-  <img class="slide" src="lysbilder/10.jpg" alt="Bremanger (2025): hackere åpnet en demning" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/11.jpg" alt="Bremanger (2025): hackere åpnet en demning" width="1600" height="900" loading="lazy">
   <a class="hot" href="https://www.altinget.no/digital/artikkel/vg-pst-mener-russere-sto-bak-cyberangrep-paa-norsk-dam" target="_blank" rel="noopener" style="left:80px;top:832px;width:1360px;height:48px" aria-label="Kilder: VG/Altinget og Reuters, august 2025 (åpnes i ny fane)" title="https://www.altinget.no/digital/artikkel/vg-pst-mener-russere-sto-bak-cyberangrep-paa-norsk-dam"></a>
-  <div class="sr">Bremanger (2025): hackere åpnet en demning · 500 l/s vann sluppet ut · ≈ 4 timer før noen oppdaget det · Svakt passord var trolig nok · Angriperne tok kontroll over styringssystemet 7. april 2025 PST mener pro-russiske aktører sto bak – målet var å skape frykt og uro Digitale angrep kan få fysiske konsekvenser · Kilder: VG/Altinget og Reuters, august 2025 · 10</div>
-  <aside class="notes"><p>Et nytt og alvorlig eksempel på at digitale angrep kan få fysiske konsekvenser.</p>
+  <div class="sr">Bremanger (2025): hackere åpnet en demning · 500 l/s vann sluppet ut · ≈ 4 timer før noen oppdaget det · Svakt passord var trolig nok · Angriperne tok kontroll over styringssystemet 7. april 2025 PST mener pro-russiske aktører sto bak – målet var å skape frykt og uro Digitale angrep kan få fysiske konsekvenser · Kilder: VG/Altinget og Reuters, august 2025 · 11</div>
+  <aside class="notes"><p>Et eksempel på at digitale angrep kan få fysiske konsekvenser.</p>
 <p>• 7. april 2025 tok angripere kontroll over styringssystemet til en demning ved Risevatnet i Bremanger.<br>• En luke ble åpnet, og rundt 500 liter vann i sekundet strømmet ut i omtrent fire timer før det ble oppdaget.<br>• Demningen brukes ikke til kraftproduksjon, og det ble ikke store skader.<br>• Ifølge mediene var styringssystemet tilgjengelig fra internett og beskyttet av et svakt passord.<br>• I august 2025 sa PST-sjef Beate Gangås at pro-russiske aktører sto bak, og at målet var å påvirke og skape frykt og uro i befolkningen. Den russiske ambassaden avviste påstanden.</p>
-<p>Kobling til trusselbildet: I Nasjonal trusselvurdering 2026 forventet PST en økning i russiske cyberoperasjoner og påvirkningsoperasjoner.</p>
-<p>Diskusjonsspørsmål: Hvorfor er det farlig at slike systemer er koblet til internett? Hvilket enkelt tiltak kunne trolig ha stoppet angrepet? (Sterkt, unikt passord + totrinn, og ikke eksponere styringssystemet direkte mot internett.)</p></aside>
+<p>Trusselbildet: I Nasjonal trusselvurdering 2026 forventet PST en økning i russiske cyberoperasjoner og påvirkningsoperasjoner.</p>
+<p>Å tenke over: Hvorfor er det farlig at slike systemer er koblet til internett? Hvilke enkle tiltak kunne trolig ha stoppet angrepet? (Sterkt, unikt passord + totrinn, og ikke eksponere styringssystemet direkte mot internett.)</p></aside>
 </section>
 <section data-title="02">
-  <img class="slide" src="lysbilder/11.jpg" alt="02" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/12.jpg" alt="02" width="1600" height="900" loading="lazy">
   
   <div class="sr">02 · Hvordan beskytter vi oss? · Seks vaner som stopper de fleste angrep</div>
-  <aside class="notes"><p>Overgang. Poeng: Ingen enkelt løsning stopper alt, men noen få vaner stopper det aller meste. NSM har sagt at det å følge deres grunnprinsipper for IKT-sikkerhet beskytter mot de aller fleste digitale angrep. (Grunnprinsippene tas i egen presentasjon.)</p></aside>
+  <aside class="notes"><p>Ingen enkelt løsning stopper alt, men noen få vaner stopper det aller meste. NSM har sagt at det å følge deres grunnprinsipper for IKT-sikkerhet beskytter mot de aller fleste digitale angrep. Grunnprinsippene har en egen presentasjon.</p></aside>
 </section>
 <section data-title="Seks vaner som beskytter deg">
-  <img class="slide" src="lysbilder/12.jpg" alt="Seks vaner som beskytter deg" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/13.jpg" alt="Seks vaner som beskytter deg" width="1600" height="900" loading="lazy">
   
-  <div class="sr">Seks vaner som beskytter deg · Oppdater alt Slå på automatiske oppdateringer · Antivirus på Microsoft Defender holder for de fleste · Ta backup Bilder og skolearbeid – etter 3-2-1-regelen · Unike passord + totrinn Stopper misbruk av stjålne passord · Offisielle kilder App Store, Google Play, Steam – ingen cracks · Stopp og tenk Hastverk er et varseltegn · 12</div>
+  <div class="sr">Seks vaner som beskytter deg · Oppdater alt Slå på automatiske oppdateringer · Antivirus på Microsoft Defender holder for de fleste · Ta backup Bilder og skolearbeid – etter 3-2-1-regelen · Unike passord + totrinn Stopper misbruk av stjålne passord · Offisielle kilder App Store, Google Play, Steam – ingen cracks · Stopp og tenk Hastverk er et varseltegn · 13</div>
   <aside class="notes"><p>Seks vaner som stopper de fleste angrep:</p>
-<p>1. Oppdater alt – operativsystem, nettleser, apper, spill, ruter. Slå på automatiske oppdateringer. (WannaCry-lærdommen.)<br>2. Antivirus – Microsoft Defender er innebygd i Windows og godt nok for de fleste. Du trenger ikke kjøpe noe, men ikke slå det av. Sørg for at det er aktivt.<br>3. Sikkerhetskopi (backup) av det som ikke kan erstattes – bilder, skolearbeid. Se 3-2-1 på neste lysbilde.<br>4. Unike passord og totrinn – stopper misbruk av stjålne passord, som er den største kategorien.<br>5. Last ned fra offisielle kilder – App Store, Google Play, Steam, Microsoft Store, produsentens egen side. Ingen cracks.<br>6. Vær kritisk – stopp og tenk før du klikker. Hastverk er et varseltegn.</p>
-<p>Bonus: Ikke bruk en administratorkonto til daglig på PC-en – da kan skadevare gjøre mindre.</p></aside>
+<p>1. Oppdater alt – operativsystem, nettleser, apper, spill, ruter. Slå på automatiske oppdateringer. (Lærdommen fra WannaCry.)<br>2. Antivirus – Microsoft Defender er innebygd i Windows og godt nok for de fleste. Du trenger ikke kjøpe noe, men sørg for at det er slått på.<br>3. Sikkerhetskopi (backup) av det som ikke kan erstattes – bilder, skolearbeid. Se 3-2-1-regelen på neste lysbilde.<br>4. Unike passord og totrinn – stopper misbruk av stjålne passord, som er den største kategorien.<br>5. Last ned fra offisielle kilder – App Store, Google Play, Steam, Microsoft Store eller produsentens egen side. Ingen cracks.<br>6. Vær kritisk – stopp og tenk før du klikker. Hastverk er et varseltegn.</p>
+<p>Bonus: Ikke bruk en administratorkonto til daglig på PC-en – da kan skadevare gjøre mindre skade.</p></aside>
 </section>
 <section data-title="Backup: 3-2-1-regelen">
-  <img class="slide" src="lysbilder/13.jpg" alt="Backup: 3-2-1-regelen" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/14.jpg" alt="Backup: 3-2-1-regelen" width="1600" height="900" loading="lazy">
   
-  <div class="sr">Backup: 3-2-1-regelen · 3 · kopier av dataene · 2 · ulike lagringstyper · 1 · kopi et annet sted eller frakoblet · Har du noen gang testet at du får filene tilbake? · 13</div>
+  <div class="sr">Backup: 3-2-1-regelen · 3 · kopier av dataene · 2 · ulike lagringstyper · 1 · kopi et annet sted eller frakoblet · Har du noen gang testet at du får filene tilbake? · 14</div>
   <aside class="notes"><p>3-2-1-regelen for sikkerhetskopiering:<br>• 3 kopier av dataene (originalen + 2 sikkerhetskopier)<br>• 2 forskjellige lagringstyper (f.eks. PC + ekstern disk)<br>• 1 kopi et annet sted, utenfor huset eller frakoblet (sky eller en disk hos besteforeldre)</p>
 <p>Hvorfor «frakoblet»? Løsepengevirus prøver å kryptere eller slette alt det får tak i – også sikkerhetskopier som står tilkoblet. Det var akkurat det som skjedde i Østre Toten. Hydro klarte seg fordi de hadde kopier angriperne ikke nådde.</p>
-<p>Merk: OneDrive/iCloud-synkronisering er ikke alltid ekte backup – sletter eller krypterer du filen lokalt, kan endringen synkroniseres. Begge har likevel versjonshistorikk og papirkurv som kan redde deg. Vis gjerne elevene hvordan man gjenoppretter en tidligere versjon i OneDrive.</p>
-<p>Den viktigste testen: Har du noen gang prøvd å hente tilbake noe fra backupen din?</p></aside>
+<p>Merk: Synkronisering med OneDrive eller iCloud er ikke alltid ekte backup – sletter eller krypterer du filen lokalt, kan endringen synkroniseres. Begge har likevel versjonshistorikk og papirkurv som kan redde deg. I OneDrive kan du høyreklikke på en fil og velge «Versjonslogg» for å hente fram en tidligere versjon.</p>
+<p>Den viktigste testen: Har du noen gang prøvd å hente tilbake noe fra backupen din?</p>
+<p>Backup-planleggeren i Angrepet! sjekker om planen din følger 3-2-1.</p></aside>
 </section>
 <section data-title="Avslør svindelen: finn varseltegnene">
-  <img class="slide" src="lysbilder/14.jpg" alt="Avslør svindelen: finn varseltegnene" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/15.jpg" alt="Avslør svindelen: finn varseltegnene" width="1600" height="900" loading="lazy">
   
-  <div class="sr">Avslør svindelen: finn varseltegnene · Finn minst tre varseltegn i hvert eksempel · 14</div>
-  <aside class="notes"><p>Oppgave (5 min, i par): Finn minst tre varseltegn i hvert eksempel.</p>
+  <div class="sr">Avslør svindelen: finn varseltegnene · Finn minst tre varseltegn i hvert eksempel · 15</div>
+  <aside class="notes"><p>Prøv å finne minst tre varseltegn i hvert eksempel før du leser videre.</p>
 <p>E-posten (Apple ID):<br>• Generisk hilsen («Hi AppleID Users»), ikke navnet ditt.<br>• Hastverk og trussel om at kontoen blir deaktivert.<br>• Lenken «Check and Review» – hold musepekeren over for å se den ekte adressen.<br>• Avsenderadressen er ikke fra apple.com.<br>• Engelsk med småfeil, selv om du er norsk kunde.</p>
 <p>SMS-en («DNB» om Vipps):<br>• Ber deg «bekrefte mobilnummer» via en lenke.<br>• En bank vil aldri be deg logge inn via en lenke i SMS.<br>• Meldingen kan likevel vises i samme tråd som ekte meldinger fra banken, fordi avsendernavn kan forfalskes.</p>
-<p>Husk fra presentasjonen om kontoer og passord: KI gjør at svindelmeldinger i dag ofte er på feilfritt norsk. Det sikreste rådet er: gå selv til appen eller nettsiden – ikke via lenken.</p></aside>
+<p>Husk fra presentasjonen om kontoer og passord: KI gjør at svindelmeldinger i dag ofte er på feilfritt norsk. Det sikreste rådet er å gå til appen eller nettsiden selv – ikke via lenken.</p></aside>
 </section>
 <section data-title="Kildekritikk: falske nyheter og svindel">
-  <img class="slide" src="lysbilder/15.jpg" alt="Kildekritikk: falske nyheter og svindel" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/16.jpg" alt="Kildekritikk: falske nyheter og svindel" width="1600" height="900" loading="lazy">
   <a class="hot" href="https://www.faktisk.no/" target="_blank" rel="noopener" style="left:80px;top:704px;width:704px;height:112px" aria-label="https://www.faktisk.no/ (åpnes i ny fane)" title="https://www.faktisk.no/"></a>
-  <div class="sr">Kildekritikk: falske nyheter og svindel · Hvor er det publisert? Redaktørstyrt medium eller ukjent side? · Hvor kommer det fra? Førstehåndskilde eller «noen har hørt»? · Skjulte motiver? Hvem tjener på at du tror og deler? · Finnes det andre steder? Store saker plukkes opp av seriøse medier. · Faktisk.no Norsk faktasjekk · 15</div>
+  <div class="sr">Kildekritikk: falske nyheter og svindel · Hvor er det publisert? Redaktørstyrt medium eller ukjent side? · Hvor kommer det fra? Førstehåndskilde eller «noen har hørt»? · Skjulte motiver? Hvem tjener på at du tror og deler? · Finnes det andre steder? Store saker plukkes opp av seriøse medier. · Faktisk.no Norsk faktasjekk · 16</div>
   <aside class="notes"><p>Fire spørsmål for kildekritikk – de virker både på nyheter og på mistenkelige meldinger.</p>
-<p>1. Hvor er det publisert? Er det en redaktørstyrt kanal (som NRK) – eller en kanal uten ansvarlige redaktører, som en tilfeldig side på sosiale medier? Ukjent kanal: undersøk mer.<br>2. Hvor kommer det fra? Er det en førstehåndskilde – eller «noen som har hørt at noen har sett»?<br>3. Har kilden skjulte motiver? Kan noen tjene penger eller få makt av at du tror på dette og deler det?<br>4. Finnes saken andre steder? Store saker blir raskt plukket opp av seriøse medier som sjekker fakta. Hvis ikke: varselbjelle.</p>
-<p>Nytt: KI-genererte bilder, video og stemmer gjør at «jeg så det med egne øyne» ikke lenger er bevis. Faktisk.no driver faktasjekk på norsk.</p>
+<p>1. Hvor er det publisert? Er det en redaktørstyrt kanal (som NRK) – eller en kanal uten ansvarlig redaktør, som en tilfeldig side på sosiale medier? Ukjent kanal: undersøk mer.<br>2. Hvor kommer det fra? Er det en førstehåndskilde – eller «noen som har hørt at noen har sett»?<br>3. Har kilden skjulte motiver? Kan noen tjene penger eller få makt av at du tror på dette og deler det?<br>4. Finnes saken andre steder? Store saker blir raskt plukket opp av seriøse medier som sjekker fakta. Hvis ikke: varselbjelle.</p>
+<p>KI-genererte bilder, video og stemmer gjør at «jeg så det med egne øyne» ikke lenger er bevis. Faktisk.no driver faktasjekk på norsk.</p>
 <p>Samme spørsmål kan brukes på phishing: Hvem sendte det egentlig? Hva vil de at jeg skal gjøre? Hvorfor haster det?</p></aside>
 </section>
 <section data-title="Oppgave: ekspertgrupper">
-  <img class="slide" src="lysbilder/16.jpg" alt="Oppgave: ekspertgrupper" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/17.jpg" alt="Oppgave: ekspertgrupper" width="1600" height="900" loading="lazy">
   
-  <div class="sr">Oppgave: ekspertgrupper · Gruppe 1: Virus og ormer · Gruppe 2: Trojanere · Gruppe 3: Løsepengevirus · Gruppe 4: Spionvare · Gruppe 5: Passordtyver · Gruppe 6: Reklamevare · 1. Hva er det? · 2. Hvordan smitter det? · 3. Kjent eksempel · 4. Hvordan beskytte seg? · 16</div>
-  <aside class="notes"><p>Gruppearbeid. Del klassen i seks grupper. Løsepengevirus og passordtyver er blant de mest aktuelle typene.</p>
-<p>Hver gruppe lager 2–3 lysbilder og presenterer i 2–3 minutter:<br>1. Hva er det?<br>2. Hvordan smitter det?<br>3. Et kjent eksempel (gjerne fra de siste fem årene).<br>4. Hvordan beskytter man seg?</p>
-<p>Krav til kilder: minst to kilder, gjerne én norsk (NSM, nettvett.no, NDLA, NRK, Digi.no). Bruk de fire spørsmålene om kildekritikk.</p>
-<p>Vurdering: faglig innhold, egne ord (ikke kopiert), kildebruk og muntlig framføring.</p>
-<p>Tips: Gruppen med passordtyver kan se på saker der falske spillmods og «cracks» har spredt skadevare.</p></aside>
+  <div class="sr">Oppgave: ekspertgrupper · Gruppe 1: Virus og ormer · Gruppe 2: Trojanere · Gruppe 3: Løsepengevirus · Gruppe 4: Spionvare · Gruppe 5: Passordtyver · Gruppe 6: Reklamevare · 1. Hva er det? · 2. Hvordan smitter det? · 3. Kjent eksempel · 4. Hvordan beskytte seg? · 17</div>
+  <aside class="notes"><p>I ekspertgrupper tar hver gruppe for seg én type skadevare. Løsepengevirus og passordtyver er blant de mest aktuelle typene.</p>
+<p>Presentasjonen (2–3 lysbilder, 2–3 minutter) svarer på:<br>1. Hva er det?<br>2. Hvordan smitter det?<br>3. Et kjent eksempel (gjerne fra de siste fem årene).<br>4. Hvordan beskytter man seg?</p>
+<p>Kilder: Bruk minst to kilder, gjerne én norsk (NSM, nettvett.no, NDLA, NRK, Digi.no). De fire spørsmålene om kildekritikk hjelper deg å vurdere dem.</p>
+<p>En god presentasjon har faglig riktig innhold, er skrevet med egne ord og viser tydelig hvilke kilder som er brukt.</p>
+<p>For passordtyver finnes det flere saker der falske spillmods og «cracks» har spredt skadevare.</p>
+<p>Arbeidsboka har et skjema for ekspertgruppen der du kan samle stoffet.</p></aside>
 </section>
 <section data-title="Interaktivt: øv deg på å avsløre angrep">
-  <img class="slide" src="lysbilder/17.jpg" alt="Interaktivt: øv deg på å avsløre angrep" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/18.jpg" alt="Interaktivt: øv deg på å avsløre angrep" width="1600" height="900" loading="lazy">
   <a class="hot" href="https://phishingquiz.withgoogle.com/" target="_blank" rel="noopener" style="left:80px;top:200px;width:706px;height:136px" aria-label="https://phishingquiz.withgoogle.com/ (åpnes i ny fane)" title="https://phishingquiz.withgoogle.com/"></a><a class="hot" href="https://www.dubestemmer.no/" target="_blank" rel="noopener" style="left:814px;top:200px;width:706px;height:136px" aria-label="https://www.dubestemmer.no/ (åpnes i ny fane)" title="https://www.dubestemmer.no/"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/gruppeoppgave-om-utpressing-pa-nett/9fb3abea08" target="_blank" rel="noopener" style="left:80px;top:365px;width:706px;height:136px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/gruppeoppgave-om-utpressing-pa-nett/9fb3abea08 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/gruppeoppgave-om-utpressing-pa-nett/9fb3abea08"></a><a class="hot" href="../../apper/angrepet/" target="_blank" rel="noopener" style="left:814px;top:365px;width:706px;height:136px" aria-label="https://olewol.github.io/datasikkerhet/apper/angrepet/ (åpnes i ny fane)" title="../../apper/angrepet/"></a><a class="hot" href="https://www.youtube.com/watch?v=88jkB1V6N9w" target="_blank" rel="noopener" style="left:80px;top:544px;width:706px;height:136px" aria-label="https://www.youtube.com/watch?v=88jkB1V6N9w (åpnes i ny fane)" title="https://www.youtube.com/watch?v=88jkB1V6N9w"></a><a class="hot" href="https://news.microsoft.com/source/features/digital-transformation/hackers-hit-norsk-hydro-ransomware-company-responded-transparency/" target="_blank" rel="noopener" style="left:814px;top:544px;width:706px;height:136px" aria-label="https://news.microsoft.com/source/features/digital-transformation/hackers-hit-norsk-hydro-ransomware-company-responded-transparency/ (åpnes i ny fane)" title="https://news.microsoft.com/source/features/digital-transformation/hackers-hit-norsk-hydro-ransomware-company-responded-transparency/"></a>
-  <div class="sr">Interaktivt: øv deg på å avsløre angrep · Jigsaw Phishing Quiz Ekte eller phishing? (engelsk) · Du bestemmer: Uønskede hendelser Datatilsynet og Udir · NDLA: Gruppeoppgave om utpressing på nett Oppgave · Angrepet! – hendelsesspill Skolen rammes av løsepengevirus · Wana Decrypt0r (WannaCry) Computerphile · YouTube · Hydro: åpenhet under angrepet Microsoft (artikkel med video) · 17</div>
-  <aside class="notes"><p>Interaktive aktiviteter som passer til temaet:</p>
-<p>• Jigsaw Phishing Quiz (Google): Elevene får se e-poster og avgjør om de er ekte eller phishing, med forklaring etterpå. På engelsk – fint å gjøre i par. Ta en felles oppsummering: Hvilke varseltegn gikk igjen?<br>• Du bestemmer (Datatilsynet og Udir): temaet «Uønskede hendelser» for ungdomsskole og videregående har fakta, historier, filmer og oppgaver.<br>• NDLA: «Gruppeoppgave om utpressing på nett» passer som gruppearbeid. «Når angrepet treffer bedriften» gir et bedriftsperspektiv.<br>• Angrepet! (laget til opplegget): Et hendelsesspill der eleven er IT-ansvarlig på en skole som rammes av løsepengevirus og tar åtte valg (isolere, varsle, betale eller ikke, melde avvik, anmelde, kommunisere, lære). I tillegg: «Hvilken skadevare?»-quiz og en backup-planlegger som sjekker 3-2-1-regelen. Ligger på https://olewol.github.io/datasikkerhet/.</p></aside>
+  <div class="sr">Interaktivt: øv deg på å avsløre angrep · Jigsaw Phishing Quiz Ekte eller phishing? (engelsk) · Du bestemmer: Uønskede hendelser Datatilsynet og Udir · NDLA: Gruppeoppgave om utpressing på nett Oppgave · Angrepet! – hendelsesspill Skolen rammes av løsepengevirus · Wana Decrypt0r (WannaCry) Computerphile · YouTube · Hydro: åpenhet under angrepet Microsoft (artikkel med video) · 18</div>
+  <aside class="notes"><p>Interaktive aktiviteter til temaet:</p>
+<p>• Angrepet!: Et hendelsesspill der du er IT-ansvarlig på en skole som rammes av løsepengevirus, og må ta åtte valg (isolere, varsle, betale eller ikke, melde avvik, anmelde, kommunisere, lære). I tillegg: quizen «Hvilken skadevare?» og en backup-planlegger som sjekker 3-2-1-regelen.<br>• Jigsaw Phishing Quiz (Google): Du ser e-poster og avgjør om de er ekte eller phishing, med forklaring etterpå. På engelsk. Hvilke varseltegn går igjen?<br>• Du bestemmer (Datatilsynet og Udir): temaet «Uønskede hendelser» har fakta, historier, filmer og oppgaver.<br>• NDLA: «Gruppeoppgave om utpressing på nett» og «Når angrepet treffer bedriften» viser saken fra en bedrifts side.</p>
+<p>Angrepet! ligger på https://olewol.github.io/datasikkerhet/ sammen med presentasjonene og arbeidsbøkene.</p></aside>
 </section>
 <section data-title="Fagstoff og oppgaver på NDLA">
-  <img class="slide" src="lysbilder/18.jpg" alt="Fagstoff og oppgaver på NDLA" width="1600" height="900" loading="lazy">
+  <img class="slide" src="lysbilder/19.jpg" alt="Fagstoff og oppgaver på NDLA" width="1600" height="900" loading="lazy">
   <a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/it-sikkerhet/314670eaec" target="_blank" rel="noopener" style="left:80px;top:200px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/it-sikkerhet/314670eaec (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/it-sikkerhet/314670eaec"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/phishing---nettfisking/7b385ab16f" target="_blank" rel="noopener" style="left:814px;top:200px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/phishing---nettfisking/7b385ab16f (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/phishing---nettfisking/7b385ab16f"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/utpressing-pa-internett/838d57bf6f" target="_blank" rel="noopener" style="left:80px;top:357px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/utpressing-pa-internett/838d57bf6f (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/utpressing-pa-internett/838d57bf6f"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/nar-angrepet-treffer-bedriften/b440d6dff4" target="_blank" rel="noopener" style="left:814px;top:357px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/nar-angrepet-treffer-bedriften/b440d6dff4 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/nar-angrepet-treffer-bedriften/b440d6dff4"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/uonskede-hendelser/629fb8a925" target="_blank" rel="noopener" style="left:80px;top:514px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/uonskede-hendelser/629fb8a925 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/uonskede-hendelser/629fb8a925"></a><a class="hot" href="https://www.verizon.com/business/resources/reports/dbir/" target="_blank" rel="noopener" style="left:814px;top:514px;width:706px;height:128px" aria-label="https://www.verizon.com/business/resources/reports/dbir/ (åpnes i ny fane)" title="https://www.verizon.com/business/resources/reports/dbir/"></a><a class="hot" href="https://nettvett.no/" target="_blank" rel="noopener" style="left:80px;top:670px;width:706px;height:128px" aria-label="https://nettvett.no/ (åpnes i ny fane)" title="https://nettvett.no/"></a><a class="hot" href="https://nsm.no/" target="_blank" rel="noopener" style="left:814px;top:670px;width:706px;height:128px" aria-label="https://nsm.no/ (åpnes i ny fane)" title="https://nsm.no/"></a>
-  <div class="sr">Fagstoff og oppgaver på NDLA · IT-sikkerhet NDLA · fagstoff · Phishing – nettfisking NDLA · fagstoff · Utpressing på internett NDLA · fagstoff · Når angrepet treffer bedriften NDLA · fagstoff · Uønskede hendelser NDLA · fagstoff · Verizon DBIR Årlig statistikk om datainnbrudd · Nettvett.no Råd om sikker nettbruk · NSM – Nasjonal sikkerhetsmyndighet Råd, rapporter og varsler · 18</div>
-  <aside class="notes"><p>Lenkene går til NDLA, Teknologiforståelse (IM-IKM vg1), emnet Datasikkerhet. Bruk dem som lekse, fordypning eller kildegrunnlag i ekspertgruppene.</p>
-<p>Forslag:<br>• Ekspertgruppene kan bruke «IT-sikkerhet» og «Phishing – nettfisking» som en av sine kilder.<br>• «Når angrepet treffer bedriften» passer godt sammen med Hydro- og Østre Toten-eksemplene.<br>• «Uønskede hendelser» og «Skadepyramiden» bygger bro til presentasjonen om risiko og grunnprinsipper.</p>
-<p>Ressurser utenfor NDLA: Verizon DBIR (statistikk, engelsk, ny utgave hvert år), nettvett.no og nsm.no.</p></aside>
+  <div class="sr">Fagstoff og oppgaver på NDLA · IT-sikkerhet NDLA · fagstoff · Phishing – nettfisking NDLA · fagstoff · Utpressing på internett NDLA · fagstoff · Når angrepet treffer bedriften NDLA · fagstoff · Uønskede hendelser NDLA · fagstoff · Verizon DBIR Årlig statistikk om datainnbrudd · Nettvett.no Råd om sikker nettbruk · NSM – Nasjonal sikkerhetsmyndighet Råd, rapporter og varsler · 19</div>
+  <aside class="notes"><p>Lenkene går til NDLA, Teknologiforståelse (IM-IKM vg1), emnet Datasikkerhet.</p>
+<p>• «IT-sikkerhet» og «Phishing – nettfisking» er gode kilder til ekspertgruppene.<br>• «Når angrepet treffer bedriften» passer godt sammen med eksemplene fra Hydro og Østre Toten.<br>• «Uønskede hendelser» og «Skadepyramiden» bygger bro til presentasjonen om risiko og grunnprinsipper.</p>
+<p>Utenfor NDLA: Verizon DBIR (statistikk, engelsk, ny utgave hvert år), nettvett.no og nsm.no.</p></aside>
 </section>
 </div>
 </div>
@@ -231,6 +258,23 @@ document.getElementById("bScreen").onclick = async () => {
     await document.documentElement.requestFullscreen({ screen: other });
   } catch (e) { msg("Tillatelsen er gitt – trykk «Vis på skjerm 2» én gang til. Virker det ikke: dra vinduet til skjerm 2 og trykk F.", 8000); }
 };
+/* Notatpanel */
+const np = document.getElementById("npTxt"), bRead = document.getElementById("bRead");
+const escH = (t) => t.replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const linkify = (t) => escH(t).replace(/https?:\/\/[^\s)»]+[^\s)».,;:]/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+const fill = () => {
+  const s = Reveal.getCurrentSlide(), a = s && s.querySelector("aside.notes");
+  np.innerHTML = a && a.textContent.trim() ? a.innerHTML : "<p><i>Ingen notater til dette lysbildet.</i></p>";
+  const w = document.createTreeWalker(np, NodeFilter.SHOW_TEXT), nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n => { if (!/https?:\/\//.test(n.data) || n.parentElement.closest("a")) return; const span = document.createElement("span"); span.innerHTML = linkify(n.data); n.replaceWith(span); });
+  np.scrollTop = 0; const i = Reveal.getIndices(); document.getElementById("npT").textContent = "Notater · lysbilde " + (i.h + 1);
+};
+const setNotes = (on) => { document.body.classList.toggle("np-on", on); bRead.setAttribute("aria-pressed", on); bRead.textContent = on ? "Skjul notater" : "Notater"; try { localStorage.setItem("ds-notes", on ? "1" : "0"); } catch (e) {} if (on) fill(); setTimeout(() => Reveal.layout(), 30); };
+bRead.onclick = () => setNotes(!document.body.classList.contains("np-on"));
+document.getElementById("npClose").onclick = () => setNotes(false);
+Reveal.on("slidechanged", () => { if (document.body.classList.contains("np-on")) fill(); });
+Reveal.addKeyBinding({ keyCode: 78, key: "N", description: "Vis/skjul notater" }, () => setNotes(!document.body.classList.contains("np-on")));
+Reveal.on("ready", () => { let on = false; try { on = localStorage.getItem("ds-notes") === "1"; } catch (e) {} if (on && !receiver) setNotes(true); });
 const help = document.getElementById("help");
 document.getElementById("bHelp").onclick = () => { help.classList.add("on"); document.getElementById("helpClose").focus(); };
 document.getElementById("helpClose").onclick = () => help.classList.remove("on");

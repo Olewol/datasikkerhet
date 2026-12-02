@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbeidsbok – Datasikkerhet</title>
+<link rel="stylesheet" href="../felles.css">
+<style>
+:root{--bg:#F5F6F8;--panel:#FFFFFF;--ink:#16181D;--muted:#596170;--accent:#4F46E5;--accent-ink:#FFFFFF;--line:#DCE0E6}
+header.top{position:static}
+.part{margin-top:34px;scroll-margin-top:70px}
+.part>h2{display:flex;align-items:center;gap:12px;font-size:24px;margin:0 0 4px}
+.part>h2 .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:16px;flex:none}
+.part>.lead{margin-bottom:8px}
+.field{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;scroll-margin-top:70px}
+.field>label,.field>.lbl{display:block;font-weight:600;margin-bottom:4px}
+.field .hint{color:var(--muted);font-size:14px;margin:0 0 8px}
+.field .req{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:2px}
+.field.missing{border-color:#D97706;box-shadow:0 0 0 2px rgba(217,119,6,.25)}
+textarea,input[type=text],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:84px;line-height:1.5}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;background:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;left:0;top:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--bg);font-size:15px}
+.opt input:checked+span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.opt input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-weight:400;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:6px 6px;border-bottom:1px solid var(--line)}
+table.t td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t td.fx{font-weight:600;white-space:normal;min-width:140px}
+table.t input,table.t select{padding:7px 9px;border-radius:8px;min-width:110px}
+table.t td.risk b{display:inline-block;min-width:92px;text-align:center;border-radius:8px;padding:6px 8px;font-size:14px}
+.r-l{background:#DCFCE7;color:#14532D}.r-m{background:#FEF3C7;color:#78350F}.r-h{background:#FEE2E2;color:#7F1D1D}
+table.t.compact td.fx{width:150px}
+table.t.compact textarea{min-height:52px}
+.addrow{all:unset;cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;margin-top:8px;display:inline-block}
+.scale td.g{min-width:220px}
+.scale .opts{flex-wrap:nowrap;gap:6px}
+.scale .opt span{padding:6px 11px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--muted);font-size:13px;margin:4px 0 8px}
+.status321{padding:10px 12px;border-radius:10px;background:var(--bg);border-left:4px solid var(--accent);font-size:15px}
+.appres li{margin:4px 0}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.who label{font-size:14px;color:var(--muted);display:block;margin-bottom:3px}
+.jump{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,16px)}
+.jump a{flex:none}
+.jump a{text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+.jump a b{color:var(--muted);font-weight:400;margin-left:4px}
+.done-list{list-style:none;padding:0;margin:8px 0 0}
+.done-list li{padding:5px 0}
+.done-list a{color:inherit}
+.btn[aria-disabled=true]{opacity:.5}
+#saved{font-size:13px;color:var(--muted);white-space:nowrap}
+#doc{display:none;background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:32px 40px;margin-top:16px;font:15px/1.55 Calibri,"Segoe UI",Arial,sans-serif}
+#doc.on{display:block}
+#doc h1{font-size:28px;margin:0 0 10px}#doc h2{font-size:20px;color:#1F3A5F;margin:26px 0 8px}#doc h3{font-size:16px;margin:16px 0 4px}
+#doc p{margin:0 0 8px;white-space:pre-wrap}#doc .m{color:#6B7280;font-style:italic}
+#doc table{border-collapse:collapse;width:100%;margin:4px 0 12px}#doc th,#doc td{border:1px solid #A9B1BC;padding:4px 8px;text-align:left;vertical-align:top;white-space:pre-wrap}#doc th{background:#E8ECF2}
+@media(max-width:760px){.intro{grid-template-columns:1fr}.scale td.g{min-width:0}.scale tr{display:grid}.scale thead{display:none}.scale td{border:0;padding:4px 0}.scale tr{border-bottom:1px solid var(--line);padding:6px 0}table.t.compact thead{display:none}table.t.compact tr{display:grid;padding:4px 0}table.t.compact td{border:0;padding:3px 0;width:auto}table.t.compact td.fx{width:auto;min-width:0}}
+@media print{
+  body{background:#fff}
+  header.top,nav.tabs,.jump,main>*:not(#doc),footer{display:none!important}
+  main{padding:0;max-width:none}
+  #doc{display:block!important;border:0;padding:0;margin:0}
+  #doc h2,#doc h3{break-after:avoid}#doc tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Arbeidsbok</b><span id="sub">Datasikkerhet</span></div>
+  <div style="display:flex;gap:10px;align-items:center"><span id="saved" aria-live="polite"></span><a class="home" href="../../">← Alle ressurser</a></div>
+</header>
+<nav class="tabs" aria-label="Velg tema" id="tabs"></nav>
+<div class="jump" id="jump" aria-label="Deler av arbeidsboka"></div>
+<main id="main">
+  <div class="intro">
+    <div>
+      <h1 id="h1">Arbeidsbok</h1>
+      <p class="lead" id="lead"></p>
+      <div class="btns" id="links"></div>
+    </div>
+    <div class="card" style="margin:0">
+      <b>Om deg</b>
+      <p class="hint" style="color:var(--muted);font-size:14px;margin:2px 0 10px">Kommer øverst i dokumentet. Lagres bare i denne nettleseren.</p>
+      <div class="who">
+        <div><label for="navn">Navn</label><input type="text" id="navn" autocomplete="name"></div>
+        <div><label for="klasse">Klasse</label><input type="text" id="klasse"></div>
+      </div>
+    </div>
+  </div>
+  <div id="parts"></div>
+  <div class="part" id="ferdig">
+    <h2><span class="n">✓</span>Ferdig – last ned</h2>
+    <p class="lead">Når refleksjonsspørsmålene er besvart, kan du laste ned alt du har skrevet som et Word-dokument, eller skrive ut / lagre som PDF.</p>
+    <div class="card">
+      <b id="reqT">Refleksjon</b>
+      <ul class="done-list" id="reqList"></ul>
+      <div class="btns">
+        <button class="btn" id="bDocx">Last ned Word-dokument</button>
+        <button class="btn ghost" id="bPrint">Skriv ut / lagre som PDF</button>
+        <button class="btn ghost" id="bPrev" aria-expanded="false">Forhåndsvis</button>
+      </div>
+    </div>
+    <details class="card">
+      <summary><b>Bytte PC eller nettleser?</b></summary>
+      <p style="color:var(--muted);font-size:15px">Svarene lagres bare i denne nettleseren. Med en sikkerhetskopi kan du fortsette på en annen maskin.</p>
+      <div class="btns">
+        <button class="btn ghost" id="bSave">Lagre sikkerhetskopi (.json)</button>
+        <label class="btn ghost" for="fLoad" style="cursor:pointer" title="Erstatter svarene i arbeidsboka med svarene i filen">Hent sikkerhetskopi</label><input type="file" id="fLoad" accept=".json,application/json" class="sr">
+        <button class="btn ghost" id="bClear">Tøm denne arbeidsboka</button>
+      </div>
+    </details>
+  </div>
+  <div id="doc" aria-label="Forhåndsvisning av dokumentet"></div>
+</main>
+<footer>Ingenting du skriver sendes noe sted – alt lagres lokalt i nettleseren din. Del av ressurssiden Datasikkerhet for Vg1 IT og medieproduksjon.</footer>
+<script src="temaer.js"></script>
+<script src="docx.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SCALE = ["Ikke ennå", "Litt", "Ganske godt", "Kan forklare det for andre"];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return this["_" + k] ?? d; } },
+  set(k, v) { this["_" + k] = v; try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+};
+let N = +(new URLSearchParams(location.search).get("tema")) || 1; if (!TEMAER[N]) N = 1;
+let T, V;
+const key = () => "ds-arbeidsbok-" + N;
+let saveT;
+const persist = () => { clearTimeout(saveT); saveT = setTimeout(() => { const ok = store.set(key(), V); $("saved").textContent = ok ? "Lagret " + new Date().toLocaleTimeString("no", { hour: "2-digit", minute: "2-digit" }) : "Kunne ikke lagre i nettleseren"; updateReq(); }, 250); };
+
+/* ---------- felt ---------- */
+const allFields = () => [...T.before, ...T.during, ...T.after];
+const words = (s) => String(s || "").trim().split(/\s+/).filter(Boolean).length;
+const filled = (f) => { const v = V[f.id]; if (f.type === "area" || f.type === "text" || f.type === "choice") return !!String(v || "").trim(); return !!v; };
+function riskOf(row) { const s = +row.c1, k = +row.c2; if (!s || !k) return null; const r = s * k; return { r, l: r >= 9 ? "Høy" : r >= 4 ? "Middels" : "Lav", c: r >= 9 ? "r-h" : r >= 4 ? "r-m" : "r-l" }; }
+function tableRows(f) {
+  let rows = V[f.id];
+  const base = f.fixed ? f.fixed.length : (f.n || 3);
+  if (!Array.isArray(rows)) rows = Array.from({ length: base }, (_, i) => f.prefill && f.prefill[i] ? { c0: f.prefill[i] } : {});
+  if (f.fixed) f.fixed.forEach((t, i) => { rows[i] = { ...(rows[i] || {}), c0: t }; });
+  return rows;
+}
+function renderField(f) {
+  const v = V[f.id];
+  const head = (lbl, forId) => `${forId ? `<label for="${forId}">` : '<span class="lbl">'}${esc(lbl)}${f.req ? '<span class="req">Må besvares</span>' : ""}${forId ? "</label>" : "</span>"}${f.hint ? `<p class="hint">${esc(f.hint)}</p>` : ""}`;
+  const fid = "f_" + f.id;
+  if (f.type === "note") return `<div class="field" style="background:transparent;border-style:dashed">${f.html}</div>`;
+  if (f.type === "area") return `<div class="field" id="w_${f.id}">${head(f.label, fid)}<textarea id="${fid}" data-k="${f.id}" rows="${f.rows || 4}">${esc(v || "")}</textarea></div>`;
+  if (f.type === "text") return `<div class="field" id="w_${f.id}">${head(f.label, fid)}<input type="text" id="${fid}" data-k="${f.id}" value="${esc(v || "")}" placeholder="${esc(f.ph || "")}"></div>`;
+  if (f.type === "choice") return `<div class="field" id="w_${f.id}" role="radiogroup" aria-labelledby="l_${f.id}"><span class="lbl" id="l_${f.id}">${esc(f.label)}</span>${f.hint ? `<p class="hint">${esc(f.hint)}</p>` : ""}<div class="opts">${f.o.map(o => `<label class="opt"><input type="radio" name="${fid}" data-k="${f.id}" value="${esc(o)}"${v === o ? " checked" : ""}><span>${esc(o)}</span></label>`).join("")}</div></div>`;
+  if (f.type === "check") { const a = Array.isArray(v) ? v : []; return `<div class="field" id="w_${f.id}">${head(f.label)}<div class="checks">${f.items.map((it, i) => `<label><input type="checkbox" data-k="${f.id}" data-i="${i}"${a.includes(i) ? " checked" : ""}>${esc(it)}</label>`).join("")}</div></div>`; }
+  if (f.type === "table") {
+    const rows = tableRows(f);
+    const cell = (c, ci, r, ri) => {
+      if (ci === 0 && f.fixed) return `<td class="fx">${esc(r.c0)}</td>`;
+      if (c.calc) { const x = riskOf(r); return `<td class="risk" data-risk="${ri}">${x ? `<b class="${x.c}">${x.r} · ${x.l}</b>` : '<span style="color:var(--muted)">–</span>'}</td>`; }
+      const val = r["c" + ci] || "", lab = `aria-label="${esc((f.fixed ? r.c0 + ": " : "Rad " + (ri + 1) + ": ") + (c.l || "Svar"))}"`;
+      if (c.o) return `<td><select data-k="${f.id}" data-r="${ri}" data-c="${ci}" ${lab}><option value=""></option>${c.o.map(o => `<option${val === o ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></td>`;
+      if (f.compact) return `<td><textarea data-k="${f.id}" data-r="${ri}" data-c="${ci}" rows="2" ${lab}>${esc(val)}</textarea></td>`;
+      return `<td><input type="text" data-k="${f.id}" data-r="${ri}" data-c="${ci}" value="${esc(val)}" ${lab}></td>`;
+    };
+    return `<div class="field" id="w_${f.id}">${head(f.label)}<div class="tw"><table class="t${f.compact ? " compact" : ""}"><thead><tr>${f.cols.map(c => `<th scope="col">${esc(c.l)}</th>`).join("")}</tr></thead><tbody>${rows.map((r, ri) => `<tr>${f.cols.map((c, ci) => cell(c, ci, r, ri)).join("")}</tr>`).join("")}</tbody></table></div>${f.add ? `<button class="addrow" data-add="${f.id}">+ Legg til rad</button>` : ""}</div>`;
+  }
+  if (f.type === "rule321") return `<div class="field" id="w_${f.id}"><span class="lbl">Følger planen 3-2-1-regelen?</span><div class="status321" id="s321" aria-live="polite">${rule321()}</div></div>`;
+  if (f.type === "apps") return `<div class="field" id="w_${f.id}"><span class="lbl">Resultater fra appene</span><p class="hint">Hentes fra denne nettleseren og tas med i dokumentet.</p><ul class="appres">${appResults().map(([n, r, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>: ${esc(r)}</li>`).join("")}</ul></div>`;
+  return "";
+}
+function rule321() {
+  const rows = tableRows(allFields().find(f => f.type === "table" && f.id === "backup")).filter(r => (r.c1 || "").trim() || r.c2);
+  if (!rows.length) return "Fyll ut tabellen over, så sjekker vi planen.";
+  const types = new Set(rows.map(r => r.c2).filter(Boolean)), off = rows.some(r => r.c3 === "Ja");
+  const a = [rows.length >= 3 ? "✓ 3 kopier" : `✗ ${rows.length} av 3 kopier`, types.size >= 2 ? "✓ minst 2 lagringstyper" : "✗ trenger minst 2 ulike lagringstyper", off ? "✓ minst 1 kopi frakoblet eller et annet sted" : "✗ ingen kopi er frakoblet eller et annet sted"];
+  return a.join(" · ") + (rows.length >= 3 && types.size >= 2 && off ? " – planen følger 3-2-1!" : "");
+}
+function appResults() {
+  return T.apps.map(a => {
+    const st = store.get(a.key, {});
+    if (a.missions) { const d = Object.values(st).filter(Boolean).length; return [a.name, d ? `${d} av ${a.missions} oppdrag løst` : "ingen oppdrag løst ennå i denne nettleseren", a.url]; }
+    const res = Object.entries(a.parts).filter(([k]) => st[k]).map(([k, n]) => `${n} ${st[k][0]}/${st[k][1]}`);
+    return [a.name, res.length ? res.join(", ") : "ingen resultater ennå i denne nettleseren", a.url];
+  });
+}
+function scaleBlock(phase) {
+  const s = V["skala_" + phase] || {};
+  return `<div class="field" id="w_skala_${phase}"><span class="lbl">Egenvurdering ${phase === "for" ? "før" : "etter"}: Hvor godt kan du dette?</span><div class="legend">${SCALE.map((t, i) => `<span><b>${i + 1}</b> ${esc(t)}</span>`).join("")}</div><div class="tw"><table class="t scale"><thead><tr><th scope="col">Jeg kan …</th><th scope="col">Vurdering</th></tr></thead><tbody>${T.goals.map((g, gi) => `<tr><td class="g">${esc(g)}</td><td><div class="opts" role="radiogroup" aria-label="${esc(g)}">${SCALE.map((t, i) => `<label class="opt" title="${esc(t)}"><input type="radio" name="sk_${phase}_${gi}" data-scale="${phase}" data-g="${gi}" value="${i + 1}"${s[gi] == i + 1 ? " checked" : ""}><span>${i + 1}</span></label>`).join("")}</div></td></tr>`).join("")}</tbody></table></div></div>`;
+}
+
+/* ---------- side ---------- */
+function render() {
+  T = TEMAER[N]; V = store.get(key(), {});
+  document.documentElement.style.setProperty("--accent", T.color);
+  document.title = `Arbeidsbok ${N}: ${T.title} – Datasikkerhet`;
+  $("sub").textContent = `Tema ${N} · ${T.title}`;
+  $("tabs").innerHTML = Object.entries(TEMAER).map(([n, t]) => `<button data-n="${n}" aria-selected="${+n === N}">${n} · ${esc(t.short)}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => { N = +b.dataset.n; try { history.replaceState(null, "", "?tema=" + N); } catch (e) {} render(); window.scrollTo(0, 0); });
+  $("h1").textContent = `Arbeidsbok ${N}: ${T.title}`;
+  $("lead").textContent = "Bruk arbeidsboka før, under og etter presentasjonen. Svarene lagres automatisk i nettleseren din. Til slutt kan du laste ned alt som et dokument.";
+  $("links").innerHTML = `<a class="btn ghost" href="../../presentasjoner/${T.deck}/" target="_blank" rel="noopener">Åpne presentasjonen</a>` + T.apps.map(a => `<a class="btn ghost" href="${a.url}" target="_blank" rel="noopener">${esc(a.name)}</a>`).join("");
+  const parts = [
+    ["for", "1", "Før", "Gjør dette før presentasjonen. Det finnes ingen feil svar – poenget er å se hva du kan fra før.", [scaleBlock("for"), ...T.before.map(renderField)]],
+    ["under", "2", "Underveis", "Notater og oppgaver til aktivitetene i presentasjonen og appene. Fyll ut det som passer.", T.during.map(renderField)],
+    ["etter", "3", "Etter", "Refleksjonsspørsmålene må besvares før du kan laste ned dokumentet. Svar med egne ord og gjerne med eksempler.", [...T.after.map(renderField), scaleBlock("etter")]],
+  ];
+  $("parts").innerHTML = parts.map(([id, n, h, l, f]) => `<div class="part" id="${id}"><h2><span class="n">${n}</span>${h}</h2><p class="lead">${l}</p>${f.join("")}</div>`).join("");
+  $("jump").innerHTML = parts.map(([id, n, h]) => `<a href="#${id}">${n} · ${h}</a>`).join("") + `<a href="#ferdig">✓ Last ned</a>`;
+  const me = store.get("ds-arbeidsbok-meg", {}); $("navn").value = me.navn || ""; $("klasse").value = me.klasse || "";
+  $("doc").classList.remove("on"); $("bPrev").setAttribute("aria-expanded", "false"); $("bPrev").textContent = "Forhåndsvis";
+  $("saved").textContent = ""; updateReq();
+}
+function onInput(e) {
+  const el = e.target;
+  if (el.id === "navn" || el.id === "klasse") { store.set("ds-arbeidsbok-meg", { navn: $("navn").value, klasse: $("klasse").value }); return; }
+  if (el.dataset.scale) { const k = "skala_" + el.dataset.scale; V[k] = { ...(V[k] || {}), [el.dataset.g]: +el.value }; persist(); return; }
+  const k = el.dataset.k; if (!k) return;
+  const f = allFields().find(x => x.id === k);
+  if (f.type === "check") { const a = new Set(V[k] || []); el.checked ? a.add(+el.dataset.i) : a.delete(+el.dataset.i); V[k] = [...a].sort((a, b) => a - b); }
+  else if (f.type === "table") {
+    const rows = tableRows(f); rows[+el.dataset.r] = { ...rows[+el.dataset.r], ["c" + el.dataset.c]: el.value }; V[k] = rows;
+    if (f.risk) { const td = el.closest("tr").querySelector("td.risk"), x = riskOf(rows[+el.dataset.r]); td.innerHTML = x ? `<b class="${x.c}">${x.r} · ${x.l}</b>` : '<span style="color:var(--muted)">–</span>'; }
+    if (k === "backup" && $("s321")) setTimeout(() => $("s321").textContent = rule321(), 0);
+  } else V[k] = el.value;
+  if (f.req) $("w_" + k).classList.remove("missing");
+  persist();
+}
+document.addEventListener("input", onInput);
+document.addEventListener("change", (e) => { if (e.target.type === "radio" || e.target.type === "checkbox" || e.target.tagName === "SELECT") onInput(e); });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-add]"); if (!b) return;
+  const f = allFields().find(x => x.id === b.dataset.add), rows = tableRows(f); rows.push({}); V[f.id] = rows; store.set(key(), V);
+  const w = $("w_" + f.id); w.outerHTML = renderField(f); $("w_" + f.id).querySelector("tbody tr:last-child input, tbody tr:last-child select")?.focus();
+});
+
+/* ---------- krav og eksport ---------- */
+const MINW = 3;
+function missing() { return T.after.filter(f => f.req && words(V[f.id]) < MINW); }
+function updateReq() {
+  const req = T.after.filter(f => f.req), miss = missing();
+  $("reqT").textContent = miss.length ? `Refleksjon: ${req.length - miss.length} av ${req.length} besvart` : "Alle refleksjonsspørsmålene er besvart";
+  $("reqList").innerHTML = req.map(f => `<li>${words(V[f.id]) >= MINW ? "✓" : "○"} <a href="#w_${f.id}">${esc(f.label)}</a></li>`).join("");
+  ["bDocx", "bPrint"].forEach(id => $(id).setAttribute("aria-disabled", miss.length > 0));
+  $("bDocx").title = $("bPrint").title = miss.length ? "Besvar refleksjonsspørsmålene først" : "";
+  const ja = $("jump").querySelector('a[href="#etter"]'); if (ja) ja.innerHTML = `3 · Etter <b>${req.length - miss.length}/${req.length}</b>`;
+}
+function guard() { const m = missing(); if (!m.length) return true; m.forEach(f => $("w_" + f.id).classList.add("missing")); $("w_" + m[0].id).scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => $("f_" + m[0].id)?.focus({ preventScroll: true }), 400); return false; }
+function blocks() {
+  const me = store.get("ds-arbeidsbok-meg", {}), B = [];
+  const d = new Date().toLocaleDateString("no", { day: "2-digit", month: "2-digit", year: "numeric" });
+  B.push({ t: "title", text: `Arbeidsbok ${N}: ${T.title}` });
+  B.push({ t: "p", text: `Navn: ${me.navn || "–"}    Klasse: ${me.klasse || "–"}    Dato: ${d}` });
+  B.push({ t: "muted", text: "Datasikkerhet · Vg1 IT og medieproduksjon" });
+  const sf = V.skala_for || {}, se = V.skala_etter || {}, lab = (n) => n ? `${n} – ${SCALE[n - 1]}` : "–";
+  B.push({ t: "h1", text: "Egenvurdering" });
+  B.push({ t: "table", w: [.56, .22, .22], header: ["Jeg kan …", "Før", "Etter"], rows: T.goals.map((g, i) => [g, lab(sf[i]), lab(se[i])]) });
+  const out = (f) => {
+    if (["note", "apps"].includes(f.type)) return;
+    if (f.type === "rule321") { B.push({ t: "p", text: "3-2-1-sjekk: " + rule321() }); return; }
+    B.push({ t: "h2", text: f.label });
+    if (f.type === "check") { const a = V[f.id] || []; f.items.forEach((it, i) => B.push({ t: "p", text: (a.includes(i) ? "☑ " : "☐ ") + it })); return; }
+    if (f.type === "table") {
+      const rows = tableRows(f).filter((r, i) => f.fixed || f.cols.some((c, ci) => !c.calc && String(r["c" + ci] || "").trim()));
+      const filledAny = rows.some(r => f.cols.some((c, ci) => (ci > 0 || !f.fixed) && !c.calc && String(r["c" + ci] || "").trim()));
+      if (!filledAny) { B.push({ t: "muted", text: "Ikke fylt ut." }); return; }
+      B.push({ t: "table", w: f.fixed && f.cols.length === 2 ? [.3, .7] : null, header: f.cols.map(c => c.l), rows: rows.map(r => f.cols.map((c, ci) => c.calc ? (riskOf(r) ? `${riskOf(r).r} (${riskOf(r).l})` : "") : (r["c" + ci] || ""))) });
+      return;
+    }
+    const v = String(V[f.id] || "").trim(); B.push(v ? { t: "p", text: v } : { t: "muted", text: "Ikke besvart." });
+  };
+  B.push({ t: "h1", text: "Før" }); T.before.forEach(out);
+  B.push({ t: "h1", text: "Underveis" }); T.during.forEach(out);
+  B.push({ t: "h1", text: "Etter – refleksjon" }); T.after.forEach(out);
+  B.push({ t: "h1", text: "Resultater fra appene" }); appResults().forEach(([n, r]) => B.push({ t: "p", text: `${n}: ${r}` }));
+  return B;
+}
+function toHtml(B) {
+  return B.map(b => b.t === "title" ? `<h1>${esc(b.text)}</h1>` : b.t === "h1" ? `<h2>${esc(b.text)}</h2>` : b.t === "h2" ? `<h3>${esc(b.text)}</h3>` : b.t === "muted" ? `<p class="m">${esc(b.text)}</p>`
+    : b.t === "table" ? `<table>${b.header ? `<tr>${b.header.map(h => `<th>${esc(h)}</th>`).join("")}</tr>` : ""}${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : `<p>${esc(b.text)}</p>`).join("");
+}
+const fname = (ext) => { const me = store.get("ds-arbeidsbok-meg", {}); return `Arbeidsbok ${N} - ${T.short}${me.navn ? " - " + me.navn : ""}.${ext}`.replace(/[\\/:*?"<>|]/g, ""); };
+function download(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+$("bDocx").onclick = () => { if (!guard()) return; const me = store.get("ds-arbeidsbok-meg", {}); download(Docx.build(blocks(), { title: `Arbeidsbok ${N}: ${T.title}`, author: me.navn || "" }), fname("docx")); };
+$("bPrint").onclick = () => { if (!guard()) return; $("doc").innerHTML = toHtml(blocks()); setTimeout(() => window.print(), 50); };
+$("bPrev").onclick = () => { const on = !$("doc").classList.contains("on"); $("doc").innerHTML = on ? toHtml(blocks()) : ""; $("doc").classList.toggle("on", on); $("bPrev").setAttribute("aria-expanded", on); $("bPrev").textContent = on ? "Skjul forhåndsvisning" : "Forhåndsvis"; if (on) $("doc").scrollIntoView({ behavior: "smooth" }); };
+$("bSave").onclick = () => download(new Blob([JSON.stringify({ arbeidsbok: N, versjon: 1, lagret: new Date().toISOString(), svar: V, meg: store.get("ds-arbeidsbok-meg", {}) }, null, 1)], { type: "application/json" }), fname("json"));
+$("fLoad").onchange = async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  try { const j = JSON.parse(await file.text()); if (!j.svar || !TEMAER[j.arbeidsbok]) throw 0; N = j.arbeidsbok; store.set("ds-arbeidsbok-" + N, j.svar); if (j.meg) store.set("ds-arbeidsbok-meg", j.meg); try { history.replaceState(null, "", "?tema=" + N); } catch (x) {} render(); $("saved").textContent = "Sikkerhetskopien er hentet"; }
+  catch (x) { $("saved").textContent = "Filen kunne ikke leses som en arbeidsbok"; }
+  e.target.value = "";
+};
+$("bClear").onclick = () => { const b = $("bClear"); if (b.dataset.arm) { store.set(key(), {}); delete b.dataset.arm; b.textContent = "Tøm denne arbeidsboka"; render(); $("saved").textContent = "Arbeidsboka er tømt"; } else { b.dataset.arm = 1; b.textContent = "Trykk igjen for å slette alle svar"; setTimeout(() => { delete b.dataset.arm; b.textContent = "Tøm denne arbeidsboka"; }, 5000); } };
+window.addEventListener("storage", (e) => { if (e.key && e.key.startsWith("ds-") && e.key !== key()) document.querySelectorAll("#w_apps").forEach(w => { const f = T.during.find(x => x.type === "apps"); if (f) w.outerHTML = renderField(f); }); });
+render();
+}
+</script>
+</body>
+</html>

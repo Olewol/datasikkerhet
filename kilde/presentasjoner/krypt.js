@@ -18,9 +18,9 @@ const MONO = "Courier New";
 
   d.addSection("Innledning");
   const t = d.titleSlide("Kryptering", "Hvordan vi holder data hemmelige – fra Cæsar til kvantedatamaskiner", I.lock,
-`Velkommen. Presentasjonen dekker historikk, symmetrisk og asymmetrisk kryptering, hybridkryptering (slik HTTPS fungerer), hashing, kryptering i hverdagen, hva kryptering ikke beskytter mot, og post-kvantekryptografi. De praktiske øvingene ligger i presentasjonen «Kryptering – praktiske øvinger» og i Kryptolab.
+`Denne presentasjonen handler om kryptering: historien, symmetrisk og asymmetrisk kryptering, hybridkryptering (slik HTTPS fungerer), hashing, kryptering i hverdagen, hva kryptering ikke beskytter mot, og post-kvantekryptografi. Du kan prøve alt i praksis i presentasjonen «Kryptering – praktiske øvinger» og i Kryptolab.
 
-Åpningsspørsmål: «Hvor mange ganger har dere brukt kryptering i dag?» Riktig svar: hundrevis – hver gang de har åpnet en nettside med https, sendt en Snap eller låst opp mobilen.`);
+Et spørsmål å tenke på: Hvor mange ganger har du brukt kryptering i dag? Sannsynligvis hundrevis – hver gang du har åpnet en nettside med https, sendt en melding eller låst opp mobilen.`);
   t.addText("Khl Rod → Hei Ola", { x: 0.6, y: 4.45, w: 6, h: 0.45, fontSize: 16, fontFace: MONO, color: C.accent3, isTextBox: true, margin: 0, objectName: "Chifferpynt" });
 
   // Kompetansemål
@@ -33,20 +33,30 @@ const MONO = "Courier New";
     "drøfte for og mot bakdører i krypterte tjenester",
   ], G.GOALNOTE + `
 
-Kobling til læreplanen: HTTPS, ende-til-ende-kryptering og disk-kryptering handler om hvordan internett brukes til kommunikasjon og lagring (T9). Kryptering er et sentralt tiltak mot uønsket spredning av data (T12), og løsepengevirus viser at kryptering også kan være en trussel (T10). Diskusjonen om bakdører knytter teknologi og sikkerhet til åpne og demokratiske prosesser (P11).`);
+Kobling til læreplanen: HTTPS, ende-til-ende-kryptering og diskkryptering handler om hvordan internett brukes til kommunikasjon og lagring (T9). Kryptering er et sentralt tiltak mot uønsket spredning av data (T12), og løsepengevirus viser at kryptering også kan være en trussel (T10). Diskusjonen om bakdører knytter teknologi og sikkerhet til åpne og demokratiske prosesser (P11).`);
+  d.workbookSlide(4, G.BOOK(4), `Arbeidsboka hører til denne presentasjonen og kan brukes før, under og etter.
+
+• Før: Skriv kort hva du kan fra før, og vurder deg selv mot læringsmålene på forrige lysbilde.
+• Underveis: Skjemaer og sjekklister til aktivitetene, slik at du har notatene samlet ett sted.
+• Etter: Refleksjonsspørsmål og en ny egenvurdering. Sammenlign med det du svarte før.
+
+Svarene lagres automatisk i nettleseren din, og ingenting sendes noe sted. Når refleksjonsspørsmålene er besvart, kan du laste ned alt som Word-dokument eller skrive ut / lagre som PDF.
+
+Arbeidsboka ligger på https://olewol.github.io/datasikkerhet/apper/arbeidsbok/?tema=4`);
+
 
   // Hva er kryptering
   let s = d.content("Hva er kryptering?",
-`Kryptering gjør lesbar informasjon (klartekst) om til uleselig informasjon (chiffertekst) ved hjelp av en algoritme og en nøkkel. Bare den som har riktig nøkkel kan gjøre chifferteksten om til klartekst igjen (dekryptering).
+`Kryptering gjør lesbar informasjon (klartekst) om til uleselig informasjon (chiffertekst) ved hjelp av en algoritme og en nøkkel. Bare den som har riktig nøkkel, kan gjøre chifferteksten om til klartekst igjen (dekryptering).
 
 Tre sentrale begreper:
 • Skjule informasjon – formålet er konfidensialitet (K-en i KIT).
 • Krypteringsnøkkel – hemmeligheten som styrer hvordan algoritmen stokker om dataene. Algoritmen kan godt være kjent for alle; sikkerheten ligger i nøkkelen (Kerckhoffs' prinsipp).
 • Mer enn hemmelighold – kryptografi brukes også til å sikre integritet (at ingen har endret noe) og autentisitet (at avsenderen er den den sier den er), f.eks. med digitale signaturer.
 
-Eksempelet på lysbildet er et Cæsar-chiffer med nøkkel 3: hver bokstav flyttes tre plasser fram i alfabetet. «Hei Ola» blir «Khl Rod».
+Eksempelet på lysbildet er et Cæsar-chiffer med nøkkel 3: Hver bokstav flyttes tre plasser fram i alfabetet. «Hei Ola» blir «Khl Rod».
 
-Vis gjerne Techquickie-videoen her: «Encryption as Fast As Possible» (kort introduksjon, 2015).`);
+Techquickie-videoen «Encryption as Fast As Possible» (2015) er en kort introduksjon på engelsk.`);
   const flow = [["Klartekst", "Hei Ola", C.background2, C.text1], ["Algoritme + nøkkel", "flytt 3 →", C.accent1, C.background1], ["Chiffertekst", "Khl Rod", C.text2, C.accent3]];
   flow.forEach(([h, code, fill, fc], i) => {
     const x = 0.5 + i * 3.15;
@@ -62,12 +72,12 @@ Vis gjerne Techquickie-videoen her: «Encryption as Fast As Possible» (kort int
   s = d.content("Kort historie: fra Cæsar til AES",
 `Kort tidslinje:
 • Cæsar-chifferet (ca. 50 f.Kr.): Julius Cæsar flyttet bokstavene i militære beskjeder. Kan knekkes på sekunder – med det engelske alfabetet finnes bare 25 mulige nøkler (28 med det norske).
-• Enigma (1930–40-tallet): Tysklands krypteringsmaskin under andre verdenskrig. Ble knekt av polske matematikere og senere Alan Turing og teamet i Bletchley Park. Numberphile-videoen viser den lille svakheten som avslørte den: en bokstav ble aldri kryptert til seg selv.
+• Enigma (1930–40-tallet): Tysklands krypteringsmaskin under andre verdenskrig. Ble knekt av polske matematikere og senere Alan Turing og teamet i Bletchley Park. Numberphile-videoen viser den lille svakheten som avslørte den: En bokstav ble aldri kryptert til seg selv.
 • RSA (1977): et av de første offentlige asymmetriske systemene – grunnlaget for sikker handel på nett.
-• AES (2001): dagens standard for symmetrisk kryptering. Brukes i Wi-Fi, disk-kryptering, HTTPS og meldingsapper.
-• 2024: NIST publiserer de første standardene for post-kvantekryptografi (kommer tilbake til dette).
+• AES (2001): dagens standard for symmetrisk kryptering. Brukes i Wi-Fi, diskkryptering, HTTPS og meldingsapper.
+• 2024: NIST publiserer de første standardene for post-kvantekryptografi (mer om det senere).
 
-Poeng: Kryptering har alltid vært et kappløp mellom de som lager koder og de som knekker dem.`);
+Kryptering har alltid vært et kappløp mellom de som lager koder, og de som knekker dem.`);
   const tl = [["ca. 50 f.Kr.", "Cæsar-chifferet", "Flytt bokstavene"], ["1940-tallet", "Enigma", "Knekt i Bletchley Park"], ["1977", "RSA", "Offentlig nøkkel"], ["2001", "AES", "Dagens standard"], ["2024", "Post-kvante", "Nye NIST-standarder"]];
   s.addShape(d.p.ShapeType.line, { x: 0.8, y: 2.55, w: 8.4, h: 0, line: { color: C.accent1, width: 2 }, objectName: "Tidslinje" });
   tl.forEach(([yr, h, b], i) => {
@@ -82,15 +92,14 @@ Poeng: Kryptering har alltid vært et kappløp mellom de som lager koder og de s
 
   // Prøv selv
   s = d.content("Prøv selv: knekk koden",
-`Oppgave (5–10 min, i par):
-1. Dekrypter meldingen. Den er kryptert med Cæsar-chiffer, nøkkel 3 (hver bokstav er flyttet tre plasser FRAM). For å dekryptere: flytt tre plasser TILBAKE.
-   Fasit: GDWDVLNNHUKHW → DATASIKKERHET
-2. Krypter navnet ditt med en nøkkel du velger, og gi det til sidemannen uten å si nøkkelen. Klarer de å knekke det?
-3. Diskuter: Hvor mange mulige nøkler finnes? (25 med det engelske alfabetet, 28 med æ, ø, å.) Hvor lang tid tar det å prøve alle? Dette kalles et brute force-angrep.
+`Prøv selv:
+1. Dekrypter meldingen. Den er kryptert med Cæsar-chiffer, nøkkel 3 – hver bokstav er flyttet tre plasser FRAM. For å dekryptere flytter du tre plasser TILBAKE: G blir D, D blir A, og så videre. Svaret er et ord du har hørt mange ganger i denne serien. Kryptolab-modulen «Cæsar-chiffer» kan sjekke svaret ditt.
+2. Krypter navnet ditt med en nøkkel du velger, og gi det til en annen uten å si nøkkelen. Klarer de å knekke det?
+3. Tenk over: Hvor mange mulige nøkler finnes? (25 med det engelske alfabetet, 28 med æ, ø og å.) Hvor lang tid tar det å prøve alle? Det kalles et brute force-angrep (rå kraft).
 
-Sammenlign: En AES-256-nøkkel har 2^256 mulige verdier – et tall med 78 sifre. Selv alle datamaskiner i verden ville brukt langt lenger tid enn universets alder på å prøve alle.
+Til sammenligning: En AES-256-nøkkel har 2^256 mulige verdier – et tall med 78 sifre. Selv alle datamaskiner i verden ville brukt langt lenger tid enn universets alder på å prøve alle.
 
-Tips: Bruk et chifferhjul (kan skrives ut eller lages av papp) for elever som vil ha noe konkret å holde i.`);
+Et chifferhjul i papp gjør det lettere å flytte bokstavene for hånd – se presentasjonen med praktiske øvinger.`);
   s.addShape(d.p.ShapeType.roundRect, { x: 0.5, y: 1.3, w: 9.0, h: 1.3, rectRadius: 0.08, fill: { color: C.text2 }, line: { color: C.text2, width: 0 }, objectName: "Kodeboks" });
   s.addText("GDWDVLNNHUKHW", { x: 0.5, y: 1.3, w: 9.0, h: 1.3, fontSize: 44, bold: true, fontFace: MONO, color: C.accent3, align: "center", valign: "middle", isTextBox: true, margin: 0, charSpacing: 4, objectName: "Chiffertekst" });
   d.grid(s, [
@@ -115,7 +124,7 @@ Bruksområder:
 
 Problemet: Hvordan får du gitt nøkkelen til mottakeren på en trygg måte? Sender du den over internett, kan den bli fanget opp. Dette kalles nøkkeldistribusjonsproblemet – og det er det asymmetrisk kryptering løser.
 
-Analogi: En vanlig dørnøkkel. Alle som skal inn, trenger en kopi – og jo flere kopier, jo større risiko.`);
+Analogi: en vanlig dørnøkkel. Alle som skal inn, trenger en kopi – og jo flere kopier, jo større risiko.`);
   s.addShape(d.p.ShapeType.roundRect, { x: 0.5, y: 1.3, w: 4.3, h: 2.1, rectRadius: 0.08, fill: { color: C.background2 }, line: { color: C.background2, width: 0 }, objectName: "Symmetrisk figur" });
   [[0.8, "Klartekst", I.file], [3.6, "Klartekst", I.file]].forEach(([x, l, ic]) => {
     s.addShape(d.p.ShapeType.ellipse, { x, y: 1.6, w: 0.75, h: 0.75, fill: { color: C.accent1 }, line: { color: C.accent1, width: 0 } });
@@ -136,19 +145,19 @@ Analogi: En vanlig dørnøkkel. Alle som skal inn, trenger en kopi – og jo fle
 
   // Asymmetrisk
   s = d.content("Asymmetrisk kryptering: et nøkkelpar",
-`Asymmetrisk kryptering (offentlig nøkkel-kryptering).
+`Asymmetrisk kryptering (offentlig nøkkel-kryptering):
 
-• Hver person/tjeneste har et nøkkelpar som henger matematisk sammen.
+• Hver person eller tjeneste har et nøkkelpar som henger matematisk sammen.
 • Den OFFENTLIGE nøkkelen kan deles med alle. Den PRIVATE nøkkelen holdes hemmelig.
 • Det som krypteres med den offentlige nøkkelen, kan bare dekrypteres med den private.
 
 Postkasse-analogien: Den offentlige nøkkelen er som innkastet i en postkasse – alle kan legge inn brev. Den private nøkkelen er nøkkelen til postkassen – bare eieren kan åpne og lese.
 
-Omvendt bruk = digital signatur: Noe som «signeres» med den private nøkkelen kan kontrolleres av alle med den offentlige. Det beviser hvem som sendte det, og at det ikke er endret. BankID og passnøkler bygger på dette.
+Omvendt bruk = digital signatur: Noe som «signeres» med den private nøkkelen, kan kontrolleres av alle med den offentlige. Det beviser hvem som sendte det, og at det ikke er endret. BankID og passnøkler bygger på dette.
 
-Ulempe: Mye tregere enn symmetrisk kryptering.
+Ulempe: mye tregere enn symmetrisk kryptering.
 
-Vis videoen Simply Explained «Asymmetric Encryption – Simply explained» (2017). Computerphile «Public Key Cryptography» er et godt alternativ.`);
+Videoer: «Asymmetric Encryption – Simply explained» (Simply Explained, 2017) og «Public Key Cryptography» (Computerphile).`);
   d.grid(s, [
     { icon: I.mailbox, title: "Offentlig nøkkel", body: "Som innkastet i en postkasse: alle kan legge inn – altså kryptere – en melding til deg." },
     { icon: I.key, iconBg: C.accent4, title: "Privat nøkkel", body: "Som nøkkelen til postkassen: bare du kan åpne og lese. Deles aldri." },
@@ -174,7 +183,7 @@ Asymmetrisk løser nøkkelproblemet, symmetrisk gir fart. Det samme prinsippet b
 
 Kuriositet: Løsepengeviruset WannaCry brukte nøyaktig samme hybridprinsipp for å kryptere ofrenes filer (se Computerphile-videoen i ressurslista).
 
-Oppgave: Klikk på hengelåsen i nettleseren på en nettside og se på sertifikatet. Hvem har utstedt det? Hvor lenge er det gyldig?`);
+Prøv selv: Klikk på hengelåsen i nettleseren på en nettside og se på sertifikatet. Hvem har utstedt det? Hvor lenge er det gyldig?`);
   const st = [["1", "Hent sertifikat", "Nettsidens offentlige nøkkel", I.cert], ["2", "Sjekk tillit", "Utstedt av en CA? Riktig domene?", I.scale], ["3", "Lag øktnøkkel", "Asymmetrisk nøkkelutveksling", I.key], ["4", "Krypter alt", "Symmetrisk (AES) – raskt", I.lock]];
   st.forEach(([n, h, b, ic], i) => {
     const x = 0.5 + i * 2.3;
@@ -193,16 +202,16 @@ Oppgave: Klikk på hengelåsen i nettleseren på en nettside og se på sertifika
   s = d.content("Hashing: et digitalt fingeravtrykk",
 `Hashing er IKKE kryptering, men brukes sammen med det og forveksles ofte.
 
-• En hash-funksjon gjør hvilken som helst mengde data om til et kort «fingeravtrykk» med fast lengde (f.eks. SHA-256 gir 64 heksadesimale tegn).
-• Det er en enveisfunksjon: du kan ikke regne deg tilbake fra hashen til originalen. Det finnes ingen nøkkel.
+• En hashfunksjon gjør hvilken som helst mengde data om til et kort «fingeravtrykk» med fast lengde (f.eks. gir SHA-256 64 heksadesimale tegn).
+• Det er en enveisfunksjon: Du kan ikke regne deg tilbake fra hashen til originalen. Det finnes ingen nøkkel.
 • Endrer du ett tegn, blir hashen helt annerledes (skredeffekten). Se eksempelet: «Hei» og «hei» gir helt ulike verdier.
 
 Bruksområder:
-• Passordlagring: Seriøse tjenester lagrer ikke passordet ditt, bare en hash av det (helst med salt og en treg algoritme som bcrypt/Argon2). Når du logger inn, hashes det du skriver og sammenlignes.
+• Passordlagring: Seriøse tjenester lagrer ikke passordet ditt, bare en hash av det (helst med salt og en treg algoritme som bcrypt eller Argon2). Når du logger inn, hashes det du skriver, og resultatet sammenlignes.
 • Integritet (I-en i KIT): Ved nedlasting av programmer oppgis ofte en SHA-256-sum, så du kan sjekke at filen ikke er endret.
 • Digitale signaturer signerer egentlig hashen av dokumentet.
 
-Hashverdiene på lysbildet er de første 16 tegnene av SHA-256 for «Hei» og «hei» (UTF-8). Elevene kan prøve selv i PowerShell: Get-FileHash, eller på et nettsted for SHA-256.`);
+Hashverdiene på lysbildet er de første 16 tegnene av SHA-256 for «Hei» og «hei» (UTF-8). Du kan prøve selv i Kryptolab-modulen «Hashing» eller i PowerShell med Get-FileHash.`);
   const crypto = require("crypto");
   const hh = (x) => crypto.createHash("sha256").update(x, "utf8").digest("hex").slice(0, 16) + "…";
   [["Hei", hh("Hei")], ["hei", hh("hei")]].forEach(([inp, out], i) => {
@@ -224,13 +233,13 @@ Hashverdiene på lysbildet er de første 16 tegnene av SHA-256 for «Hei» og «
   s = d.content("Kryptering i hverdagen",
 `Kryptering er overalt – stort sett uten at vi merker det.
 
-• HTTPS: Hengelåsen i nettleseren. Nesten all nettrafikk er i dag kryptert.
+• HTTPS: hengelåsen i nettleseren. Nesten all nettrafikk er i dag kryptert.
 • Ende-til-ende-kryptering (E2EE): Bare avsender og mottaker kan lese – ikke engang selskapet som driver tjenesten. Signal, WhatsApp, iMessage og Messenger (standard for private samtaler siden slutten av 2023) bruker E2EE. Vanlig e-post og vanlige SMS er IKKE ende-til-ende-kryptert.
-• Disk-kryptering: Mobiler er kryptert som standard når du har skjermlås. På PC: BitLocker/enhetskryptering (Windows) og FileVault (Mac). Uten dette kan en tyv lese disken ved å koble den til en annen maskin.
+• Diskkryptering: Mobiler er kryptert som standard når du har skjermlås. På PC: BitLocker/enhetskryptering (Windows) og FileVault (Mac). Uten dette kan en tyv lese disken ved å koble den til en annen maskin.
 • Wi-Fi: WPA2/WPA3 krypterer trafikken mellom enheten og ruteren. Åpne nett på kafeer er ofte ukryptert – men HTTPS beskytter fortsatt innholdet.
-• BankID og passnøkler: bygger på asymmetrisk kryptografi og digitale signaturer.
+• BankID og passnøkler bygger på asymmetrisk kryptografi og digitale signaturer.
 
-Spør: Hvilke av appene dere bruker har ende-til-ende-kryptering? Hvordan kan dere sjekke det?`);
+Å tenke over: Hvilke av appene du bruker, har ende-til-ende-kryptering? Hvordan kan du sjekke det?`);
   d.grid(s, [
     { icon: I.globe, title: "HTTPS", body: "Hengelåsen: trafikken mellom deg og nettsiden er kryptert." },
     { icon: I.chat, title: "Ende-til-ende", body: "Signal, WhatsApp, iMessage: bare du og mottakeren kan lese." },
@@ -242,7 +251,7 @@ Spør: Hvilke av appene dere bruker har ende-til-ende-kryptering? Hvordan kan de
 
   // Hva det ikke beskytter
   s = d.content("Det kryptering IKKE beskytter mot",
-`Viktig for å unngå falsk trygghet.
+`Viktig for å unngå falsk trygghet:
 
 • Hengelåsen betyr ikke at siden er trygg. Den betyr bare at forbindelsen er kryptert. Svindlere bruker gratis sertifikater, så phishingsider har ofte hengelås. Sjekk domenenavnet!
 • Metadata: Selv om innholdet er kryptert, kan det være synlig hvem du snakker med, når, hvor ofte og hvor du er.
@@ -259,7 +268,7 @@ Spør: Hvilke av appene dere bruker har ende-til-ende-kryptering? Hvordan kan de
 
   // Kvante
   s = d.content("Kvantedatamaskiner og post-kvantekryptografi",
-`Fremtiden – og hvorfor dette allerede er aktuelt.
+`Fremtiden – og hvorfor dette allerede er aktuelt:
 
 • En stor nok kvantedatamaskin vil med Shors algoritme kunne knekke dagens asymmetriske kryptering (RSA og elliptiske kurver). Symmetrisk kryptering som AES-256 regnes fortsatt som trygg.
 • Slike maskiner finnes ikke ennå, men trusselen kalles «høst nå, dekrypter senere»: Noen kan lagre kryptert trafikk i dag og dekryptere den om 10–15 år. Hemmeligheter som skal holde lenge, må derfor beskyttes nå.
@@ -267,7 +276,7 @@ Spør: Hvilke av appene dere bruker har ende-til-ende-kryptering? Hvordan kan de
 • I mars 2025 valgte NIST algoritmen HQC som reserve for ML-KEM, basert på annen matematikk. Ferdig standard ventes i 2027.
 • Store nettlesere og meldingsapper har allerede begynt å bruke post-kvante-nøkkelutveksling i kombinasjon med klassisk kryptografi.
 
-Video: MinutePhysics «How Quantum Computers Break Encryption | Shor's Algorithm Explained» (2019). For interesserte: Veritasium «What makes quantum computers SO powerful?» (2023).`);
+Videoer: MinutePhysics «How Quantum Computers Break Encryption | Shor's Algorithm Explained» (2019). Vil du gå dypere: Veritasium «What makes quantum computers SO powerful?» (2023).`);
   d.grid(s, [
     { icon: I.atom, title: "Trusselen", body: "Shors algoritme kan knekke RSA og elliptiske kurver. AES-256 regnes som trygg." },
     { icon: I.clock, title: "«Høst nå, dekrypter senere»", body: "Trafikk lagret i dag kan dekrypteres når kvantemaskinene kommer." },
@@ -280,11 +289,11 @@ Video: MinutePhysics «How Quantum Computers Break Encryption | Shor's Algorithm
 
   // Praktisk: Kryptolab
   s = d.content("Prøv det i praksis: Kryptolab",
-`Kryptolab er en nettapp som er laget til dette opplegget. Elevene prøver alt fra Cæsar-chiffer til ekte AES, RSA og digitale signaturer i nettleseren. Ingenting sendes noe sted. Ti oppdrag med automatisk retting, og fremgangen lagres i elevens nettleser.
+`Kryptolab er en nettapp der du kan prøve alt fra Cæsar-chiffer til ekte AES, RSA og digitale signaturer i nettleseren. Ingenting sendes noe sted. Appen har ti oppdrag med automatisk retting, og fremgangen lagres i nettleseren din.
 
-Kryptolab ligger på https://olewol.github.io/datasikkerhet/apper/kryptolab/. Appen må åpnes via https for at de moderne modulene skal virke – ikke direkte fra en lokal fil.
+Kryptolab ligger på https://olewol.github.io/datasikkerhet/apper/kryptolab/. Den må åpnes via https for at de moderne modulene skal virke – ikke direkte fra en lokal fil.
 
-Gjennomføring og fasit står i presentasjonen «Kryptering – praktiske øvinger».`);
+Presentasjonen «Kryptering – praktiske øvinger» går gjennom modulene én for én.`);
   d.grid(s, [
     { icon: I.scroll, title: "Klassisk", body: "Cæsar, frekvensanalyse og Vigenère" },
     { icon: I.hash, title: "Hashing", body: "Integritet og ordbokangrep" },
@@ -298,12 +307,14 @@ Gjennomføring og fasit står i presentasjonen «Kryptering – praktiske øving
   // Diskusjon
   d.addSection("Oppgaver");
   s = d.content("Oppgaver og diskusjon",
-`Oppgaver til slutt (velg etter tid):
+`Oppgaver og spørsmål til diskusjon:
 
 1. Sjekk sertifikatet: Klikk på hengelåsen på tre nettsider (f.eks. nrk.no, skolens nettside, en nettbutikk). Hvem har utstedt sertifikatene? Hvor lenge er de gyldige?
 2. Er PC-en din kryptert? Windows: Innstillinger → Personvern og sikkerhet → Enhetskryptering (eller søk etter BitLocker). Mac: Innstillinger → Personvern og sikkerhet → FileVault.
-3. Diskusjon – bakdører: Myndigheter i flere land, også i EU, har diskutert om meldingstjenester bør kunne skanne innhold eller gi politiet tilgang for å bekjempe alvorlig kriminalitet. Argumenter for: hjelpe politiet å etterforske overgrep og terror. Argumenter mot: en bakdør kan også misbrukes av kriminelle og fremmede stater, og svekker sikkerheten for alle. La elevene argumentere for begge sider før de tar stilling.
-4. Kobling til malware: Hvorfor er kryptering både et forsvarsverktøy og et våpen?`);
+3. Bakdører: Myndigheter i flere land, også i EU, har diskutert om meldingstjenester bør kunne skanne innhold eller gi politiet tilgang for å bekjempe alvorlig kriminalitet. Argumenter for: hjelpe politiet å etterforske overgrep og terror. Argumenter mot: En bakdør kan også misbrukes av kriminelle og fremmede stater, og svekker sikkerheten for alle. Prøv å formulere de beste argumentene for begge sider før du tar stilling selv.
+4. Kobling til skadevare: Hvorfor er kryptering både et forsvarsverktøy og et våpen?
+
+Arbeidsboka har et skjema for oppgavene og argumentene om bakdører.`);
   d.grid(s, [
     { icon: I.cert, title: "1. Sjekk sertifikatet", body: "Klikk på hengelåsen på tre nettsider. Hvem har utstedt sertifikatet?" },
     { icon: I.hdd, title: "2. Er PC-en kryptert?", body: "Se etter BitLocker / enhetskryptering eller FileVault." },
@@ -315,12 +326,12 @@ Gjennomføring og fasit står i presentasjonen «Kryptering – praktiske øving
   d.addSection("Ressurser");
   s = d.content("NDLA og andre interaktive verktøy",
 `NDLA, Teknologiforståelse (IM-IKM vg1), emnet Datasikkerhet:
-• «Kryptering» og «Bruk av kryptering»: fagstoff som repetisjon eller lekse.
-• «Krypteringslek»: gruppelek der hver gruppe krypterer en tekst med egen nøkkel, gir nøkkelen til en vennegruppe og prøver å knekke koden til en fiendegruppe. Kryptolab-modulen «Frekvensanalyse» kan lage tilfeldige nøkler og hjelpe fiendegruppa.
+• «Kryptering» og «Bruk av kryptering»: fagstoff om temaene i presentasjonen.
+• «Krypteringslek»: en gruppelek der hver gruppe krypterer en tekst med egen nøkkel, gir nøkkelen til en vennegruppe og prøver å knekke koden til en fiendegruppe. Kryptolab-modulen «Frekvensanalyse» kan lage tilfeldige nøkler og hjelpe med å knekke koden.
 • «The Imitation Game» + «Oppgaver til The Imitation Game»: filmen om Alan Turing og Enigma.
 
 Andre gratis verktøy (engelsk):
-• CyberChef (britiske GCHQ): «sveitsisk lommekniv» for koding, kryptering og hashing. Mye brukt av sikkerhetsfolk.
+• CyberChef (britiske GCHQ): en «sveitsisk lommekniv» for koding, kryptering og hashing. Mye brukt av sikkerhetsfolk.
 • CrypTool Online: mange klassiske og moderne chiffer, blant annet en Enigma-simulator.
 • Cryptii: enkel, visuell koding og dekoding (Cæsar, Enigma, Base64 m.m.).`);
   d.linkGrid(s, [
@@ -331,14 +342,14 @@ Andre gratis verktøy (engelsk):
     { title: "CyberChef", sub: "GCHQ · koding, kryptering, hashing", url: "https://gchq.github.io/CyberChef/" },
     { title: "CrypTool Online", sub: "Chiffer og Enigma-simulator", url: "https://www.cryptool.org/en/cto/" },
     { title: "Cryptii", sub: "Visuell koding og dekoding", url: "https://cryptii.com/" },
-    { title: "Kryptolab", sub: "Laget til dette opplegget", url: G.KLAB },
+    { title: "Kryptolab", sub: "Ni moduler og ti oppdrag", url: G.KLAB },
   ], { cols: 2, h: 3.85, ch: 0.8 });
 
   // Videoer
   s = d.content("Videoer",
-`Alle kortene er klikkbare i lysbildefremvisning. Videoene er på engelsk – slå på teksting ved behov.
+`Alle kortene er klikkbare i lysbildefremvisningen. Videoene er på engelsk – slå på teksting ved behov.
 
-Forslag til rekkefølge: Techquickie (kort intro) → Simply Explained (asymmetrisk) → Art of the Problem (nøkkelutveksling, visuelt) → Computerphile (fordypning) → MinutePhysics (kvante).`);
+En naturlig rekkefølge: Techquickie (kort intro) → Simply Explained (asymmetrisk) → Art of the Problem (nøkkelutveksling, visuelt) → Computerphile (mer i dybden) → MinutePhysics (kvante).`);
   d.linkGrid(s, [
     { video: true, title: "Encryption as Fast As Possible", sub: "Techquickie (2015)", url: "https://www.youtube.com/watch?v=dut9EnbFym0" },
     { video: true, title: "Asymmetric Encryption", sub: "Simply Explained (2017)", url: "https://www.youtube.com/watch?v=AQDCe585Lnc" },

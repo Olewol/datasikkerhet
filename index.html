@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datasikkerhet – Vg1 IKM</title>
-<meta name="description" content="Presentasjoner, interaktive apper, oppgaver og NDLA-ressurser om datasikkerhet for Vg1 IT og medieproduksjon.">
+<meta name="description" content="Presentasjoner, arbeidsbøker, interaktive apper og NDLA-ressurser om datasikkerhet for Vg1 IT og medieproduksjon.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: et tydelig, praktisk kart for lærer og elever – rolig, ingen pynt.
+VOICE: et tydelig, praktisk kart for den som jobber på egen hånd – rolig, ingen pynt.
 IDEA: et T-banekart. Fem temaer er stasjoner på én linje; appene er sidegrener.
 PICTURE: linjekartet i SVG, stort, øverst, med klikkbare stasjoner.
 COLOUR and TYPE: hvit grunn, linjefarger rød/blå/gul/grønn, svart tekst; natt #0e1116. Figtree 800 + Figtree.
-LAYOUT: kart øverst, deretter presentasjoner, apper, to-skjerm-guide, kompetansemål og ressurser.
+LAYOUT: kart øverst, deretter presentasjoner, arbeidsbøker, apper, kompetansemål, ressurser og to-skjerm-guide.
 */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f4);--muted:light-dark(#525a63,#a3acb6);--soft:light-dark(#f3f5f7,#171b21);--line:light-dark(#dfe3e8,#2a3038);
 --c1:#0a5cff;--c2:#e6261f;--c3:#ffb400;--c4:#00a05a;--c5:#00a05a}
@@ -53,6 +53,14 @@ h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px;font-weight:800
 .btn:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:12px;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--muted)}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:22px}
+.book{display:flex;flex-direction:column;gap:6px;text-decoration:none;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:16px 18px;background:var(--bg)}
+.book:hover{border-color:var(--ink);border-top-color:var(--c)}
+.book:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.book .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.book b{font-size:17px;line-height:1.25}
+.book span:not(.num){color:var(--muted);font-size:14px}
+.book em{font-style:normal;font-size:12px;color:var(--muted);margin-top:auto}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
 .app{border-radius:18px;padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:6px;color:#fff;min-height:190px}
 .app b{font-size:22px;font-weight:800}
@@ -85,30 +93,36 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 <body>
 <header class="nav"><div class="wrap">
   <b>Datasikkerhet</b>
-  <a href="#presentasjoner">Presentasjoner</a><a href="#apper">Apper</a><a href="#presentere">Presentere</a><a href="#kompetansemal">Kompetansemål</a><a href="#ressurser">Ressurser</a>
+  <a href="#presentasjoner">Presentasjoner</a><a href="#arbeidsbok">Arbeidsbøker</a><a href="#apper">Apper</a><a href="#kompetansemal">Kompetansemål</a><a href="#ressurser">Ressurser</a><a href="#presentere">Presentere</a>
 </div></header>
 
 <section class="band"><div class="wrap">
   <h1>Datasikkerhet for Vg1 IT og medieproduksjon</h1>
-  <p class="lead">Fem presentasjoner, fire interaktive apper og lenker til NDLA – samlet på ett kart. Velg en stasjon for å starte.</p>
+  <p class="lead">Fem temaer med presentasjoner, arbeidsbøker, interaktive apper og fagstoff fra NDLA. Se gjennom en presentasjon før eller etter timen, skriv i arbeidsboka og test deg selv i appene. Velg en stasjon for å starte.</p>
   <div class="map" id="map" aria-label="Kart over temaer og apper"></div>
 </div></section>
 
 <section class="band" id="presentasjoner" style="background:var(--soft)"><div class="wrap">
   <h2>Presentasjoner</h2>
-  <p class="lead">Vis dem i nettleseren med presentatørvisning, eller last ned PowerPoint-filen. Alle har talenotater, kompetansemål og lenker på lysbildene.</p>
+  <p class="lead">Les dem i nettleseren eller last ned PowerPoint-filen. Trykk <b>Notater</b> (eller <kbd>N</kbd>) i presentasjonen for å lese utdypingen til hvert lysbilde. Lenkene på lysbildene er klikkbare.</p>
   <div class="decks" id="decks"></div>
 </div></section>
 
-<section class="band" id="apper"><div class="wrap">
+<section class="band" id="arbeidsbok"><div class="wrap">
+  <h2>Arbeidsbøker</h2>
+  <p class="lead">Én arbeidsbok til hvert tema: hva du kan fra før, notater og oppgaver underveis, og refleksjon til slutt. Svarene lagres i nettleseren din, og når refleksjonen er ferdig, kan du laste ned alt som Word-dokument eller PDF.</p>
+  <div class="books" id="books"></div>
+</div></section>
+
+<section class="band" id="apper" style="background:var(--soft)"><div class="wrap">
   <h2>Interaktive apper</h2>
-  <p class="lead">Laget til opplegget. Alt kjører i nettleseren, ingenting sendes noe sted, og fremgangen lagres bare lokalt hos eleven.</p>
+  <p class="lead">Øv og test deg selv. Alt kjører i nettleseren, ingenting sendes noe sted, og fremgangen lagres bare lokalt hos deg.</p>
   <div class="apps" id="apps"></div>
 </div></section>
 
-<section class="band" id="presentere" style="background:var(--soft)"><div class="wrap">
-  <h2>Presenter med to skjermer – som i PowerPoint</h2>
-  <p class="lead">Presentasjonene bruker reveal.js. Presentatørvisningen viser notater, neste lysbilde og en tidtaker i et eget vindu på din skjerm, mens publikum ser lysbildet på skjerm 2.</p>
+<section class="band" id="presentere"><div class="wrap">
+  <h2>Presentere med to skjermer – som i PowerPoint</h2>
+  <p class="lead">Presentasjonene bruker reveal.js. Presentatørvisningen viser notater, neste lysbilde og en tidtaker i et eget vindu, mens publikum ser lysbildet på skjerm 2.</p>
   <div class="steps">
     <div class="step"><h3>Utvid skjermen</h3><p>Koble til projektoren og velg <b>Utvid</b> med <kbd>Win</kbd> + <kbd>P</kbd>.</p></div>
     <div class="step"><h3>Åpne presentatørvisning</h3><p>Åpne presentasjonen og trykk <b>Presentatørvisning</b> eller <kbd>S</kbd>. Tillat popup-vinduer første gang.</p></div>
@@ -117,13 +131,13 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
   </div>
 </div></section>
 
-<section class="band" id="kompetansemal"><div class="wrap">
+<section class="band" id="kompetansemal" style="background:var(--soft)"><div class="wrap">
   <h2>Kompetansemål</h2>
   <p class="lead">Fra læreplanen for Vg1 informasjonsteknologi og medieproduksjon (IKM01-01). Prikkene viser hvilke presentasjoner som dekker målet.</p>
   <div class="scroll"><table class="stack" id="goals"><thead><tr><th>Programfag</th><th>Kompetansemål</th><th>Presentasjon</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
-<section class="band" id="ressurser" style="background:var(--soft)"><div class="wrap">
+<section class="band" id="ressurser"><div class="wrap">
   <h2>Ressurser</h2>
   <div class="cols">
     <div><h3>NDLA – Teknologiforståelse</h3><ul class="links" id="ndla"></ul></div>
@@ -141,7 +155,7 @@ const DECKS = [
   { n: 2, c: "var(--c2)", slug: "2-skadelig-programvare", t: "Skadelig programvare", d: "Typer skadevare, smitteveier, statistikk og norske eksempler: Hydro, Østre Toten og Bremanger.", pptx: "Datasikkerhet 2 - Skadelig programvare.pptx", app: "angrepet", tags: ["Løsepengevirus", "Phishing", "Backup"] },
   { n: 3, c: "var(--c3)", slug: "3-grunnprinsipper-risiko-sletting", t: "Grunnprinsipper, risiko og sletting", d: "NSMs grunnprinsipper, risikomatrise, sikker sletting, anmeldelse, aktører og personvern.", pptx: "Datasikkerhet 3 - Grunnprinsipper, risiko, sletting og organisasjoner.pptx", app: "risikolab", tags: ["NSM", "Risiko", "Sletting", "GDPR"] },
   { n: 4, c: "var(--c4)", slug: "4-kryptering", t: "Kryptering", d: "Fra Cæsar til AES, RSA, HTTPS, hashing og post-kvantekryptografi.", pptx: "Datasikkerhet 4 - Kryptering.pptx", app: "kryptolab", tags: ["Symmetrisk", "Asymmetrisk", "HTTPS"] },
-  { n: 5, c: "var(--c5)", slug: "5-kryptering-ovinger", t: "Kryptering – praktiske øvinger", d: "Ni øvinger i Kryptolab med fasit i notatene, opplegg for 90 minutter og vurderingskriterier.", pptx: "Datasikkerhet 5 - Kryptering, praktiske øvinger.pptx", app: "kryptolab", tags: ["Øvinger", "Fasit", "Vurdering"] },
+  { n: 5, c: "var(--c5)", slug: "5-kryptering-ovinger", t: "Kryptering – praktiske øvinger", d: "Ni øvinger i Kryptolab, fra Cæsar-chiffer og frekvensanalyse til AES, RSA og digitale signaturer – med hint i notatene.", pptx: "Datasikkerhet 5 - Kryptering, praktiske øvinger.pptx", app: "kryptolab", tags: ["Øvinger", "Kryptolab", "I par"] },
 ];
 const APPS = {
   kontosjekk: { t: "Kontosjekk", d: "Phishing-detektiv, vet/har/er, «Er dette totrinn?» og KIT-sortering.", c: "#4F46E5", deck: 1 },
@@ -152,7 +166,9 @@ const APPS = {
 document.getElementById("decks").innerHTML = DECKS.map(k => `<article class="deck">
   <a class="thumb" href="presentasjoner/${k.slug}/" aria-label="Åpne ${esc(k.t)}"><img src="presentasjoner/${k.slug}/lysbilder/01.jpg" alt="" loading="lazy" width="1600" height="900"><span class="num" style="background:${k.c}">${k.n}</span></a>
   <div class="body"><h3>${esc(k.t)}</h3><p>${esc(k.d)}</p><div class="tags">${k.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-  <div class="acts"><a class="btn main" href="presentasjoner/${k.slug}/">Presenter</a><a class="btn" href="filer/${encodeURIComponent(k.pptx)}" download>PowerPoint</a><a class="btn" href="apper/${k.app}/">${esc(APPS[k.app].t)}</a></div></div></article>`).join("");
+  <div class="acts"><a class="btn main" href="presentasjoner/${k.slug}/">Presenter</a><a class="btn" href="filer/${encodeURIComponent(k.pptx)}" download>PowerPoint</a><a class="btn" href="apper/arbeidsbok/?tema=${k.n}">Arbeidsbok</a><a class="btn" href="apper/${k.app}/">${esc(APPS[k.app].t)}</a></div></div></article>`).join("");
+const BOOK = ["Kontooversikt, svindelmeldinger, sporingstest og KIT med egne eksempler.", "Ekspertgruppe, de seks vanene og din egen 3-2-1-backup-plan.", "Grunnprinsippene i hverdagen, egen risikovurdering, sjekkliste og sletteøving.", "Cæsar for hånd, sertifikatsjekk, kryptering på dine enheter og bakdør-debatten.", "Logg for alle ni øvingene i Kryptolab."];
+document.getElementById("books").innerHTML = DECKS.map((k, i) => `<a class="book" href="apper/arbeidsbok/?tema=${k.n}" style="--c:${k.c}"><span class="num" style="background:${k.c}">${k.n}</span><b>${esc(k.t)}</b><span>${esc(BOOK[i])}</span><em>Før · underveis · etter · last ned</em></a>`).join("");
 document.getElementById("apps").innerHTML = Object.entries(APPS).map(([id, a]) => `<a class="app" href="apper/${id}/" style="background:${a.c}"><b>${esc(a.t)}</b><span>${esc(a.d)}</span><em>Hører til presentasjon ${a.deck}</em></a>`).join("");
 
 /* Kart */

@@ -17,10 +17,10 @@ const THEME = {
 
   d.addSection("Innledning");
   d.titleSlide("Sikkerhet i praksis", "NSMs grunnprinsipper, risiko, sikker sletting, sikkerhetsorganisasjoner og personvern", I.shield,
-`Denne presentasjonen samler fire temaer: (1) NSMs grunnprinsipper for IKT-sikkerhet, (2) risiko og konsekvens, (3) sikker sletting og (4) hvem som jobber med informasjonssikkerhet i Norge – pluss personopplysninger.
+`Denne presentasjonen samler fire temaer: (1) NSMs grunnprinsipper for IKT-sikkerhet, (2) risiko og konsekvens, (3) sikker sletting og (4) hvem som jobber med informasjonssikkerhet i Norge – pluss regler for personopplysninger.
 
-Fakta det er lurt å sjekke jevnlig, fordi de endrer seg:
-• Versjon av grunnprinsippene (versjon 2.1 er fra mai 2024) – se nsm.no/grunnprinsipper-ikt.
+Noe av dette endrer seg over tid, så det er lurt å sjekke om det finnes nyere versjoner:
+• Grunnprinsippene (versjon 2.1 er fra mai 2024) – se nsm.no/grunnprinsipper-ikt.
 • Organiseringen av aktørene (Difi ble Digitaliseringsdirektoratet i 2020; NorSIS ble en del av NSM i 2024).
 • Lovverket (digitalsikkerhetsloven trådte i kraft 1. oktober 2025; NIS2 er varslet).
 • Standarden for sletting (NIST SP 800-88 Rev. 2 er fra september 2025).
@@ -37,10 +37,20 @@ Fakta det er lurt å sjekke jevnlig, fordi de endrer seg:
   ], G.GOALNOTE + `
 
 Kobling til læreplanen: Grunnprinsippene og risikovurdering handler om å vurdere og anbefale tiltak (T12) mot digitale trusler og sårbarheter (T10). Behandlingsgrunnlag og sletting av personopplysninger dekker regelverket (T11). Sikker sletting før gjenbruk, salg eller kassering henger sammen med avhending av utstyr (T7): Sikker sletting gjør det trygt å gjenbruke utstyr i stedet for å destruere det.`);
+  d.workbookSlide(3, G.BOOK(3), `Arbeidsboka hører til denne presentasjonen og kan brukes før, under og etter.
+
+• Før: Skriv kort hva du kan fra før, og vurder deg selv mot læringsmålene på forrige lysbilde.
+• Underveis: Skjemaer og sjekklister til aktivitetene, slik at du har notatene samlet ett sted.
+• Etter: Refleksjonsspørsmål og en ny egenvurdering. Sammenlign med det du svarte før.
+
+Svarene lagres automatisk i nettleseren din, og ingenting sendes noe sted. Når refleksjonsspørsmålene er besvart, kan du laste ned alt som Word-dokument eller skrive ut / lagre som PDF.
+
+Arbeidsboka ligger på https://olewol.github.io/datasikkerhet/apper/arbeidsbok/?tema=3`);
+
 
   // Grunnprinsippene
   let s = d.content("NSMs grunnprinsipper for IKT-sikkerhet",
-`Nasjonal sikkerhetsmyndighet (NSM) er Norges direktorat for forebyggende sikkerhet. Grunnprinsippene for IKT-sikkerhet er NSMs anbefalte tiltak for å beskytte IKT-systemer. Gjeldende versjon er 2.1 (31. mai 2024). Prinsippene brukes av kommuner, sykehus, kraftselskaper og mange private bedrifter – og fylkeskommunen.
+`Nasjonal sikkerhetsmyndighet (NSM) er Norges direktorat for forebyggende sikkerhet. Grunnprinsippene for IKT-sikkerhet er NSMs anbefalte tiltak for å beskytte IKT-systemer. Gjeldende versjon er 2.1 (31. mai 2024). Prinsippene brukes av kommuner, sykehus, kraftselskaper, mange private bedrifter – og fylkeskommuner.
 
 De fire kategoriene:
 1. Identifisere og kartlegge – vite hva du har: utstyr, programvare, data, brukere og hva som er viktigst å beskytte.
@@ -48,7 +58,7 @@ De fire kategoriene:
 3. Oppdage – overvåke og fange opp angrep tidlig: logging, varsler, analyse.
 4. Håndtere og gjenopprette – ha en plan for hva som skjer når noe går galt, og øve på den.
 
-Under kategoriene ligger 21 prinsipper og over 100 konkrete tiltak. NSM har også gratis e-læringskurs og et regneark-verktøy for risikovurdering basert på prinsippene.
+Under kategoriene ligger 21 prinsipper og over 100 konkrete tiltak. NSM har også gratis e-læringskurs og et regneark for risikovurdering basert på prinsippene.
 
 NSM har tidligere skrevet at det å følge grunnprinsippene beskytter mot de aller fleste digitale angrep.`);
   [["1", "Identifisere og kartlegge", "Vit hva du har og hva som er viktigst", I.map],
@@ -68,17 +78,17 @@ NSM har tidligere skrevet at det å følge grunnprinsippene beskytter mot de all
 
   // I praksis
   s = d.content("Grunnprinsippene brukt på din egen hverdag",
-`Gjør prinsippene konkrete ved å bruke dem på elevenes egne enheter og kontoer. Prinsippene er laget for virksomheter, men logikken er den samme for privatpersoner.
+`Prinsippene er laget for virksomheter, men logikken er den samme for deg som privatperson.
 
-Oppgave (10 min, individuelt eller i par): Lag en enkel tabell med de fire kategoriene og skriv ned hva DU gjør – og hva du burde gjøre – for hver.
+Prøv selv: Lag en tabell med de fire kategoriene og skriv hva du gjør i dag – og hva du burde gjøre. Arbeidsboka har en ferdig tabell.
 
-Eksempler på svar:
-1. Kartlegge: Lag en liste over kontoene dine. Hvilke er viktigst? (E-post er nøkkelen til de andre.)
-2. Beskytte: Automatiske oppdateringer, skjermlås, totrinn, passordbehandler, backup.
-3. Oppdage: Slå på varsler om nye innlogginger. Sjekk «aktive økter» i Google/Snapchat/Instagram.
+Eksempler:
+1. Kartlegge: Lag en liste over kontoene dine. Hvilke er viktigst? (E-posten er nøkkelen til de andre.)
+2. Beskytte: automatiske oppdateringer, skjermlås, totrinn, passordbehandler, backup.
+3. Oppdage: Slå på varsler om nye innlogginger. Sjekk «aktive økter» i Google, Snapchat og Instagram.
 4. Håndtere: Vet du hvordan du gjenoppretter e-postkontoen din? Har du gjenopprettingskoder lagret et trygt sted?
 
-Kobling: Dette er det samme som skolens IT-avdeling gjør – bare i større skala.`);
+Dette er det samme som en IT-avdeling gjør – bare i større skala.`);
   d.grid(s, [
     { icon: I.map, title: "1 · Kartlegg", body: "Lag en liste over kontoene og enhetene dine. Hvilke er viktigst?" },
     { icon: I.shield, title: "2 · Beskytt", body: "Oppdateringer, skjermlås, totrinn, passordbehandler og backup." },
@@ -89,7 +99,7 @@ Kobling: Dette er det samme som skolens IT-avdeling gjør – bare i større ska
   // Risiko
   d.addSection("Risiko");
   s = d.content("Risiko = sannsynlighet × konsekvens",
-`Vanlig misforståelse: «Risiko» brukes ofte om sjansen for at noe skjer. Det riktige fagordet for det er SANNSYNLIGHET. Risiko er produktet av sannsynlighet og konsekvens.
+`En vanlig misforståelse: «Risiko» brukes ofte om sjansen for at noe skjer. Det riktige fagordet for det er SANNSYNLIGHET. Risiko er kombinasjonen av sannsynlighet og konsekvens.
 
 • Sannsynlighet: Hvor sannsynlig er det at noe uønsket skjer?
 • Konsekvens: Hvor ille blir det hvis det skjer?
@@ -97,7 +107,7 @@ Kobling: Dette er det samme som skolens IT-avdeling gjør – bare i større ska
 
 Eksempel: Et meteornedslag på skolen har enorm konsekvens, men ekstremt lav sannsynlighet – lav risiko. Å miste mobilen har ganske høy sannsynlighet; konsekvensen avhenger av om den har skjermlås og backup.
 
-Hvorfor viktig: Vi har ikke tid og penger til å beskytte alt like godt. En risikovurdering hjelper oss å prioritere tiltakene der risikoen er størst. Tiltak kan enten senke sannsynligheten (f.eks. totrinn) eller senke konsekvensen (f.eks. backup).
+Hvorfor er dette viktig? Ingen har tid og penger til å beskytte alt like godt. En risikovurdering hjelper oss å prioritere tiltakene der risikoen er størst. Tiltak kan enten senke sannsynligheten (f.eks. totrinn) eller senke konsekvensen (f.eks. backup).
 
 NSM har et eget veiledningsdokument og regneark for risikovurdering av IKT-systemer basert på grunnprinsippene.`);
   [["Sannsynlighet", "Hvor sannsynlig er det at noe går galt?"], ["Konsekvens", "Hvor ille blir det hvis det skjer?"], ["Risiko", "Kombinasjonen avgjør hva vi prioriterer"]].forEach(([t, b], i) => {
@@ -111,20 +121,18 @@ NSM har et eget veiledningsdokument og regneark for risikovurdering av IKT-syste
 
   // Matrise
   s = d.content("Risikomatrise – eksempel: phishing",
-`Risikomatrise der radene viser sannsynlighet og kolonnene konsekvens.
+`Risikomatrisen har sannsynlighet i radene og konsekvens i kolonnene.
 
 Plassering av phishing:
 • Phishing skjer svært ofte – de fleste får svindelmeldinger hver uke.
-• Sannsynligheten for å faktisk bli LURT vurderes som middels.
-• Konsekvensen er middels til stor – avhenger helt av hva phishingen gjelder (en spillkonto vs. BankID eller e-postkonto).
+• Sannsynligheten for faktisk å bli LURT vurderes som middels.
+• Konsekvensen er middels til stor – det avhenger helt av hva phishingen gjelder (en spillkonto eller BankID og e-post).
 
 Fargene: grønn = lav risiko (akseptabel), gul = middels (vurder tiltak), rød = høy (tiltak må gjøres).
 
-Spørsmål til klassen: Hvilke tiltak flytter phishing ned eller til venstre i matrisen?
+Hvilke tiltak flytter phishing ned eller til venstre i matrisen?
 • Ned (lavere sannsynlighet): opplæring, spamfilter, passnøkler som ikke kan phishes.
-• Til venstre (lavere konsekvens): totrinn, unike passord, begrenset tilgang.
-
-Øvelse (neste lysbilde): elevene plasserer egne hendelser i matrisen.`);
+• Til venstre (lavere konsekvens): totrinn, unike passord, begrenset tilgang.`);
   const rows = ["Høy", "Middels", "Lav"], cols = ["Liten", "Middels", "Stor"];
   const mx = 2.3, my = 1.35, cw = 1.75, chh = 0.95;
   const col = (r, c) => { const v = (2 - r) + c; return v <= 1 ? C.accent5 : v === 2 ? C.accent6 : C.accent4; };
@@ -141,14 +149,14 @@ Spørsmål til klassen: Hvilke tiltak flytter phishing ned eller til venstre i m
 
   // Øvelse
   s = d.content("Øvelse: plasser hendelsene i matrisen",
-`Øvelse i grupper (10 min). Gi hver gruppe matrisen (tegn på tavla eller del ut) og la dem plassere hendelsene. Det finnes ikke ett fasitsvar – begrunnelsen er det viktige.
+`Det finnes ikke ett riktig svar på hvor hendelsene skal stå – begrunnelsen er det viktige. Risikolab lar deg plassere hendelsene, velge tiltak og se hvordan risikoen endrer seg.
 
-Forslag til vurdering:
+Eksempler på vurderinger:
 • Mister mobilen uten skjermlås: middels–høy sannsynlighet, stor konsekvens (tilgang til alt) → høy risiko. Tiltak: skjermlås + «Finn enheten min».
-• Løsepengevirus på skolens server: lav–middels sannsynlighet, stor konsekvens → middels/høy. Tiltak: backup, oppdatering, segmentering.
-• Glemmer å logge ut på skole-PC: høy sannsynlighet, liten–middels konsekvens → middels. Tiltak: automatisk utlogging.
-• Datalekkasje fra en app du bruker: middels sannsynlighet, konsekvens avhenger av passordgjenbruk → unike passord senker konsekvensen.
-• Strømbrudd i en time: middels sannsynlighet, liten konsekvens for elever, stor for sykehus – viser at samme hendelse gir ulik risiko for ulike virksomheter.`);
+• Løsepengevirus på skolens server: lav–middels sannsynlighet, stor konsekvens → middels/høy. Tiltak: backup, oppdatering, segmentering av nettverket.
+• Glemmer å logge ut på en skole-PC: høy sannsynlighet, liten–middels konsekvens → middels. Tiltak: automatisk utlogging.
+• Datalekkasje fra en app du bruker: middels sannsynlighet; konsekvensen avhenger av om du gjenbruker passord → unike passord senker konsekvensen.
+• Strømbrudd i en time: middels sannsynlighet, liten konsekvens for deg, stor for et sykehus – samme hendelse kan gi ulik risiko for ulike virksomheter.`);
   d.grid(s, [
     { icon: I.phone, title: "Du mister mobilen – den har ikke skjermlås" },
     { icon: I.laptop, title: "Skolens server rammes av løsepengevirus" },
@@ -164,13 +172,13 @@ Forslag til vurdering:
 `Hvorfor slette data med sikre metoder?
 • Når du sletter en fil eller tømmer papirkurven, fjernes bare «adressen» til filen. Selve dataene ligger igjen til de blir overskrevet. Gratis gjenopprettingsprogrammer kan ofte hente dem tilbake.
 • En rask formatering gjør i prinsippet det samme.
-• Det er derfor brukte PC-er, harddisker og minnepinner som selges på Finn ofte fortsatt inneholder bilder, dokumenter og passord.
+• Derfor inneholder brukte PC-er, harddisker og minnepinner som selges på Finn, ofte fortsatt bilder, dokumenter og passord.
 
-For virksomheter er dette også et lovkrav: personopplysninger skal slettes på en forsvarlig måte (GDPR).
+For virksomheter er dette også et lovkrav: Personopplysninger skal slettes på en forsvarlig måte (GDPR).
 
-Spør klassen: Hvem har solgt eller gitt bort en gammel mobil eller PC? Hva gjorde dere med dataene før?
+Å tenke over: Har du solgt eller gitt bort en gammel mobil eller PC? Hva skjedde med dataene på den?
 
-Ny standard: NIST SP 800-88 Rev. 2 (september 2025) er den mest brukte internasjonale veiledningen for sletting. Den deler metodene i tre nivåer: tømme (clear), rense (purge) og ødelegge (destroy).`);
+Standard: NIST SP 800-88 Rev. 2 (september 2025) er den mest brukte internasjonale veiledningen for sletting. Den deler metodene i tre nivåer: tømme (clear), rense (purge) og ødelegge (destroy).`);
   s.addShape(d.p.ShapeType.roundRect, { x: 0.5, y: 1.3, w: 4.3, h: 3.6, rectRadius: 0.08, fill: { color: C.text2 }, line: { color: C.text2, width: 0 }, objectName: "OBS-boks" });
   s.addText([{ text: "OBS!", options: { bold: true, fontSize: 30, color: C.accent3, breakLine: true, fontFace: "Cambria" } },
     { text: "Slett-knappen, papirkurven og rask formatering fjerner bare «adressen» til filen.", options: { fontSize: 17, color: C.background1, breakLine: true } },
@@ -188,9 +196,9 @@ Ny standard: NIST SP 800-88 Rev. 2 (september 2025) er den mest brukte internasj
   s = d.content("Metoder – og hvorfor SSD er annerledes",
 `Tre klassiske metoder – og hvorfor nyere lagringsmedier krever andre metoder:
 
-• Avmagnetisering (degausser): et kraftig magnetfelt sletter magnetiske harddisker (HDD) og bånd. Disken blir som regel ubrukelig etterpå. FUNGERER IKKE på SSD, minnepinner eller mobiler – de lagrer data elektronisk, ikke magnetisk.
-• Destruering: fysisk knusing eller kverning. Den sikreste metoden, brukes for svært sensitive data. Hammeren på bildet er dramatisk, men profesjonelle bruker industrikverner som lager små biter.
-• Overskriving: programmer skriver tilfeldige data eller nuller over hele disken («dummy-filer»). Fungerer godt på HDD. På SSD er det upålitelig, fordi SSD-en selv flytter data rundt (wear levelling) og har reserveområder programmet ikke når.
+• Avmagnetisering (degausser): Et kraftig magnetfelt sletter magnetiske harddisker (HDD) og bånd. Disken blir som regel ubrukelig etterpå. FUNGERER IKKE på SSD, minnepinner eller mobiler – de lagrer data elektronisk, ikke magnetisk.
+• Destruering: fysisk knusing eller kverning. Den sikreste metoden, brukt for svært sensitive data. Hammeren på bildet er dramatisk, men profesjonelle bruker industrikverner som lager små biter.
+• Overskriving: Programmer skriver tilfeldige data eller nuller over hele disken. Fungerer godt på HDD. På SSD er det upålitelig, fordi SSD-en selv flytter data rundt (wear levelling) og har reserveområder programmet ikke når.
 
 For SSD og mobiler anbefales:
 • Kryptografisk sletting: Hvis disken er kryptert (BitLocker, FileVault, alle moderne mobiler), sletter man krypteringsnøkkelen. Da er dataene ubrukelig chiffertekst.
@@ -215,18 +223,20 @@ For SSD og mobiler anbefales:
 
   // Praktisk sjekkliste
   s = d.content("Sjekkliste: før du selger eller gir bort en enhet",
-`Praktisk sjekkliste elevene kan bruke selv:
+`Sjekkliste før du selger eller gir bort en enhet:
 
 1. Ta backup av det du vil beholde (bilder, dokumenter, spillfiler, gjenopprettingskoder for totrinn!).
-2. Logg ut av Apple-ID / Google-konto. Viktig: «Finn min iPhone» / Googles enhetsbeskyttelse må slås av, ellers kan neste eier ikke bruke enheten – og den er låst til deg.
+2. Logg ut av Apple-ID eller Google-kontoen. Viktig: «Finn min iPhone» / Googles enhetsbeskyttelse må slås av, ellers kan neste eier ikke bruke enheten – den er da låst til deg.
 3. Fjern enheten fra BankID, Vipps og totrinn-apper. Overfør kodeappen (Authenticator) til den nye enheten FØR du sletter den gamle.
-4. Sjekk at lagringen er kryptert (iPhone/Android er det som standard; Windows: BitLocker eller enhetskryptering; Mac: FileVault).
+4. Sjekk at lagringen er kryptert (iPhone og Android er det som standard; Windows: BitLocker eller enhetskryptering; Mac: FileVault).
 5. Tilbakestill:
    • Mobil: Innstillinger → Tilbakestill / Slett alt innhold og alle innstillinger.
    • Windows: Innstillinger → System → Gjenoppretting → Tilbakestill PC → Fjern alt (velg «rens stasjonen» hvis du får valget).
    • Mac: Innstillinger → Generelt → Overfør eller nullstill → Slett alt innhold.
 6. Ta ut SIM-kort og minnekort.
-7. Er disken ødelagt og kan ikke slettes? Destruer den, eller lever den til et firma som gir slettesertifikat.`);
+7. Er disken ødelagt og kan ikke slettes? Destruer den, eller lever den til et firma som gir slettesertifikat.
+
+Sjekklista finnes også i arbeidsboka, der du kan krysse av.`);
   d.grid(s, [
     { icon: I.dl, title: "1. Ta backup", body: "Bilder, filer og gjenopprettingskoder" },
     { icon: I.logout, title: "2. Logg ut av kontoer", body: "Apple-ID/Google – slå av «Finn enheten min»" },
@@ -239,13 +249,13 @@ For SSD og mobiler anbefales:
   // Organisasjoner
   d.addSection("Organisasjoner og anmeldelse");
   d.sectionSlide(3, "Hvem jobber med sikkerhet?", "Anmeldelse av sikkerhetsbrudd og de viktigste aktørene",
-`Overgang. Elevene skal kjenne til de viktigste norske aktørene og vite hva man gjør når noe har skjedd.`);
+`Når noe har skjedd: Hvem kontakter du, og hvem gjør hva i Norge? Denne delen gir en oversikt over de viktigste aktørene.`);
 
   // Anmeldelse
   s = d.content("Anmeldelse av IKT-sikkerhetsbrudd",
 `Alvorlig datakriminalitet – datainnbrudd, informasjonstyveri, identitetstyveri, databedrageri o.l. – skal anmeldes til politiet.
 
-Hvorfor anmelde? I Mørketallsundersøkelsen 2026 anmeldte bare 12 % av virksomhetene som ble rammet av en digital sikkerhetshendelse. Kripos/NC3 understreker at også små saker kan avsløre større mønstre og hjelpe politiet å stoppe nye angrep. Politiet har lansert en ny digital løsning for å anmelde datakriminalitet.
+Hvorfor anmelde? I Mørketallsundersøkelsen 2026 anmeldte bare 12 % av virksomhetene som ble rammet av en digital sikkerhetshendelse. Kripos/NC3 understreker at også små saker kan avsløre større mønstre og hjelpe politiet å stoppe nye angrep. Politiet har en egen digital løsning for å anmelde datakriminalitet.
 
 En god anmeldelse inneholder (basert på NorSIS' retningslinjer):
 • Navn, adresse og telefonnummer til den som anmelder
@@ -257,7 +267,7 @@ En god anmeldelse inneholder (basert på NorSIS' retningslinjer):
 
 Hvem anmelder? Gjelder det virksomheten du jobber for, kan du ikke anmelde på egen hånd. I utgangspunktet er det styret som beslutter, men ansvaret ender ofte hos daglig leder eller ledelsen. Det samme gjelder erstatningskrav.
 
-Viktige numre: Politiet 02800. Kripos/NC3 har en døgnåpen desk der virksomheter kan varsle tidskritisk. Man kan også bare TIPSE politiet uten å anmelde.`);
+Viktige numre: Politiet 02800. Kripos/NC3 har en døgnåpen desk der virksomheter kan varsle tidskritisk. Du kan også bare TIPSE politiet uten å anmelde.`);
   d.bullets(s, [
     { h: "En god anmeldelse inneholder" },
     "Kontaktinfo til den som anmelder",
@@ -271,7 +281,7 @@ Viktige numre: Politiet 02800. Kripos/NC3 har en døgnåpen desk der virksomhete
   s.addText([{ text: "12 %", options: { fontSize: 54, bold: true, color: C.accent3, breakLine: true, fontFace: "Cambria" } },
     { text: "av rammede virksomheter anmeldte hendelsen (Mørketallsundersøkelsen 2026)", options: { fontSize: 14, color: C.background1 } }],
     { x: 5.95, y: 1.35, w: 3.3, h: 2.1, valign: "middle", isTextBox: true, margin: 0 });
-  d.linkCard(s, 5.7, 3.75, 3.8, 0.85, { title: "Politiet: datakriminalitet og bedrageri", sub: "Anmeld eller tips · tlf. 02800", url: "https://www.politiet.no/rad/datakriminalitet-og-bedrageri/" });
+  d.linkCard(s, 5.7, 3.75, 3.8, 0.85, { title: "Politiet: datakriminalitet og bedrageri", sub: "Anmeld eller tips · tlf. 02800", url: "https://www.politiet.no/rad/datakriminalitet" });
   d.source(s, "Kilde: NSR / SecurityWorldMarket – «Nå er det enklere å anmelde datakriminalitet» (2026)", "https://www.securityworldmarket.com/no/Nyheter/Bedriftsnyheter/na-er-det-enklere-a-anmelde-datakriminalitet");
 
   // Aktører
@@ -279,7 +289,7 @@ Viktige numre: Politiet 02800. Kripos/NC3 har en døgnåpen desk der virksomhete
 `Oversikt over de viktigste aktørene:
 
 • NSM (Nasjonal sikkerhetsmyndighet): Norges direktorat for forebyggende sikkerhet. Har ansvar for Nasjonalt cybersikkerhetssenter (NCSC), varslingssystemet for digital infrastruktur (VDI) og koordinering av alvorlige dataangrep. Gir ut grunnprinsippene og den årlige risikovurderingen «Risiko». NSM er administrativt underlagt Justis- og beredskapsdepartementet (siden 2019), men rapporterer også til Forsvarsdepartementet.
-• NorSIS (Norsk senter for informasjonssikring): En del av NSM fra 2024. Driver nettvett.no, slettmeg.no og den årlige Nasjonal sikkerhetsmåned i oktober.
+• NorSIS (Norsk senter for informasjonssikring): en del av NSM fra 2024. Driver nettvett.no, slettmeg.no og den årlige Nasjonal sikkerhetsmåned i oktober.
 • Difi finnes ikke lenger. Oppgavene innen digitalisering ble overført til Digitaliseringsdirektoratet (Digdir) i 2020.
 • Datatilsynet: tilsyn med personvern og GDPR. Kan gi overtredelsesgebyr – f.eks. 4 mill. kr til Østre Toten kommune.
 • Politiet / Kripos – Nasjonalt cyberkrimsenter (NC3): etterforsker og bekjemper datakriminalitet.
@@ -296,7 +306,7 @@ Viktige numre: Politiet 02800. Kripos/NC3 har en døgnåpen desk der virksomhete
 
   // Trusselbilde
   s = d.content("Trusselbildet og lovverket",
-`Hvert år i februar legger E-tjenesten (Fokus), PST (Nasjonal trusselvurdering) og NSM (Risiko) fram sine åpne vurderinger. Bruk alltid de nyeste rapportene – lenken på lysbildet går til regjeringens samleside for vurderingene som ble lagt fram 6. februar 2026. Kortene viser eksempler fra disse; bytt dem ut når nye rapporter kommer.
+`Hvert år i februar legger E-tjenesten (Fokus), PST (Nasjonal trusselvurdering) og NSM (Risiko) fram sine åpne vurderinger. Lenken på lysbildet går til regjeringens samleside for vurderingene som ble lagt fram 6. februar 2026. Kortene viser eksempler fra disse – nyere rapporter kan ha andre hovedpunkter.
 
 Eksempler fra vurderingene for 2026:
 • NSM (Risiko 2026, «Dagens valg – morgendagens risiko») peker på vesentlige mangler i det forebyggende sikkerhetsarbeidet i norske virksomheter, og advarer mot at mange er avhengige av et fåtall utenlandske skytjenester (konsentrasjonsrisiko).
@@ -305,9 +315,9 @@ Eksempler fra vurderingene for 2026:
 
 Ny lov: Digitalsikkerhetsloven trådte i kraft 1. oktober 2025. Den gjennomfører EUs NIS-direktiv og stiller krav til digital sikkerhet hos tilbydere av samfunnsviktige tjenester (energi, transport, helse, drikkevann, digital infrastruktur m.m.). Det nyere NIS2-direktivet er ennå ikke norsk lov.
 
-Tips: Gi elevene i oppgave å finne de nyeste rapportene selv og trekke ut tre hovedpunkter (kildekritikk og søk).
+Vil du finne de nyeste rapportene selv? Søk på nsm.no, pst.no og forsvaret.no, og se om hovedpunktene har endret seg.
 
-Diskusjon: Hva betyr «konsentrasjonsrisiko» for en skole som har alt i Microsoft 365 eller Google Workspace?`);
+Å tenke over: Hva betyr «konsentrasjonsrisiko» for en skole som har alt i Microsoft 365 eller Google Workspace?`);
   d.grid(s, [
     { icon: I.shield, title: "NSM – Risiko (årlig)", body: "Risiko 2026: vesentlige mangler i forebyggende arbeid, og avhengighet av få utenlandske skytjenester." },
     { icon: I.eye, title: "PST – Nasjonal trusselvurdering", body: "2026: ventet flere russiske cyber- og påvirkningsoperasjoner, også via digitale kanaler." },
@@ -329,9 +339,9 @@ Diskusjon: Hva betyr «konsentrasjonsrisiko» for en skole som har alt i Microso
 
 Særlige kategorier (artikkel 9) – det mange kaller «sensitive personopplysninger»: helse, etnisk opprinnelse, religion, politisk syn, seksuell orientering, fagforeningsmedlemskap, genetiske og biometriske data. Utgangspunktet er at det er FORBUDT å behandle disse, med noen unntak (f.eks. uttrykkelig samtykke).
 
-Merk: Fingeravtrykk og ansiktsgjenkjenning for å identifisere personer er biometri – kobling til autentiseringstimen.
+Fingeravtrykk og ansiktsgjenkjenning for å identifisere personer er biometri – en kobling til presentasjonen om kontoer og autentisering.
 
-Datatilsynet har en egen veileder om behandlingsgrunnlag (lenke).`);
+Datatilsynet har en egen veileder om behandlingsgrunnlag (lenke på lysbildet). Risikolab har en quiz om behandlingsgrunnlag.`);
   d.grid(s, [
     { title: "Samtykke" }, { title: "Avtale" }, { title: "Rettslig forpliktelse" },
     { title: "Vitale interesser" }, { title: "Offentlig oppgave" }, { title: "Berettiget interesse" },
@@ -342,7 +352,7 @@ Datatilsynet har en egen veileder om behandlingsgrunnlag (lenke).`);
 
   // Sletting av personopplysninger
   s = d.content("Sletting av personopplysninger",
-`Prinsippet om lagringsbegrensning: Det er ikke lov å oppbevare personopplysninger lenger enn nødvendig. Når formålet er nådd, skal opplysningene slettes (eller anonymiseres).
+`Prinsippet om lagringsbegrensning: Det er ikke lov å oppbevare personopplysninger lenger enn nødvendig. Når formålet er nådd, skal opplysningene slettes eller anonymiseres.
 
 Virksomheten skal slette av eget tiltak – ikke bare når noen ber om det. Er behandlingen basert på samtykke og personen trekker samtykket tilbake, skal opplysningene slettes.
 
@@ -350,7 +360,7 @@ Retten til sletting («retten til å bli glemt», GDPR art. 17): Du kan be en vi
 
 Kobling til sikker sletting: Når personopplysninger slettes, må det gjøres på en måte som faktisk fjerner dem (jf. NIST-metodene tidligere).
 
-Praktisk for elevene:
+Dette kan du gjøre selv:
 • De fleste tjenester har «Slett kontoen min» i innstillingene.
 • Slettmeg.no (NorSIS/NSM) gir råd og hjelp hvis noe om deg ligger ute på nett og du vil ha det fjernet.
 • Søkemotorer har egne skjema for å fjerne treff om deg.`);
@@ -365,18 +375,18 @@ Praktisk for elevene:
   // Praktisk øving
   d.addSection("Praktisk og ressurser");
   s = d.content("Praktisk øving: «slettet» betyr ikke borte",
-`Praktisk øving (45–60 min, i par). Krever minnepinner som kan tømmes og et gjenopprettingsprogram. PhotoRec (CGSecurity) er gratis og åpen kildekode, og finnes til Windows, macOS og Linux. Avklar med skolens IT-avdeling om programmet kan kjøres på elevmaskinene.
+`Denne øvingen viser i praksis at «slettet» ikke betyr borte. Den gjøres i par og krever en minnepinne som kan tømmes, og et gjenopprettingsprogram. PhotoRec (CGSecurity) er gratis og åpen kildekode, og finnes til Windows, macOS og Linux. På skolens maskiner kan det være nødvendig å avklare med IT-avdelingen om programmet kan kjøres.
 
 Gjennomføring:
 1. Legg 5–10 bilder og dokumenter på en tom minnepinne.
 2. Slett filene og tøm papirkurven. Hurtigformater deretter pinnen.
-3. Kjør PhotoRec mot pinnen. Hvor mange filer fikk dere tilbake?
+3. Kjør PhotoRec mot pinnen. Hvor mange filer fikk du tilbake?
 4. Overskriv pinnen (Windows: full formatering, som skriver nuller over hele pinnen – eller et sletteprogram) og prøv igjen.
-5. Skriv en kort rapport: Hva skjedde i hvert steg, og hva betyr det for en som skal selge en brukt PC eller mobil?
+5. Skriv en kort rapport: Hva skjedde i hvert steg, og hva betyr det for en som skal selge en brukt PC eller mobil? Arbeidsboka har et rapportskjema.
 
-Viktig etisk ramme: Bruk bare egne pinner med testfiler. Å gjenopprette data fra andres utstyr uten tillatelse kan være ulovlig. Dette kobler til kjerneelementet etikk, lovverk og yrkesutøvelse.
+Etikk: Bruk bare egne pinner med testfiler. Å gjenopprette data fra andres utstyr uten tillatelse kan være ulovlig. Dette knytter øvingen til kjerneelementet etikk, lovverk og yrkesutøvelse.
 
-Merk: På minnepinner og SSD kan resultatet variere fordi kontrolleren flytter data rundt. Det er i seg selv et godt diskusjonspunkt (se lysbildet om SSD).`);
+På minnepinner og SSD kan resultatet variere fordi kontrolleren flytter data rundt. Det henger sammen med lysbildet om SSD.`);
   ["Legg testfiler på en tom minnepinne", "Slett, tøm papirkurven og hurtigformater", "Gjenopprett med PhotoRec – hva fikk dere tilbake?", "Overskriv pinnen og prøv igjen", "Skriv en kort rapport med anbefaling"].forEach((t, i) => {
     const y = 1.25 + i * 0.72;
     s.addShape(d.p.ShapeType.ellipse, { x: 0.5, y, w: 0.5, h: 0.5, fill: { color: C.accent1 }, line: { color: C.accent1, width: 0 }, objectName: "Stegsirkel" });
@@ -389,14 +399,16 @@ Merk: På minnepinner og SSD kan resultatet variere fordi kontrolleren flytter d
 
   // Interaktivt
   s = d.content("Interaktivt og oppgaver",
-`Flere interaktive opplegg og oppgaver:
+`Interaktive aktiviteter og oppgaver til temaet:
 
-• Risikolab (laget til opplegget): elevene lager sin egen risikomatrise for seks hendelser, velger tiltak og ser risikoen endre seg – med tekstsammendrag de kan lime inn i dokumentasjonen. I tillegg: sortering av tiltak i NSMs fire kategorier, «Hvordan slette?», «Når er det lov?» (behandlingsgrunnlag) og «Hvem kontakter du?». Ligger på https://olewol.github.io/datasikkerhet/.
-• NDLA «Oppgaver om risikovurdering»: elevene gjennomfører en enkel risikovurdering. Passer rett etter øvelsen med risikomatrisen.
+• Risikolab: Lag din egen risikomatrise for seks hendelser, velg tiltak og se risikoen endre seg – med et tekstsammendrag du kan lime inn i dokumentasjonen din. I tillegg: sortering av tiltak i NSMs fire kategorier, «Hvordan slette?», «Når er det lov?» (behandlingsgrunnlag) og «Hvem kontakter du?».
+• NDLA «Oppgaver om risikovurdering»: en enkel risikovurdering å gjennomføre selv.
 • NDLA «Oppgaver om fysisk og logisk sikkerhet»: kobler grunnprinsippene til skolen og hjemmet.
-• Du bestemmer (Datatilsynet og Udir): temaene «Personvern» og «Digitale spor» for videregående.
+• Du bestemmer (Datatilsynet og Udir): temaene «Personvern» og «Digitale spor».
 • NDLA «Reflekter over sosiale medier og personvern»: refleksjonsoppgave om personopplysninger.
-• NSM har et gratis veiledningsdokument og et regneark for risikovurdering basert på grunnprinsippene – for elever som vil se hvordan profesjonelle gjør det.`);
+• NSM har et gratis veiledningsdokument og et regneark for risikovurdering basert på grunnprinsippene – slik profesjonelle gjør det.
+
+Risikolab ligger på https://olewol.github.io/datasikkerhet/ sammen med presentasjonene og arbeidsbøkene.`);
   d.linkGrid(s, [
     { title: "Risikolab", sub: "Risikomatrise, sletting og personvern", url: G.RISIKO },
     { title: "Oppgaver om risikovurdering", sub: "NDLA · oppgave", url: G.NDLA + "oppgaver-om-risikovurdering/74e010ef5b" },
@@ -410,7 +422,7 @@ Merk: På minnepinner og SSD kan resultatet variere fordi kontrolleren flytter d
   s = d.content("Fagstoff på NDLA",
 `Lenkene går til NDLA, Teknologiforståelse (IM-IKM vg1), emnene Datasikkerhet og Personvern.
 
-Merk: NDLA-artikkelen «Norske IKT-sikkerhetsorganisasjoner» kan omtale organiseringen slik den var da artikkelen ble skrevet. Sammenlign med lysbildet «Hvem gjør hva?» – en fin kildekritisk øvelse: Hva har endret seg, og hvordan finner vi ut hva som gjelder nå?`);
+NDLA-artikkelen «Norske IKT-sikkerhetsorganisasjoner» kan omtale organiseringen slik den var da artikkelen ble skrevet. Sammenlign med lysbildet «Hvem gjør hva?»: Hva har endret seg, og hvordan finner du ut hva som gjelder nå? Det er en god kildekritisk øvelse.`);
   d.linkGrid(s, [
     { title: "Vurdere risiko", sub: "NDLA · fagstoff", url: G.NDLA + "vurdere-risiko/3ef5e8dda1" },
     { title: "Risikoanalyse", sub: "NDLA · fagstoff", url: G.NDLA + "risikoanalyse/4ebd88072a" },
@@ -424,12 +436,12 @@ Merk: NDLA-artikkelen «Norske IKT-sikkerhetsorganisasjoner» kan omtale organis
 
   // Ressurser
   s = d.content("Lenker og ressurser",
-`Alle kortene er klikkbare i lysbildefremvisning.
+`Alle kortene er klikkbare i lysbildefremvisningen.
 
-NSM har gratis e-læringskurs om grunnprinsippene i perioder (blant annet under Nasjonal sikkerhetsmåned i oktober) – sjekk nsm.no.`);
+NSM har i perioder gratis e-læringskurs om grunnprinsippene, blant annet under Nasjonal sikkerhetsmåned i oktober. Se nsm.no.`);
   d.linkGrid(s, [
     { title: "NIST SP 800-88 Rev. 2", sub: "Standard for sikker sletting", url: "https://csrc.nist.gov/pubs/sp/800/88/r2/final" },
-    { title: "Politiet: datakriminalitet", sub: "Anmeld eller tips", url: "https://www.politiet.no/rad/datakriminalitet-og-bedrageri/" },
+    { title: "Politiet: datakriminalitet", sub: "Anmeld eller tips", url: "https://www.politiet.no/rad/datakriminalitet" },
     { title: "Datatilsynet", sub: "Personvern og GDPR", url: "https://www.datatilsynet.no/" },
     { title: "Nettvett.no / NorSIS", sub: "Råd for privatpersoner", url: "https://nettvett.no/" },
     { title: "Digdir", sub: "Digitaliseringsdirektoratet", url: "https://www.digdir.no/" },

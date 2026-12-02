@@ -164,13 +164,29 @@ class Deck {
       runs.push({ text: "«" + txt + "»", options: { italic: true, fontSize: 12, color: C.text1, breakLine: i < goals.length - 1, paraSpaceAfter: 6 } });
     });
     s.addText(runs, { x: 0.7, y: 1.35, w: 4.35, h: 3.65, valign: "top", isTextBox: true, margin: 0, objectName: "Kompetansemål" });
-    s.addText("Etter denne økta skal du kunne", { x: 5.55, y: 1.2, w: 3.95, h: 0.4, fontSize: 15, bold: true, color: C.text2, isTextBox: true, margin: 0, objectName: "Læringsutbytte-overskrift" });
+    s.addText("Etter dette temaet skal du kunne", { x: 5.55, y: 1.2, w: 3.95, h: 0.4, fontSize: 15, bold: true, color: C.text2, isTextBox: true, margin: 0, objectName: "Læringsutbytte-overskrift" });
     this.bullets(s, outcomes, 5.55, 1.7, 3.95, 3.35, { size: 13, name: "Læringsutbytte" });
     this.source(s, "Kilde: Udir – Læreplan i Vg1 informasjonsteknologi og medieproduksjon (IKM01-01)", "https://www.udir.no/lk20/ikm01-01/kompetansemaal-og-vurdering/kv235");
     return s;
   }
 
+  // Arbeidsbok for temaet
+  workbookSlide(tema, url, notes) {
+    const C = this.C, I = this.icons;
+    const s = this.content("Arbeidsboka: før, underveis og etter", notes);
+    this.grid(s, [
+      { icon: I.wbBefore, title: "Før", body: "Hva vet du fra før? Vurder deg selv mot læringsmålene." },
+      { icon: I.wbDuring, title: "Underveis", body: "Praktiske oppgaver og notater til aktivitetene i presentasjonen." },
+      { icon: I.wbAfter, title: "Etter", body: "Refleksjon og ny egenvurdering. Last ned alt som Word-dokument eller PDF." },
+    ], { cols: 3, h: 2.15, card: { bodySize: 14, titleSize: 18, iconSize: 0.55 } });
+    this.linkCard(s, 0.5, 3.65, 5.2, 0.95, { title: "Åpne arbeidsbok " + tema, sub: "Lagres i nettleseren din – ingenting sendes", url, size: 16 });
+    s.addText("Refleksjonsspørsmålene i «Etter» må besvares før dokumentet kan lastes ned.", { x: 6.0, y: 3.65, w: 3.5, h: 0.95, fontSize: 12, color: C.text1, valign: "middle", isTextBox: true, margin: 0, objectName: "Merknad" });
+    return s;
+  }
+
   async loadIcons(map) {
+    const fa = require("react-icons/fa6");
+    map = { wbBefore: [fa.FaLightbulb, "FFFFFF"], wbDuring: [fa.FaPenToSquare, "FFFFFF"], wbAfter: [fa.FaFileArrowDown, "FFFFFF"], ...map };
     this.icons = {};
     for (const [k, [Icon, hex]] of Object.entries(map)) this.icons[k] = await iconPng(Icon, hex);
   }

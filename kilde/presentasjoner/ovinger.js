@@ -34,11 +34,11 @@ const DATA = require("/home/claude/lab/data.json").data;
 
   d.addSection("Innledning");
   d.titleSlide("Kryptering – praktiske øvinger", "Knekk koder, send krypterte meldinger og avslør falske signaturer i Kryptolab", I.flask,
-`Denne presentasjonen er arbeidsdelen til presentasjonen «Kryptering». Den bruker Kryptolab, en nettapp laget til opplegget, og NDLA-oppgaven «Krypteringslek».
+`Dette er den praktiske delen av presentasjonen «Kryptering». Du jobber i Kryptolab, en nettapp med ni moduler og ti oppdrag, og kan i tillegg bruke NDLA-oppgaven «Krypteringslek».
 
-Kryptolab ligger på https://olewol.github.io/datasikkerhet/apper/kryptolab/, sammen med presentasjonene og de andre appene. Appen må åpnes via https for at hashing, AES, RSA og signatur skal virke – ikke direkte fra en lokal fil.
+Kryptolab ligger på https://olewol.github.io/datasikkerhet/apper/kryptolab/, sammen med presentasjonene, de andre appene og arbeidsbøkene. Appen må åpnes via https for at hashing, AES, RSA og signatur skal virke – ikke direkte fra en lokal fil.
 
-Alt i Kryptolab kjører i nettleseren. Ingenting elevene skriver sendes noe sted, og fremgangen lagres bare lokalt i nettleseren.`);
+Alt i Kryptolab kjører i nettleseren din. Ingenting du skriver sendes noe sted, og fremgangen lagres bare lokalt.`);
 
   d.goalsSlide([G.T9, G.T10, G.T12], [
     "kryptere og dekryptere med Cæsar- og Vigenère-chiffer",
@@ -51,17 +51,27 @@ Alt i Kryptolab kjører i nettleseren. Ingenting elevene skriver sendes noe sted
 
 Kobling til læreplanen: Øvingene viser i praksis hvordan kommunikasjon og lagring på internett beskyttes (T9), hvorfor svake chiffer og passord er en sårbarhet (T10), og hvordan kryptering, hashing og signaturer er tiltak mot uønsket spredning og endring av data (T12).
 
-Dokumentasjon: Be elevene ta skjermbilder underveis og føre en kort logg (hva gjorde jeg, hva skjedde, hva lærte jeg). Det gir grunnlag for vurdering av forståelse, ikke bare antall løste oppdrag.`);
+Dokumentasjon: Ta skjermbilder underveis og før en kort logg for hver øving – hva gjorde jeg, hva skjedde, hva lærte jeg? Arbeidsbok 5 har et ferdig loggskjema som kan lastes ned som dokument.`);
+  d.workbookSlide(5, G.BOOK(5), `Arbeidsboka hører til denne presentasjonen og kan brukes før, under og etter.
+
+• Før: Skriv kort hva du kan fra før, og vurder deg selv mot læringsmålene på forrige lysbilde.
+• Underveis: Skjemaer og sjekklister til aktivitetene, slik at du har notatene samlet ett sted.
+• Etter: Refleksjonsspørsmål og en ny egenvurdering. Sammenlign med det du svarte før.
+
+Svarene lagres automatisk i nettleseren din, og ingenting sendes noe sted. Når refleksjonsspørsmålene er besvart, kan du laste ned alt som Word-dokument eller skrive ut / lagre som PDF.
+
+Arbeidsboka ligger på https://olewol.github.io/datasikkerhet/apper/arbeidsbok/?tema=5`);
+
 
   // Slik bruker du Kryptolab
   let s = d.content("Slik bruker du Kryptolab",
-`Gå gjennom dette i plenum før elevene starter (5 min). Vis appen på storskjerm.
+`Slik er Kryptolab bygget opp:
 
 • Menyen til venstre har ni moduler, i rekkefølge fra klassisk til moderne kryptering.
 • Hver modul har en kort forklaring, et verktøy og en «prøv dette»-boks.
-• «★ Oppdrag» har ti oppdrag med automatisk retting. Svaret sjekkes ved å sammenligne en SHA-256-hash av svaret med fasiten – fasiten ligger derfor ikke i klartekst i appen (en fin detalj å vise elevene etterpå!).
-• Fremgangen lagres i nettleseren. Bytter eleven PC eller nettleser, starter de på nytt.
-• Modulene RSA og signatur gjøres i par: elevene sender nøkler og meldinger til hverandre via Teams eller chat.`);
+• «★ Oppdrag» har ti oppdrag med automatisk retting. Svaret ditt sjekkes ved å sammenligne en SHA-256-hash av svaret med en lagret hash. Fasiten ligger derfor ikke i klartekst i appen – et eksempel på hashing i praksis.
+• Fremgangen lagres i nettleseren. Bytter du PC eller nettleser, starter du på nytt.
+• Modulene RSA og signatur gjøres i par: Dere sender nøkler og meldinger til hverandre via Teams, chat eller e-post.`);
   d.grid(s, [
     { icon: I.laptop, title: "Ni moduler", body: "Fra Cæsar-chiffer til AES, RSA og digitale signaturer" },
     { icon: I.star, title: "Ti oppdrag", body: "Automatisk retting og poeng – fremgangen lagres i nettleseren" },
@@ -69,19 +79,23 @@ Dokumentasjon: Be elevene ta skjermbilder underveis og føre en kort logg (hva g
     { icon: I.lock, title: "Alt er lokalt", body: "Kryptografien skjer i nettleseren – ingenting sendes" },
   ], { cols: 2, x: 0.5, w: 5.4, h: 3.75, card: { iconLeft: true, iconSize: 0.5, bodySize: 13, titleSize: 15 } });
   d.linkCard(s, 6.2, 1.25, 3.3, 1.1, { title: "Åpne Kryptolab", sub: "Start på forsiden", url: G.KLAB, size: 16 });
-  s.addText([{ text: "Tips: ", options: { bold: true, color: C.accent1 } }, { text: "Ta skjermbilder underveis og før en kort logg: Hva gjorde jeg? Hva skjedde? Hva lærte jeg?", options: { color: C.text1 } }],
+  s.addText([{ text: "Tips: ", options: { bold: true, color: C.accent1 } }, { text: "Før en kort logg for hver øving i arbeidsbok 5: Hva gjorde jeg? Hva skjedde? Hva lærte jeg?", options: { color: C.text1 } }],
     { x: 6.2, y: 2.6, w: 3.3, h: 1.6, fontSize: 14, valign: "top", isTextBox: true, margin: 0 });
 
   // Opplegg
-  s = d.content("Forslag til opplegg (ca. 90 minutter)",
-`Forslag til tidsbruk. Kan deles over to økter: klassisk + hashing i den første, moderne kryptering i den andre.
+  s = d.content("Veien gjennom laben",
+`Øvingene bygger på hverandre, fra klassiske chiffer til moderne kryptografi. Det er lurt å ta dem i rekkefølge:
 
-Differensiering:
-• Elever som blir raskt ferdige: bonusoppdragene i par, eller CyberChef/CrypTool Online.
-• Elever som trenger mer støtte: gjør øving 1–3 sammen i plenum først, og bruk hintene i «prøv dette»-boksene.
+1. Klassisk kryptering: Cæsar, frekvensanalyse og Vigenère (øving 1–3, oppdrag 1–4).
+2. Hashing og ordbokangrep (øving 4, oppdrag 5–6).
+3. AES og nøkkelutveksling (øving 5–6, oppdrag 7 og 9).
+4. RSA og digital signatur i par (øving 7–8, oppdrag 8 og bonus).
+5. Passordstyrke og refleksjon (øving 9, oppdrag 10).
 
-Klasseledelse: Be elevene si fra (rekke opp hånda) når de har løst oppdrag 3 (frekvensanalyse) – det er det vanskeligste, og det er motiverende å se at noen klarer det.`);
-  const plan = [["15 min", "Klassisk", "Øving 1–3 · oppdrag 1–4"], ["15 min", "Hashing", "Øving 4 · oppdrag 5–6"], ["20 min", "AES og nøkkelutveksling", "Øving 5–6 · oppdrag 7 og 9"], ["25 min", "RSA og signatur i par", "Øving 7–8 · oppdrag 8 + bonus"], ["15 min", "Passord og avslutning", "Øving 9 · oppdrag 10 · refleksjon"]];
+Frekvensanalysen (oppdrag 3) er det mest krevende oppdraget. Hintene i «prøv dette»-boksen og i notatene til øving 2 hjelper deg videre.
+
+Vil du utforske mer etterpå: bonusoppdragene i par, CyberChef eller CrypTool Online.`);
+  const plan = [["Del 1", "Klassisk", "Øving 1–3 · oppdrag 1–4"], ["Del 2", "Hashing", "Øving 4 · oppdrag 5–6"], ["Del 3", "AES og nøkkelutveksling", "Øving 5–6 · oppdrag 7 og 9"], ["Del 4", "RSA og signatur i par", "Øving 7–8 · oppdrag 8 + bonus"], ["Del 5", "Passord og refleksjon", "Øving 9 · oppdrag 10 · arbeidsboka"]];
   plan.forEach(([t, h, b], i) => {
     const y = 1.25 + i * 0.75;
     s.addShape(d.p.ShapeType.roundRect, { x: 0.5, y, w: 9.0, h: 0.62, rectRadius: 0.06, fill: { color: i % 2 ? C.background1 : C.background2 }, line: { color: C.background2, width: 1 }, objectName: "Planrad" });
@@ -96,46 +110,43 @@ Klasseledelse: Be elevene si fra (rekke opp hånda) når de har løst oppdrag 3 
     ["Hvor mange nøkler finnes?", "Hvor lang tid tok rå kraft?", "Hvorfor er Cæsar ubrukelig i dag?"],
 `Mål: forstå begrepene nøkkel og rå kraft (brute force).
 
-Fasit:
-• Oppdrag 1: ${DATA.c1} → DATASIKKERHET (nøkkel 3).
-• Oppdrag 2: ${DATA.c2} → HEMMELIGHETER HOLDES BEST AV TO (nøkkel 11, norsk alfabet).
+Hint:
+• Oppdrag 1 bruker nøkkel 3. Flytt hver bokstav tre plasser tilbake.
+• Oppdrag 2 har ukjent nøkkel. Knappen «Prøv alle 28 nøkler» viser alle mulighetene – se etter den ene linjen som gir mening.
 
-Svar på spørsmålene:
-• Med det norske alfabetet (29 bokstaver) finnes 28 nyttige nøkler.
-• Rå kraft tar under ett sekund for en datamaskin.
-• Cæsar er ubrukelig fordi nøkkelrommet er så lite. Sammenlign med AES-256: 2^256 mulige nøkler.
+Å tenke over:
+• Hvor mange nøkler finnes med det norske alfabetet (29 bokstaver)?
+• Hvor lang tid brukte datamaskinen på å prøve alle?
+• Sammenlign med AES-256, som har 2^256 mulige nøkler.
 
-Merk: Kryptolab bruker det norske alfabetet (A–Å). Andre verktøy, som CyberChef, bruker ofte det engelske, og gir da andre svar for tekster med Æ, Ø og Å.`);
+Merk: Kryptolab bruker det norske alfabetet (A–Å). Andre verktøy, som CyberChef, bruker ofte det engelske og gir da andre svar for tekster med Æ, Ø og Å.`);
 
   exercise(2, "Frekvensanalyse", ["freq", "Modul 02 · Frekvensanalyse"],
     ["Last inn teksten fra oppdrag 3", "Trykk «Sorter etter hyppighet» og sammenlign med norsk", "Gjett at den vanligste bokstaven er E – fyll inn", "Finn korte ord som ER, OG, EN og DET", "Les svaret i siste setning"],
     ["Hvorfor virker frekvensanalyse?", "Hvorfor blir det lettere med lengre tekst?", "Hvordan kunne chifferet gjøres sterkere?"],
 `Mål: forstå at et stort nøkkelrom ikke er nok hvis mønstre i språket lekker gjennom.
 
-Fasit oppdrag 3: FYRTÅRN.
-Hint i rekkefølge (gi ett om gangen):
-1. Den vanligste chifferbokstaven er D → E.
-2. P → N, K → T, G → R.
-3. Ordet «CH» er «OG», og «DG» er «ER».
-
-Full nøkkel (klartekst → chiffer): A→R B→M C→Ø D→T E→D F→V G→H H→J I→B J→S K→L L→Å M→U N→P O→C P→E Q→A R→G S→I T→K U→Y V→W W→Q X→Æ Y→N Z→F Æ→O Ø→Z Å→X
+Hint – ta ett om gangen, og prøv selv før du leser neste:
+1. Den vanligste bokstaven i norsk er E. Hvilken chifferbokstav er vanligst i teksten?
+2. Se etter korte ord. Norske ord på to bokstaver er ofte «og», «er», «en», «på» og «av».
+3. Fyll inn bokstavene du er sikker på, og se hvilke ord som begynner å dukke opp.
 
 Referansen for «vanlig norsk tekst» i appen er beregnet fra omtrent 184 000 bokstaver i bokmålsartikler fra NDLA (E ≈ 16 %, R ≈ 9 %, N ≈ 8 %, T ≈ 8 %).
 
-Svar: Frekvensanalyse virker fordi hver bokstav alltid blir til samme chifferbokstav, så mønsteret i språket blir med. Lengre tekst gir mer statistikk. Sterkere: bruke flere alfabeter (Vigenère, neste øving) eller moderne kryptering.
+Å tenke over: Hvorfor virker frekvensanalyse på et substitusjonschiffer? Hvorfor blir det lettere med lengre tekst? Hva kunne gjort chifferet sterkere?
 
-Krypteringslek (NDLA): Bruk «Lag tilfeldig nøkkel» og «Kopier nøkkel og chiffertekst» i samme modul til leken.`);
+Krypteringslek (NDLA): Bruk «Lag tilfeldig nøkkel» og «Kopier nøkkel og chiffertekst» i samme modul.`);
 
   exercise(3, "Vigenère", ["vig", "Modul 03 · Vigenère"],
     ["Krypter «EEEEEEEEE» med Cæsar og med Vigenère", "Se hvordan kodeordet gjentas under teksten", "Dekrypter oppdrag 4 med kodeordet IKM", "Krypter en melding til sidemannen med eget kodeord"],
     ["Hvorfor stopper Vigenère enkel frekvensanalyse?", "Hva er svakheten hvis kodeordet er kort?"],
 `Mål: forstå at flere «Cæsar-alfabeter» skjuler bokstavfrekvensene.
 
-Fasit oppdrag 4: Siste ord er CHIFFERET. Hele klarteksten: VIGENERE BLE I MANGE HUNDRE ÅR KALT DET UKNEKKELIGE CHIFFERET.
+Hint: Kodeordet bestemmer hvor mange plasser hver bokstav flyttes. Prøv å kryptere den samme bokstaven flere ganger etter hverandre (for eksempel AAAA) – hva skjer?
 
-Svar:
-• Samme bokstav blir til ulike chifferbokstaver avhengig av posisjonen, så frekvensene jevnes ut.
-• Med et kort kodeord gjentas mønsteret. Finner man lengden på kodeordet, kan teksten deles opp i flere Cæsar-chiffer som hver knekkes med frekvensanalyse. Det var slik Vigenère ble knekt på 1800-tallet (Babbage og Kasiski).`);
+Å tenke over:
+• Hvorfor blir samme bokstav til ulike chifferbokstaver?
+• Hva skjer når kodeordet er kort og teksten lang? Mønsteret gjentar seg. Finner man lengden på kodeordet, kan teksten deles opp i flere Cæsar-chiffer. Slik ble Vigenère knekt på 1800-tallet (Babbage og Kasiski).`);
 
   d.addSection("Moderne kryptering");
   exercise(4, "Hashing og ordbokangrep", ["hash", "Modul 04 · Hashing"],
@@ -143,71 +154,72 @@ Svar:
     ["Hvorfor kan man ikke regne seg tilbake fra en hash?", "Hvorfor er vanlige passord farlige selv om de er hashet?", "Hva er salt?"],
 `Mål: forstå integritet (I-en i KIT) og hvorfor passord lagres som hash – og hvorfor det ikke redder vanlige passord.
 
-Fasit:
-• Oppdrag 5: B. (A ender med punktum i stedet for utropstegn, C bruker tankestrek.) Poeng: Én liten endring gir en helt annen hash.
-• Oppdrag 6: sommerferie.
+Hint:
+• Oppdrag 5: Lim inn hver av tekstene i hashverktøyet og sammenlign med den oppgitte hashen. Se nøye etter små forskjeller i tegnsettingen.
+• Oppdrag 6: Ordbokangrepet prøver vanlige ord. Hvilket ord gir samme hash som den lekkede?
 
-Svar:
-• Hashfunksjoner er enveis: mye informasjon «kastes» i beregningen, og det finnes ingen nøkkel.
-• Ordbokangrep: Angriperen hasher kjente/vanlige passord og sammenligner. Det tok under ett millisekund på tolv ord – ekte lister har milliarder av ord.
-• Salt er en tilfeldig verdi som legges til før hashing, slik at to like passord får ulik hash og ferdigberegnede tabeller blir verdiløse. Seriøse tjenester bruker i tillegg trege hashfunksjoner som bcrypt eller Argon2.
+Å tenke over:
+• Hvorfor kan man ikke regne seg tilbake fra en hash?
+• Hvorfor tar et ordbokangrep så kort tid på vanlige passord?
+• Hva er salt, og hvorfor bruker seriøse tjenester trege hashfunksjoner som bcrypt eller Argon2?
 
-Praktisk ekstra: I PowerShell kan elevene hashe en fil med Get-FileHash filnavn -Algorithm SHA256 og sammenligne med summen på en nedlastingsside.`);
+Prøv også: I PowerShell kan du hashe en fil med Get-FileHash filnavn -Algorithm SHA256 og sammenligne med summen på en nedlastingsside.`);
 
   exercise(5, "Symmetrisk kryptering (AES)", ["aes", "Modul 05 · Symmetrisk (AES)"],
     ["Avtal et felles passord med sidemannen – muntlig", "Krypter en melding og send pakken via chat", "Dekrypter meldingen du fikk", "Endre ett tegn i pakken og prøv igjen", "Løs oppdrag 7 (passordet er Cæsar-kryptert)"],
     ["Hva er problemet med å avtale passord over chat?", "Hva skjedde da pakken ble endret?"],
 `Mål: forstå at symmetrisk kryptering krever en felles hemmelighet – og at moderne kryptering også oppdager endringer.
 
-Fasit oppdrag 7: Passordet HQLJPD er Cæsar-kryptert med nøkkel 3 → ENIGMA. Meldingen er «Godt jobbet! Kodeordet er SKILPADDE.» Svar: SKILPADDE.
+Hint til oppdrag 7: Passordet til AES-pakken er selv kryptert med et chiffer du kjenner fra øving 1. Når du har passordet, kan du dekryptere pakken i modulen.
 
 Teknisk: Kryptolab bruker AES-256-GCM. Passordet gjøres om til en nøkkel med PBKDF2 (SHA-256, 150 000 runder) og tilfeldig salt. Pakken har formatet KL1.salt.iv.chiffertekst (Base64).
 
-Svar:
-• Avtaler dere passordet over chat, kan alle som leser chatten dekryptere. Dette er nøkkeldistribusjonsproblemet – neste øving viser løsningen.
-• Når ett tegn endres, feiler dekrypteringen. GCM-modusen har en innebygd kontroll (autentiseringstagg) som oppdager endringer – integritet i praksis.`);
+Å tenke over:
+• Hva skjer hvis dere avtaler passordet i en chat som andre kan lese? Det er nøkkeldistribusjonsproblemet – neste øving viser løsningen.
+• Endre ett tegn i chifferteksten og prøv å dekryptere. Hva skjer, og hvorfor er det nyttig?`);
 
   exercise(6, "Nøkkelutveksling (rollespill)", ["dh", "Modul 06 · Nøkkelutveksling"],
-    ["Tre elever: Alice, Bob og Eva", "Alice og Bob velger hvert sitt hemmelige tall", "De sier bare p, g, A og B høyt – Eva noterer", "Alice og Bob regner ut hemmeligheten hver for seg", "Klarer Eva å finne den?"],
+    ["Tre personer: Alice, Bob og Eva", "Alice og Bob velger hvert sitt hemmelige tall", "De sier bare p, g, A og B høyt – Eva noterer", "Alice og Bob regner ut hemmeligheten hver for seg", "Klarer Eva å finne den?"],
     ["Hvorfor blir Alice og Bob enige?", "Hvorfor klarer ikke Eva det med store tall?", "Hvor brukes dette i praksis?"],
 `Mål: forstå at to parter kan bli enige om en hemmelig nøkkel uten å sende den – grunnlaget for HTTPS.
 
-Fasit oppdrag 9: Med p = 23, g = 5, Bobs hemmelige tall b = 15 og A = 8 blir den felles hemmeligheten 8^15 mod 23 = 2. (Alice har a = 6. Bob sender B = 19.)
+Rollespillet trenger tre personer: Alice og Bob regner, Eva lytter. Bare p, g, A og B sies høyt.
 
-Svar:
-• Begge regner ut g^(a·b) mod p, bare i ulik rekkefølge.
-• Eva må finne a eller b ut fra A eller B (diskret logaritme). Med små tall kan hun prøve seg fram, men med tall på flere hundre sifre er det praktisk umulig.
-• Brukes i HTTPS/TLS, VPN og meldingsapper. Moderne varianter bruker elliptiske kurver, og nyere nettlesere kombinerer det med post-kvantealgoritmen ML-KEM.
+Hint til oppdrag 9: Bruk modulen til å regne ut den felles hemmeligheten med tallene i oppdraget. Bob regner A^b mod p.
 
-Videotips: «Diffie-Hellman Key Exchange» (Art of the Problem) forklarer med fargeblanding.`);
+Å tenke over:
+• Hvorfor ender Alice og Bob på samme tall, selv om de regner i ulik rekkefølge?
+• Hva må Eva finne ut for å regne ut hemmeligheten? Hvorfor er det lett med små tall, men praktisk umulig med tall på flere hundre sifre?
+• Hvor brukes dette i dag? (HTTPS/TLS, VPN og meldingsapper. Moderne varianter bruker elliptiske kurver, og nyere nettlesere kombinerer det med post-kvantealgoritmen ML-KEM.)
+
+Video: «Diffie-Hellman Key Exchange» (Art of the Problem) forklarer med fargeblanding.`);
 
   exercise(7, "Asymmetrisk kryptering (RSA) i par", ["rsa", "Modul 07 · Asymmetrisk (RSA)"],
     ["Begge lager et RSA-nøkkelpar", "Send den offentlige nøkkelen til partneren", "Krypter et hemmelig ord med partnerens nøkkel", "Send chifferteksten – partneren dekrypterer", "Prøv å dekryptere med feil nøkkel"],
     ["Hvorfor er det trygt å dele den offentlige nøkkelen?", "Hvorfor kan meldingen være maks ca. 190 byte?"],
 `Mål: løse nøkkeldistribusjonsproblemet fra øving 5.
 
-Gjennomføring: Elevene bruker Teams eller chat til å sende offentlige nøkler og chiffertekster. Vis gjerne at det er helt trygt å poste offentlige nøkler i klassechatten.
+Gjennomføring: Send den offentlige nøkkelen og chifferteksten til partneren din via Teams, chat eller e-post. Det er helt trygt å dele den offentlige nøkkelen – også i en gruppechat.
 
-Svar:
-• Den offentlige nøkkelen kan bare kryptere. Bare den private nøkkelen, som aldri forlater nettleseren, kan dekryptere.
-• RSA alene kan bare kryptere små datamengder (med 2048-bits nøkkel og OAEP rundt 190 byte). Derfor brukes RSA eller Diffie-Hellman i praksis til å sende en AES-nøkkel, og AES krypterer selve dataene – hybridkryptering, som i HTTPS.
+Å tenke over:
+• Hvorfor kan den offentlige nøkkelen deles med alle?
+• Hvorfor brukes RSA i praksis bare til å sende en AES-nøkkel, mens AES krypterer selve dataene? (Prøv å kryptere en lang tekst og se hva som skjer.)
 
-Bonus (sjekkes av læreren): Elevene viser læreren at de klarte å dekryptere partnerens ord.
+Bonusoppdrag: Send hverandre et hemmelig ord, og dekrypter partnerens ord.
 
-Merk: Den private nøkkelen ligger bare i minnet. Laster eleven siden på nytt, må nye nøkler lages og sendes.`);
+Merk: Den private nøkkelen ligger bare i minnet. Laster du siden på nytt, må dere lage og sende nye nøkler.`);
 
   exercise(8, "Digital signatur", ["sig", "Modul 08 · Digital signatur"],
     ["Løs oppdrag 8: kontroller melding A og B", "Signer en egen melding", "Send melding, signatur og offentlig nøkkel til partneren", "Partneren endrer ett tegn og kontrollerer igjen"],
     ["Hva beviser en gyldig signatur?", "Hvorfor feilet melding A?", "Hvor bruker du signaturer i hverdagen?"],
 `Mål: forstå autentisitet og integritet – hvem skrev meldingen, og er den endret?
 
-Fasit oppdrag 8: B er ekte. Signaturen til A er laget for en kortere tekst («Prøven er avlyst.»), så den passer ikke til den lengre meldingen – akkurat som om noen hadde endret meldingen etter signering.
+Hint til oppdrag 8: Kontroller begge meldingene med samme offentlige nøkkel. Signaturen er laget for en bestemt tekst – passer den til teksten slik den står?
 
-Svar:
-• En gyldig signatur beviser at meldingen er signert med den private nøkkelen som hører til den offentlige nøkkelen, og at meldingen ikke er endret etterpå.
-• Hverdag: BankID, passnøkler, programvareoppdateringer (Windows og mobilen sjekker signaturen før oppdateringen installeres), HTTPS-sertifikater.
-
-Viktig refleksjon: Signaturen beviser bare hvem som eier nøkkelen. Hvordan vet vi at den offentlige nøkkelen faktisk tilhører læreren? Det er det sertifikatutstedere (CA) og BankID løser.
+Å tenke over:
+• Hva beviser en gyldig signatur?
+• Hvor møter du digitale signaturer i hverdagen? (BankID, passnøkler, programvareoppdateringer, HTTPS-sertifikater.)
+• Signaturen beviser bare hvem som eier nøkkelen. Hvordan vet du at den offentlige nøkkelen faktisk tilhører den personen den sier? Det er det sertifikatutstedere (CA) og BankID løser.
 
 Teknisk: Kryptolab bruker ECDSA med kurven P-256 og SHA-256.`);
 
@@ -216,34 +228,24 @@ Teknisk: Kryptolab bruker ECDSA med kurven P-256 og SHA-256.`);
     ["Hva betyr mest – lengde eller spesialtegn?", "Hvorfor sier ikke kalkulatoren hele sannheten?"],
 `Mål: kunne begrunne gode passordvalg.
 
-VIKTIG: Minn elevene på aldri å skrive inn ekte passord på nettsider – heller ikke i Kryptolab, selv om ingenting sendes.
+Skriv aldri inn ekte passord på nettsider – heller ikke i Kryptolab, selv om ingenting sendes.
 
-Fasit oppdrag 10: C (hoppe-blå-kaffe-turnsko).
+Hint til oppdrag 10: Prøv alle fire alternativene i kalkulatoren. Hva betyr mest – lengde eller spesialtegn?
 
-Svar:
-• Lengde betyr mest: hvert ekstra tegn ganger antall kombinasjoner med størrelsen på tegnsettet.
-• Kalkulatoren regner bare på rå kraft. Angripere prøver først vanlige passord, ord og mønstre (som Sommer2025!) og lekkede passord. Et vanlig passord knekkes på sekunder uansett lengde. Derfor: lange, unike passord, passordbehandler og totrinnsbekreftelse.
+Å tenke over:
+• Hvorfor øker antall kombinasjoner så raskt med hvert ekstra tegn?
+• Kalkulatoren regner bare på rå kraft. Angripere prøver først vanlige passord, ord og mønstre (som Sommer2025!) og lekkede passord. Hva betyr det for et passord som ser komplisert ut, men er vanlig?
 
 Kalkulatoren antar 10 milliarder forsøk i sekundet mot en rask hash. Mot trege hashfunksjoner (bcrypt, Argon2) går det mange størrelsesordener saktere.`);
 
   // Oppdragsoversikt
   d.addSection("Oppdrag og avslutning");
   s = d.content("Oversikt: ti oppdrag i Kryptolab",
-`FASIT (ikke vis lysbildet med notater for elevene):
-1. DATASIKKERHET
-2. HEMMELIGHETER HOLDES BEST AV TO
-3. FYRTÅRN
-4. CHIFFERET
-5. B
-6. sommerferie
-7. SKILPADDE (passord: ENIGMA)
-8. B
-9. 2
-10. C
+`Oversikt over de ti oppdragene i Kryptolab. Hvert oppdrag hører til en av øvingene, og hintene står i notatene til den øvingen.
 
-Store/små bokstaver, mellomrom og tegnsetting spiller ingen rolle når appen sjekker svaret.
+Store og små bokstaver, mellomrom og tegnsetting spiller ingen rolle når appen sjekker svaret.
 
-Fremgangen lagres i nettleseren. Be elevene ta et skjermbilde av poengsummen (øverst til høyre) som dokumentasjon. Knappen «Nullstill fremgang» starter på nytt.`);
+Fremgangen lagres i nettleseren. Poengsummen står øverst til høyre – ta gjerne et skjermbilde av den til loggen din. Knappen «Nullstill fremgang» starter på nytt.`);
   const ms = [["1", "Cæsar med kjent nøkkel"], ["2", "Cæsar med ukjent nøkkel"], ["3", "Frekvensanalyse"], ["4", "Vigenère"], ["5", "Er filen endret?"], ["6", "Ordbokangrep"], ["7", "AES-pakken"], ["8", "Ekte eller falsk signatur?"], ["9", "Diffie-Hellman"], ["10", "Sterkest passord"]];
   ms.forEach(([n, t], i) => {
     const col = i % 2, row = Math.floor(i / 2), x = 0.5 + col * 4.6, y = 1.25 + row * 0.72;
@@ -254,13 +256,13 @@ Fremgangen lagres i nettleseren. Be elevene ta et skjermbilde av poengsummen (ø
 
   // Uten datamaskin
   s = d.content("Uten datamaskin: krypteringslek og chifferhjul",
-`«Unplugged»-alternativ når maskinene ikke virker, eller som oppvarming.
+`Et alternativ uten skjerm.
 
-Krypteringslek (NDLA): Klassen deles i for eksempel fem grupper. Hver gruppe krypterer en selvvalgt tekst med en selvlaget nøkkel. Hver gruppe har en vennegruppe som får chifferteksten og nøkkelen, og en fiendegruppe som bare får chifferteksten og skal prøve å knekke den. NDLA foreslår poeng for å løse vennegruppas og fiendegruppas kode, og for at egen kode ikke ble knekket. Utskriftsark ligger i NDLA-artikkelen.
+Krypteringslek (NDLA): Klassen deles i grupper. Hver gruppe krypterer en selvvalgt tekst med en selvlaget nøkkel. Hver gruppe har en vennegruppe som får chifferteksten og nøkkelen, og en fiendegruppe som bare får chifferteksten og skal prøve å knekke den. NDLA foreslår poeng for å løse vennegruppas og fiendegruppas kode, og for at egen kode ikke ble knekket. Utskriftsark ligger i NDLA-artikkelen.
 
-Chifferhjul: Elevene lager to sirkler av papp med alfabetet (29 bokstaver) og fester dem med en splittbinders. Vri den indre sirkelen for å stille inn nøkkelen.
+Chifferhjul: To sirkler av papp med alfabetet (29 bokstaver), festet med en splittbinders. Vri den indre sirkelen for å stille inn nøkkelen.
 
-Diskusjon etterpå: Hvilke grupper fikk knekket koden sin, og hvorfor? (Lange tekster og vanlige ord gjør det lettere.)`);
+Å tenke over etterpå: Hvilke koder ble knekket, og hvorfor? Hva gjorde det lettere eller vanskeligere?`);
   d.grid(s, [
     { icon: I.users, title: "Krypteringslek (NDLA)", body: "Vennegruppe får nøkkelen, fiendegruppe prøver å knekke koden. Poeng for begge deler." },
     { icon: I.paper, title: "Chifferhjul", body: "To pappsirkler med alfabetet. Vri for å velge nøkkel – Cæsar uten skjerm." },
@@ -269,15 +271,12 @@ Diskusjon etterpå: Hvilke grupper fikk knekket koden sin, og hvorfor? (Lange te
   d.linkCard(s, 5.1, 3.9, 4.4, 0.85, { title: "Kryptolab: lag substitusjonsnøkkel", sub: "Hjelp til leken", url: G.KLAB + "#freq" });
 
   // Refleksjon og vurdering
-  s = d.content("Refleksjon og vurdering",
-`Exit-spørsmål (skriftlig, 5–10 min). Kan leveres i Teams eller på papir.
+  s = d.content("Refleksjon",
+`Refleksjonsspørsmålene oppsummerer hele temaet. Svar med egne ord og bruk eksempler fra det du gjorde i Kryptolab.
 
-Vurderingskriterier (knyttet til læringsutbyttet):
-• Lav måloppnåelse: Eleven kan bruke verktøyene og løse de enkleste oppdragene, og gjengi begrepene nøkkel, chiffer og hash.
-• Middels: Eleven forklarer forskjellen på symmetrisk og asymmetrisk kryptering og hashing med egne ord, og forklarer hvorfor frekvensanalyse og ordbokangrep virker.
-• Høy: Eleven forklarer hvordan typene kombineres i HTTPS, vurderer svakheter (nøkkeldistribusjon, korte kodeord, vanlige passord, hvem eier nøkkelen) og anbefaler tiltak med begrunnelse.
+I arbeidsbok 5 står de samme spørsmålene, sammen med loggen for hver øving og en egenvurdering mot læringsmålene. Når refleksjonen er fylt ut, kan du laste ned alt som Word-dokument eller PDF.
 
-Dokumentasjon: skjermbilde av poengsum + logg + svar på exit-spørsmålene.`);
+Et godt svar forklarer ikke bare HVA, men også HVORFOR – for eksempel hvorfor frekvensanalyse virker, eller hva en signatur ikke beviser.`);
   d.grid(s, [
     { title: "Hvorfor holder ikke et stort nøkkelrom alene? Bruk frekvensanalyse som eksempel." },
     { title: "Forklar forskjellen på AES, RSA og SHA-256 for en som ikke har vært med." },
@@ -288,13 +287,13 @@ Dokumentasjon: skjermbilde av poengsum + logg + svar på exit-spørsmålene.`);
   // Ressurser
   s = d.content("Flere verktøy og ressurser",
 `Gratis verktøy for videre utforsking (engelsk):
-• CyberChef (GCHQ): «sveitsisk lommekniv» for koding, kryptering og hashing. Prøv «ROT13», «SHA2» og «AES Encrypt».
+• CyberChef (GCHQ): en «sveitsisk lommekniv» for koding, kryptering og hashing. Prøv «ROT13», «SHA2» og «AES Encrypt».
 • CrypTool Online: mange chiffer og en Enigma-simulator.
 • Cryptii: visuell koding og dekoding.
 
-NDLA: fagstoffet «Kryptering» og «Bruk av kryptering» passer som repetisjon etter øvingene.`);
+NDLA: Fagstoffet «Kryptering» og «Bruk av kryptering» oppsummerer teorien bak øvingene.`);
   d.linkGrid(s, [
-    { title: "Kryptolab", sub: "Laget til dette opplegget", url: G.KLAB },
+    { title: "Kryptolab", sub: "Ni moduler og ti oppdrag", url: G.KLAB },
     { title: "NDLA: Kryptering", sub: "Fagstoff", url: G.NDLA + "kryptering/c26fa37af3" },
     { title: "NDLA: Bruk av kryptering", sub: "Fagstoff", url: G.NDLA + "bruk-av-kryptering/eddbbff199" },
     { title: "CyberChef", sub: "GCHQ · koding, kryptering, hashing", url: "https://gchq.github.io/CyberChef/" },

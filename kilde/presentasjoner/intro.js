@@ -18,11 +18,11 @@ const THEME = {
   // 1 Tittel
   d.addSection("Innledning");
   d.titleSlide("Datasikkerhet", "Kontoer, passord, svindel – og hvordan vi spores på nett", I.shield,
-`Velkommen. Denne økta handler om det elevene faktisk bruker hver dag: kontoene sine. Målet er at alle skal gå ut av timen med minst ett konkret grep de gjør på egne kontoer (for eksempel slå på totrinnsbekreftelse eller ta i bruk passordbehandler).
+`Denne presentasjonen handler om kontoene du bruker hver dag: hvordan de blir angrepet, hvordan du beskytter dem, og hvordan du blir sporet på nett. Målet er at du sitter igjen med minst ett konkret grep du kan gjøre på egne kontoer, for eksempel å slå på totrinnsbekreftelse eller ta i bruk en passordbehandler.
 
 Skadelig programvare, grunnprinsipper og kryptering har egne presentasjoner i samme serie.
 
-Kompetansemål (LK20, IT og medieproduksjon vg1): gjøre rede for personvern og informasjonssikkerhet og vurdere tiltak for å ivareta dette. Tips: Spør innledningsvis «Hvor mange kontoer tror dere at dere har?» – de fleste undervurderer det kraftig (spill, skole, sosiale medier, butikker).`);
+Et spørsmål å tenke på før du starter: Hvor mange kontoer tror du at du har? Tell med spill, skole, sosiale medier, nettbutikker og apper. De fleste kommer langt høyere enn de gjettet.`);
 
   // 2 Kompetansemål
   const G = require("./goals");
@@ -35,20 +35,30 @@ Kompetansemål (LK20, IT og medieproduksjon vg1): gjøre rede for personvern og 
   ], G.GOALNOTE + `
 
 Kobling til læreplanen: Kontosikkerhet og svindel handler om digitale trusler og sårbarheter (T10) og tiltak mot uønsket spredning av data (T12). Sporing og informasjonskapsler handler om personopplysninger og regelverk (T11). Svindel og deepfakes krever kildekritikk (P7).`);
+  d.workbookSlide(1, G.BOOK(1), `Arbeidsboka hører til denne presentasjonen og kan brukes før, under og etter.
+
+• Før: Skriv kort hva du kan fra før, og vurder deg selv mot læringsmålene på forrige lysbilde.
+• Underveis: Skjemaer og sjekklister til aktivitetene, slik at du har notatene samlet ett sted.
+• Etter: Refleksjonsspørsmål og en ny egenvurdering. Sammenlign med det du svarte før.
+
+Svarene lagres automatisk i nettleseren din, og ingenting sendes noe sted. Når refleksjonsspørsmålene er besvart, kan du laste ned alt som Word-dokument eller skrive ut / lagre som PDF.
+
+Arbeidsboka ligger på https://olewol.github.io/datasikkerhet/apper/arbeidsbok/?tema=1`);
+
 
   // 3 Svindlernes oppskrift
   s = d.content("Svindlernes oppskrift",
-`Start gjerne med Mark Rober-videoen (eller deler av den) og spør: «Hvordan gjorde svindlerne det?»
+`Mark Rober-videoen viser hvordan telefonsvindlere jobber. Se etter hvordan de bygger opp svindelen.
 
-Svar dere bør få fram:
+De samme knepene går igjen i nesten all svindel:
 • De skaper hastverk og frykt («kontoen din er sperret», «du har fått en refusjon»).
 • De utgir seg for å være en autoritet (bank, Microsoft, myndigheter).
 • De får offeret til å gjøre jobben selv – installere fjernstyringsprogram, lese opp koder eller kjøpe gavekort.
 • Pengene kan ikke spores eller hentes tilbake (gavekort, krypto).
 
-Videoen er fra 2021, men oppskriften er den samme. Neste lysbilde viser hvordan KI gjør svindelen vanskeligere å avsløre.
+Videoen er fra 2021, men oppskriften er den samme i dag. Neste lysbilde viser hvordan KI gjør svindelen vanskeligere å avsløre.
 
-NDLA har fagstoff om phishing og identitetstyveri som passer som lekse eller fordypning (lenker på ressurslysbildet).`);
+NDLA har fagstoff om phishing og identitetstyveri – lenkene står på lysbildet.`);
   d.bullets(s, [
     { h: "Fire knep som går igjen" },
     "Skap hastverk og frykt – «kontoen din blir sperret i dag»",
@@ -68,12 +78,12 @@ NDLA har fagstoff om phishing og identitetstyveri som passer som lekse eller for
 
 Kjent eksempel (Arup, 2024): En ansatt i ingeniørselskapet Arups kontor i Hongkong ble med i et videomøte der «finansdirektøren» og flere kollegaer deltok. Alle var KI-genererte deepfakes. Den ansatte gjorde 15 overføringer på til sammen rundt 25 millioner dollar (200 mill. HK-dollar) før svindelen ble oppdaget.
 
-Poeng til elevene:
-• Stemme og video kan forfalskes. Avtal gjerne et «kodeord» med familien til bruk hvis noen ringer og ber om penger.
+Dette kan du gjøre:
+• Husk at stemme og video kan forfalskes. Noen familier avtaler et «kodeord» som brukes hvis noen ringer og ber om penger.
 • Ring tilbake på et nummer du selv finner – aldri det som står i meldingen.
-• QR-koder (quishing) brukes nå i stedet for lenker fordi de er vanskeligere å sjekke.
+• Vær ekstra varsom med QR-koder (quishing). De brukes i stedet for lenker fordi de er vanskeligere å sjekke.
 
-Spør: Har noen fått en SMS om en «pakke som venter» eller en «ubetalt bompengeregning»?`);
+Har du fått en SMS om en «pakke som venter» eller en «ubetalt bompengeregning»? Det er noen av de vanligste svindelmeldingene i Norge.`);
   d.grid(s, [
     { icon: I.robot, title: "Perfekt norsk", body: "KI skriver feilfrie meldinger. Skrivefeil er ikke lenger et godt varseltegn." },
     { icon: I.phone, title: "Klonede stemmer", body: "Et kort lydopptak kan holde for å etterligne en stemme i telefonen." },
@@ -86,7 +96,7 @@ Spør: Har noen fått en SMS om en «pakke som venter» eller en «ubetalt bompe
   // 5 Seksjon
   d.addSection("Autentisering");
   d.sectionSlide(1, "Autentisering", "Hvordan beviser du at du er deg?",
-`Overgang. Autentisering betyr å bevise hvem du er overfor et system. Spør klassen: «Hvilke måter logger dere inn på i løpet av en vanlig dag?» (Feide, BankID, Face ID, PIN på mobilen, passord i spill, Vipps).`);
+`Autentisering betyr å bevise hvem du er overfor et system. Tenk gjennom en vanlig dag: Hvor mange ganger logger du inn, og på hvilke måter? Feide, BankID, Face ID, PIN på mobilen, passord i spill og Vipps er alle eksempler.`);
 
   // 6 Tre faktorer
   s = d.content("Tre måter å bevise hvem du er",
@@ -95,12 +105,12 @@ Spør: Har noen fått en SMS om en «pakke som venter» eller en «ubetalt bompe
 2. Noe du HAR – mobilen, BankID-appen, en kodebrikke, en sikkerhetsnøkkel (f.eks. YubiKey).
 3. Noe du ER – fingeravtrykk, ansikt (biometri).
 
-Flerfaktorautentisering (MFA / totrinnsbekreftelse) = du bruker minst to av de tre KATEGORIENE. To passord er ikke to faktorer.
+Flerfaktorautentisering (MFA / totrinnsbekreftelse) betyr at du bruker minst to av de tre KATEGORIENE. To passord er ikke to faktorer.
 
-Diskusjonsspørsmål:
-• Hvilke metoder fant dere?
-• Hvor finner vi lister over dårlige / vanlige passord? (Lister over de vanligste passordene publiseres jevnlig, og enkle tallrekker som «123456» går igjen.)
-• Fingeravtrykk og ansiktsgjenkjenning – bra eller dårlig? Fordel: kan ikke glemmes og er raskt. Ulempe: kan ikke byttes hvis det lekker, og noen kan tvinge deg til å låse opp. På mobilen lagres biometrien lokalt i en egen sikker brikke, ikke hos Apple/Google.`);
+Å tenke over:
+• Hvilke av metodene bruker du selv?
+• Hvorfor er vanlige passord som «123456» så farlige? Lister over de mest brukte passordene publiseres jevnlig, og angripere prøver dem først.
+• Fingeravtrykk og ansiktsgjenkjenning – bra eller dårlig? Fordel: kan ikke glemmes og er raskt. Ulempe: kan ikke byttes hvis det lekker, og noen kan tvinge deg til å låse opp. På mobilen lagres biometrien lokalt i en egen sikker brikke, ikke hos Apple eller Google.`);
   d.grid(s, [
     { icon: I.key, title: "Noe du VET", body: ["Passord og passordfraser", "PIN-kode", "Sikkerhetsspørsmål"] },
     { icon: I.phone, title: "Noe du HAR", body: ["Mobil med BankID eller kodeapp", "Kodebrikke", "Sikkerhetsnøkkel (USB/NFC)"] },
@@ -110,16 +120,16 @@ Diskusjonsspørsmål:
 
   // 7 Gammelt vs nytt
   s = d.content("Passordråd: dette har endret seg",
-`VIKTIG: Det gamle rådet om å «bytte passord med jevne mellomrom» er ikke lenger anbefalt.
+`Det gamle rådet om å «bytte passord med jevne mellomrom» er ikke lenger anbefalt.
 
-Den amerikanske standarden NIST SP 800-63B-4 (endelig versjon juli 2025), som mange land og virksomheter følger, sier at tjenester IKKE skal kreve periodiske passordbytter. Bytte skal skje når det er tegn på at passordet er lekket. Standarden sier også at tjenester ikke skal stille krav om spesialtegn/tall-kombinasjoner, men heller sjekke nye passord mot lister over lekkede og vanlige passord.
+Den amerikanske standarden NIST SP 800-63B-4 (endelig versjon juli 2025), som mange land og virksomheter følger, sier at tjenester IKKE skal kreve periodiske passordbytter. Bytte skal skje når det er tegn på at passordet er lekket. Standarden sier også at tjenester ikke skal stille krav om spesialtegn og tallkombinasjoner, men heller sjekke nye passord mot lister over lekkede og vanlige passord.
 
 Hvorfor? Når folk tvinges til å bytte ofte, ender de opp med Sommer2025! → Høst2025! – forutsigbart og svakt.
 
 Det som faktisk virker:
 • Lengde slår kompleksitet: en passordfrase på fire–fem tilfeldige ord er både sterkere og lettere å huske.
 • Unikt passord på hver tjeneste – ellers kan én lekkasje åpne alle kontoene dine (credential stuffing).
-• Passordbehandler (Bitwarden, 1Password, iCloud-nøkkelring, Google Passordbehandler) husker for deg.
+• En passordbehandler (Bitwarden, 1Password, iCloud-nøkkelring, Google Passordbehandler) husker for deg.
 • Å skrive passord på en lapp hjemme er bedre enn å gjenbruke ett passord – men passordbehandler er best.`);
   const colW = 4.35;
   [["Gamle råd", C.accent6, ["Bytt passord hver 3. måned", "Krav om tall, store bokstaver og spesialtegn", "Kort og komplisert: P@ss0rd!", "Ett «sterkt» passord du kan huske"]],
@@ -146,7 +156,7 @@ NSM omtaler passnøkler som et moderne alternativ til passord i sin temarapport 
 
 BankID er i praksis totrinn: noe du har (mobilen/BankID-appen) + noe du vet (passord) eller er (biometri).
 
-Oppgave: Gå inn på nettvett.no/2-trinns-bekreftelse og slå på totrinn på minst én konto (Snapchat, Instagram, Google, Discord, Epic Games…).`);
+Prøv selv: nettvett.no/2-trinns-bekreftelse viser hvordan du slår på totrinn i Snapchat, Instagram, Google, Discord, Epic Games og mange andre tjenester.`);
   const steps = [["SMS-kode", "Bra start, kan lures ut", C.accent4], ["Kodeapp", "Koden lages på mobilen", C.accent2], ["Push + tallmatching", "Stopper «trykk ja»-spam", C.accent1], ["Passnøkkel", "Phishing-resistent", C.accent5]];
   steps.forEach(([t, b, col], i) => {
     const x = 0.5 + i * 2.3, hh = 1.1 + i * 0.55, y = 4.55 - hh;
@@ -168,11 +178,11 @@ Slik fungerer det (forenklet):
 • Passnøkkelen er knyttet til den ekte nettadressen. En falsk «g00gle»-side får ingenting – derfor kalles det phishing-resistent.
 • Tjenesten lagrer bare den offentlige nøkkelen. Lekker databasen, kan ingen logge inn med den.
 
-Koblingen til kryptering-presentasjonen: dette er asymmetrisk kryptering i praksis.
+Kobling til presentasjonen om kryptering: Dette er asymmetrisk kryptering i praksis.
 
-Ulempe: Mister du alle enhetene dine uten synkronisering eller reserveløsning, kan det bli vanskelig å komme inn igjen. Sørg for at passnøklene synkroniseres (iCloud, Google, passordbehandler) eller ha en reservemetode.
+Ulempe: Mister du alle enhetene dine uten synkronisering eller reserveløsning, kan det bli vanskelig å komme inn igjen. Sørg for at passnøklene synkroniseres (iCloud, Google, passordbehandler), eller ha en reservemetode.
 
-Video: Computerphile «How Passkeys Work» (Mike Pound) er en god fordypning for interesserte.`);
+Vil du vite mer: Computerphile-videoen «How Passkeys Work» (Mike Pound) går grundigere inn i hvordan det virker.`);
   d.bullets(s, [
     "Enheten lager et nøkkelpar: privat nøkkel blir hos deg, offentlig nøkkel hos tjenesten",
     "Du låser opp med fingeravtrykk, ansikt eller PIN",
@@ -184,16 +194,16 @@ Video: Computerphile «How Passkeys Work» (Mike Pound) er en god fordypning for
 
   // 10 Har jeg blitt lekket
   s = d.content("Har passordet ditt allerede lekket?",
-`Aktivitet (5 min): La elevene sjekke e-postadressen sin på haveibeenpwned.com. Tjenesten drives av sikkerhetsforskeren Troy Hunt og er mye brukt og anbefalt.
+`Have I Been Pwned (haveibeenpwned.com) drives av sikkerhetsforskeren Troy Hunt og er mye brukt og anbefalt. Der kan du sjekke om e-postadressen din har vært med i en kjent datalekkasje.
 
-Viktig å si:
+Viktig:
 • Skriv inn e-postadressen – ALDRI passordet ditt på slike sider.
-• Får du treff, betyr det at en tjeneste du har brukt har hatt et datainnbrudd der din e-post var med. Bytt passordet på den tjenesten og alle steder der du har brukt samme passord.
-• Dette er grunnen til at gjenbruk av passord er så farlig: kriminelle tester lekkede e-post/passord-kombinasjoner automatisk mot hundrevis av andre tjenester (credential stuffing).
+• Får du treff, betyr det at en tjeneste du har brukt har hatt et datainnbrudd der e-posten din var med. Bytt passordet på den tjenesten og alle steder der du har brukt samme passord.
+• Dette er grunnen til at gjenbruk av passord er så farlig: Kriminelle tester lekkede kombinasjoner av e-post og passord automatisk mot hundrevis av andre tjenester (credential stuffing).
 
-Kobling til statistikk: I Verizons Data Breach Investigations Report 2025 var misbruk av stjålne påloggingsopplysninger den største enkeltkategorien blant innbrudd som involverte et menneskelig element.
+Statistikk: I Verizons Data Breach Investigations Report 2025 var misbruk av stjålne påloggingsopplysninger den største enkeltkategorien blant innbrudd som involverte et menneskelig element.
 
-Mange passordbehandlere og nettlesere varsler nå automatisk om lekkede passord – vis gjerne hvor dette ligger i Chrome/Edge/Safari.`);
+Mange passordbehandlere og nettlesere varsler nå automatisk om lekkede passord. I Chrome, Edge og Safari finner du det under passordinnstillingene.`);
   s.addText([{ text: "Skriv inn e-postadressen din", options: { fontSize: 22, bold: true, color: C.text2, breakLine: true } },
     { text: "– aldri passordet ditt –", options: { fontSize: 16, color: C.accent6, italic: true, breakLine: true } },
     { text: "Treff? Bytt passordet der, og overalt der du har brukt det samme.", options: { fontSize: 15, color: C.text1 } }],
@@ -209,16 +219,17 @@ Mange passordbehandlere og nettlesere varsler nå automatisk om lekkede passord 
   s = d.content("KIT: de tre målene med informasjonssikkerhet",
 `KIT (engelsk: CIA – Confidentiality, Integrity, Availability) er grunnmodellen for informasjonssikkerhet. Alle sikkerhetstiltak handler om å beskytte en eller flere av disse.
 
-Konfidensialitet – bare de som skal ha tilgang, får tilgang. Brudd: noen leser meldingene dine, en karakterliste lekker, nakenbilder spres.
+Konfidensialitet – bare de som skal ha tilgang, får tilgang. Brudd: noen leser meldingene dine, en karakterliste lekker, private bilder spres.
 Integritet – informasjonen er riktig og ikke endret uten lov. Brudd: noen endrer en karakter, en falsk faktura med nytt kontonummer, et manipulert bilde.
 Tilgjengelighet – informasjonen og systemene er der når vi trenger dem. Brudd: DDoS-angrep, løsepengevirus, strømbrudd i datasenteret.
 
 Norsk eksempel på tilgjengelighet: Østre Toten kommune ble rammet av løsepengevirus i januar 2021. Rundt 240 systemer ble utilgjengelige, og ansatte måtte gå tilbake til penn og papir. Det var også brudd på konfidensialitet, fordi data ble stjålet.
 
-Oppgave: Gi elevene tre hendelser og la dem plassere dem i K, I eller T (flere svar kan være riktige):
-• Noen logger seg inn på Snapchat-kontoen din og leser meldinger (K)
-• En elev endrer en karakter i et skolesystem (I)
-• Skolens Wi-Fi er nede under heldagsprøve (T)`);
+Test deg selv – hvilket mål er brutt (flere svar kan være riktige)?
+• Noen logger seg inn på Snapchat-kontoen din og leser meldinger.
+• Noen endrer en karakter i et skolesystem.
+• Skolens Wi-Fi er nede under en heldagsprøve.
+(Svar: K, I og T.) Kontosjekk har en egen KIT-sortering.`);
   d.grid(s, [
     { icon: I.lock, title: "Konfidensialitet", body: "Bare de som skal ha tilgang, får se informasjonen.\n\nBrudd: noen leser meldingene dine eller en karakterliste lekker." },
     { icon: I.pen, title: "Integritet", body: "Informasjonen er riktig og ikke endret uten lov.\n\nBrudd: en karakter endres, eller en faktura får nytt kontonummer." },
@@ -228,19 +239,19 @@ Oppgave: Gi elevene tre hendelser og la dem plassere dem i K, I eller T (flere s
   // 12 Sporing seksjon
   d.addSection("Sporing på nett");
   d.sectionSlide(2, "Hvordan spores vi på nett?", "Informasjonskapsler, fingeravtrykk og kontoer",
-`Overgang. Start med en kjapp gjennomgang: «Har dere noen gang snakket om noe og så fått reklame for det etterpå?» Det skyldes nesten alltid sporing av hva du søker, klikker og ser på – ikke at mobilen avlytter deg. Det er likevel en god inngang til temaet.`);
+`Har du noen gang snakket om noe og så fått reklame for det etterpå? Det skyldes nesten alltid sporing av hva du søker på, klikker på og ser på – ikke at mobilen avlytter deg. Denne delen viser hvordan sporingen faktisk foregår.`);
 
   // 13 Sporingsmetoder
   s = d.content("Fem måter du blir fulgt på",
-`Gjennomgang av de vanligste sporingsmetodene:
+`De vanligste sporingsmetodene:
 
 1. Informasjonskapsler (cookies): små tekstfiler nettsiden lagrer i nettleseren. Førsteparts-cookies husker handlekurven din. Tredjeparts-cookies fra annonsenettverk følger deg på tvers av nettsteder. Flere nettlesere blokkerer tredjeparts-cookies som standard.
 2. Nettleserfingeravtrykk: nettsiden leser skjermstørrelse, fonter, språk, nettleserversjon, grafikkort osv. Kombinasjonen er ofte unik – og kan ikke slettes som en cookie. Virker også i privat modus.
-3. Innlogging: Er du logget inn på Google/Meta/TikTok, kan de koble aktiviteten til deg uansett enhet. «Logg inn med Google»-knapper og «Like»-knapper på andre nettsider sender også data.
-4. IP-adresse og posisjon: avslører omtrent hvor du er. Posisjonsdata fra mobilen er langt mer presis.
+3. Innlogging: Er du logget inn på Google, Meta eller TikTok, kan de koble aktiviteten til deg uansett enhet. «Logg inn med Google»-knapper og «Like»-knapper på andre nettsider sender også data.
+4. IP-adresse og posisjon: avslører omtrent hvor du er. Posisjonsdata fra mobilen er langt mer presise.
 5. Apper og annonse-ID: mobilen har en egen reklame-ID som kan nullstilles eller begrenses.
 
-Privat/inkognito-modus sletter bare historikk og cookies på DIN enhet etter økta. Den skjuler deg ikke for nettsidene, skolen eller internettleverandøren.
+Privat/inkognito-modus sletter bare historikk og cookies på DIN enhet når du lukker vinduet. Den skjuler deg ikke for nettsidene, skolen eller internettleverandøren.
 
 I EU/EØS krever personvernreglene (GDPR og ekomloven) samtykke for ikke-nødvendige cookies – derfor alle cookie-bannerne.`);
   d.grid(s, [
@@ -254,18 +265,20 @@ I EU/EØS krever personvernreglene (GDPR og ekomloven) samtykke for ikke-nødven
 
   // 14 Aktivitet Cover your tracks
   s = d.content("Aktivitet: hvor unik er nettleseren din?",
-`Aktivitet (10 min): Elevene går inn på coveryourtracks.eff.org (laget av Electronic Frontier Foundation) og trykker «Test your browser».
+`Cover Your Tracks (coveryourtracks.eff.org) er laget av Electronic Frontier Foundation. Trykk «Test your browser».
 
 Resultatet viser:
 • Om nettleseren blokkerer sporingsannonser og usynlige sporere.
 • Om nettleseren har et unikt fingeravtrykk – det vil si om du kan gjenkjennes uten cookies.
 
-Diskusjon etterpå:
-• Hvor mange hadde et unikt fingeravtrykk? (Vanligvis nesten alle.)
-• Prøv i en annen nettleser (f.eks. Firefox eller Brave) og sammenlign.
-• Hvorfor er det paradoksalt at «spesielle» innstillinger og mange utvidelser kan gjøre deg MER unik?
+Å tenke over etterpå:
+• Hadde nettleseren din et unikt fingeravtrykk? (De fleste har det.)
+• Hva skjer hvis du tester i en annen nettleser, for eksempel Firefox eller Brave?
+• Hvorfor kan «spesielle» innstillinger og mange utvidelser gjøre deg MER unik?
 
-Bonus: Be elevene åpne innstillingene på mobilen og se hvilke apper som har tilgang til posisjon «alltid». Mange blir overrasket.`);
+På mobilen: Åpne Innstillinger → Personvern → Posisjon og se hvilke apper som har tilgang «alltid». Mange får flere treff enn de ventet.
+
+Arbeidsboka har felt der du kan notere resultatene.`);
   ["Åpne coveryourtracks.eff.org", "Trykk «Test your browser»", "Les resultatet: blokkeres sporere? Er fingeravtrykket unikt?", "Test i en annen nettleser og sammenlign"].forEach((t, i) => {
     const y = 1.3 + i * 0.8;
     s.addShape(d.p.ShapeType.ellipse, { x: 0.5, y, w: 0.55, h: 0.55, fill: { color: C.accent1 }, line: { color: C.accent1, width: 0 }, objectName: "Stegsirkel" });
@@ -277,14 +290,14 @@ Bonus: Be elevene åpne innstillingene på mobilen og se hvilke apper som har ti
 
   // 15 Hva kan du gjøre
   s = d.content("Dette kan du gjøre med sporing",
-`Konkrete tiltak elevene kan gjøre i dag. Poenget er ikke å bli usynlig – det er nesten umulig – men å redusere hvor mye som samles inn.
+`Konkrete tiltak du kan gjøre i dag. Poenget er ikke å bli usynlig – det er nesten umulig – men å redusere hvor mye som samles inn.
 
 • Cookie-banner: trykk «Avvis alle» / «Bare nødvendige». Det skal etter reglene være like enkelt som å godta.
-• Velg en nettleser med innebygd sporingsbeskyttelse (Firefox, Safari, Brave) eller skru på streng sporingsbeskyttelse i Edge/Chrome.
-• Logg ut av Google/Meta når du ikke bruker dem, eller bruk egne nettleserprofiler.
+• Velg en nettleser med innebygd sporingsbeskyttelse (Firefox, Safari, Brave), eller skru på streng sporingsbeskyttelse i Edge eller Chrome.
+• Logg ut av Google og Meta når du ikke bruker dem, eller bruk egne nettleserprofiler.
 • Gå gjennom app-tillatelser jevnlig: posisjon, mikrofon, kamera, kontakter.
 • iPhone: «Be apper om ikke å spore». Android: slett eller begrens annonse-ID.
-• Se hva Google og Meta vet: Google «Min aktivitet» og Metas «Last ned informasjonen din». Elevene kan ha rett til innsyn i hva som er lagret om dem etter GDPR.`);
+• Se hva Google og Meta vet: Google «Min aktivitet» og Metas «Last ned informasjonen din». Etter GDPR har du rett til innsyn i hva som er lagret om deg.`);
   d.grid(s, [
     { icon: I.cookie, title: "Avvis cookies", body: "«Avvis alle» skal være like enkelt som «Godta»." },
     { icon: I.shield, title: "Sporingsbeskyttelse", body: "Bruk nettleser med innebygd blokkering, eller slå den på." },
@@ -295,11 +308,13 @@ Bonus: Be elevene åpne innstillingene på mobilen og se hvilke apper som har ti
   // 16 Refleksjon
   d.addSection("Refleksjon");
   s = d.content("Refleksjon: hvor trygg er du?",
-`Individuell refleksjon (3–5 min). Elevene svarer for seg selv – ikke høyt.
+`Spørsmålene er til deg selv – det finnes ingen fasit, og ingen andre trenger å se svarene.
 
-Etterpå: Be hver elev skrive ned ÉN ting de skal gjøre på egne kontoer (f.eks. slå på totrinn på Snapchat, installere passordbehandler, sjekke haveibeenpwned). Kan samles inn som exit-lapp.
+Finn ÉN ting du vil gjøre med egne kontoer, for eksempel slå på totrinn på Snapchat, installere en passordbehandler eller sjekke e-posten din på Have I Been Pwned.
 
-Merk: «Godt passordregime» betyr nå: lange, unike passord og passordbehandler – ikke hyppig bytting (jf. lysbildet om nye passordråd).`);
+Husk: Et godt passordregime betyr i dag lange, unike passord og passordbehandler – ikke hyppig bytting (se lysbildet om nye passordråd).
+
+Spørsmålene står også i arbeidsboka, der du kan skrive svarene og laste dem ned som dokument.`);
   d.grid(s, [
     { title: "Har du lange, unike passord på alle viktige kontoer?" },
     { title: "Har du slått på totrinnsbekreftelse der det er mulig?" },
@@ -311,15 +326,14 @@ Merk: «Godt passordregime» betyr nå: lange, unike passord og passordbehandler
 
   // 17 Gruppediskusjon
   s = d.content("Gruppediskusjon: hacking av kontoer",
-`Gruppearbeid (15 min), 3–4 elever per gruppe. Hver gruppe tar to spørsmål og presenterer kort.
+`Spørsmålene egner seg for diskusjon i grupper. Noen momenter som kan være nyttige:
 
-Stikkord til læreren:
 • Hva kan hackes? Alt med innlogging: e-post, sosiale medier, spillkontoer, skolekontoer, smarthjem, bil.
-• Verre enn andre? E-postkontoen er «hovednøkkelen» – med den kan man tilbakestille passord på alt annet. Bank og BankID har store konsekvenser.
+• Verre enn andre? E-postkontoen er «hovednøkkelen» – med den kan man tilbakestille passord på nesten alt annet. Bank og BankID har store konsekvenser.
 • Konsekvenser: økonomisk tap, identitetstyveri, utpressing, at noen sender meldinger i ditt navn, tapte spillgjenstander.
 • Tiltak: unike passord, passordbehandler, totrinn/passnøkler, oppdatering, ikke dele koder.
-• Hvis du blir hacket: bytt passord fra en trygg enhet, logg ut alle økter, slå på totrinn, varsle venner, kontakt tjenesten. Ved økonomisk tap: kontakt banken og anmeld til politiet. Slettmeg.no hjelper hvis bilder eller informasjon om deg spres.
-• Hvem blir hackere? Organiserte kriminelle (penger), statlige aktører (spionasje, påvirkning), aktivister, og ungdom som starter med juks i spill. Kobling til etikk og lovverk: datainnbrudd er straffbart etter straffeloven § 204.`);
+• Hvis du blir hacket: bytt passord fra en trygg enhet, logg ut alle økter, slå på totrinn, varsle venner og kontakt tjenesten. Ved økonomisk tap: kontakt banken og anmeld til politiet. Slettmeg.no hjelper hvis bilder eller informasjon om deg spres.
+• Hvem blir hackere? Organiserte kriminelle (penger), statlige aktører (spionasje, påvirkning), aktivister – og noen starter med juks i spill. Datainnbrudd er straffbart etter straffeloven § 204.`);
   d.grid(s, [
     { title: "Hva kan hackes?" },
     { title: "Er noe verre å få hacket enn annet?" },
@@ -332,17 +346,18 @@ Stikkord til læreren:
   // Interaktivt
   d.addSection("Interaktivt og ressurser");
   s = d.content("Interaktivt: test deg selv",
-`Interaktive aktiviteter som passer til temaet. Velg én eller flere, alt etter tid:
+`Interaktive aktiviteter til temaet:
 
-• Kontosjekk (laget til opplegget): Phishing-detektiv med åtte oppdiktede meldinger der elevene klikker på varseltegn, sortering av vet/har/er, «Er dette totrinn?» og KIT-sortering. Poeng lagres i nettleseren.
+• Kontosjekk: Phishing-detektiv med åtte oppdiktede meldinger der du klikker på varseltegnene, sortering av vet/har/er, «Er dette totrinn?» og KIT-sortering. Poengene lagres i nettleseren din.
 • Kryptolab – modulen «Passordstyrke» viser hvor lang tid rå kraft bruker på ulike passord.
-Begge ligger på nettstedet https://olewol.github.io/datasikkerhet/ sammen med presentasjonene.
-• Jigsaw Phishing Quiz (Google): kort quiz der elevene avgjør om e-poster er ekte eller phishing. På engelsk – fint å gjøre i par.
-• Du bestemmer (Datatilsynet og Udir): undervisningsopplegg for ungdomsskole og videregående om personvern, digitale spor, sosial på nett og uønskede hendelser – med fakta, filmer og oppgaver.
-• Cover Your Tracks (EFF): test hvor sporbar nettleseren er.
-• Have I Been Pwned: sjekk om e-postadressen har vært med i en datalekkasje.
+• Jigsaw Phishing Quiz (Google): kort quiz der du avgjør om e-poster er ekte eller phishing. På engelsk.
+• Du bestemmer (Datatilsynet og Udir): om personvern, digitale spor, å være sosial på nett og uønskede hendelser – med fakta, filmer og oppgaver.
+• Cover Your Tracks (EFF): test hvor sporbar nettleseren din er.
+• Have I Been Pwned: sjekk om e-postadressen din har vært med i en datalekkasje.
 
-Husk å minne elevene på aldri å skrive inn ekte passord på nettsider som «tester» passord.`);
+Kontosjekk og Kryptolab ligger på https://olewol.github.io/datasikkerhet/ sammen med presentasjonene og arbeidsbøkene.
+
+Skriv aldri inn ekte passord på nettsider som «tester» passord.`);
   d.linkGrid(s, [
     { title: "Kontosjekk", sub: "Phishing-detektiv, totrinn og KIT", url: G.KONTO },
     { title: "Kryptolab: passordstyrke", sub: "Hvor lang tid tar rå kraft?", url: G.KLAB + "#pw" },
@@ -354,15 +369,14 @@ Husk å minne elevene på aldri å skrive inn ekte passord på nettsider som «t
 
   // NDLA
   s = d.content("Fagstoff og oppgaver på NDLA",
-`Alle lenkene går til NDLA, Teknologiforståelse (IM-IKM vg1), emnene Datasikkerhet og Personvern. Fagstoffet passer som lekse, fordypning eller for elever som var borte.
+`Lenkene går til NDLA, Teknologiforståelse (IM-IKM vg1), emnene Datasikkerhet og Personvern.
 
-Forslag:
-• Før økta: «Hvordan autentiserer vi oss?» som forberedelse.
-• Etter økta: «Oppgaver om autentisering» som individuelt arbeid.
-• Fordypning: «Hvordan lager vi gode passord?» og «Flerfaktor-pålogging».
-• Sporing: «Hvordan spores vi på nett?» + oppgaven «Reflekter over sosiale medier og personvern».
+• «Hvordan autentiserer vi oss?» gir en grunnleggende innføring i temaet.
+• «Oppgaver om autentisering» lar deg øve på begrepene.
+• «Hvordan lager vi gode passord?» og «Flerfaktor-pålogging» går dypere inn i passord og totrinn.
+• «Hvordan spores vi på nett?» og oppgaven «Reflekter over sosiale medier og personvern» handler om sporing.
 
-Merk: NDLA-artikler oppdateres fortløpende. Sjekk at rådene om passord stemmer med lysbildet om nye passordråd (NIST 2025).`);
+NDLA-artikler oppdateres fortløpende, men ikke alltid samtidig med nye anbefalinger. Hvis rådene om passord er ulike, er det lurt å sammenligne med lysbildet om nye passordråd (NIST 2025) og se hvilken kilde som er nyest.`);
   d.linkGrid(s, [
     { title: "Hvordan autentiserer vi oss?", sub: "NDLA · fagstoff", url: G.NDLA + "hvordan-autentiserer-vi-oss/c1dda89b6d" },
     { title: "Oppgaver om autentisering", sub: "NDLA · oppgave", url: G.NDLA + "oppgaver-om-autentisering/56ef1dc75c" },

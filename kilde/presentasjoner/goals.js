@@ -15,11 +15,7 @@ module.exports = {
   KLAB: "https://olewol.github.io/datasikkerhet/apper/kryptolab/",
   KONTO: "https://olewol.github.io/datasikkerhet/apper/kontosjekk/",
   ANGREP: "https://olewol.github.io/datasikkerhet/apper/angrepet/",
+  BOOK: (t) => "https://olewol.github.io/datasikkerhet/apper/arbeidsbok/?tema=" + t,
   RISIKO: "https://olewol.github.io/datasikkerhet/apper/risikolab/",
-  GOALNOTE: `Kompetansemålene er sitert ordrett fra læreplanen (IKM01-01), programfagene Teknologiforståelse og Produksjon og historiefortelling. Læringsutbyttet til høyre er en konkretisering av hva eleven skal kunne vise etter arbeidet med temaet – bruk det gjerne som kriterier i vurderingen og som «sjekkliste» elevene kan krysse av på til slutt.
-
-Vurderingsforslag:
-• Lav måloppnåelse: kan gjengi begreper og gi enkle eksempler.
-• Middels: kan forklare sammenhenger og bruke begrepene på egne eksempler.
-• Høy: kan vurdere, begrunne og anbefale tiltak i nye situasjoner, og drøfte fordeler og ulemper.`,
+  GOALNOTE: `Kompetansemålene er sitert ordrett fra læreplanen (IKM01-01), programfagene Teknologiforståelse og Produksjon og historiefortelling. Læringsutbyttet til høyre beskriver mer konkret hva du skal kunne etter å ha jobbet med temaet. Bruk lista som sjekkliste: Kan du forklare hvert punkt med egne ord og et eget eksempel? Arbeidsboka for temaet har en egenvurdering du kan fylle ut før og etter.`,
 };
