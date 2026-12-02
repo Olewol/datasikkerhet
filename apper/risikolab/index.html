@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risikolab – risiko, sletting og personvern</title>
+<link rel="stylesheet" href="../felles.css">
+<style>
+:root{--bg:#EDF2F6;--panel:#FFFFFF;--ink:#1B2631;--muted:#51606E;--accent:#2F6B8A;--accent-ink:#FFFFFF;--line:#D3DDE6}
+h1,h2{font-family:Cambria,Georgia,serif}
+.rl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.rl{grid-template-columns:1fr}}
+.ev{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.ev.cur{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.ev h3{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}
+.seg span{font-size:13px;color:var(--muted);width:100px}
+.seg button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:14px;background:#fff}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mx{display:grid;grid-template-columns:28px repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(92px,auto)) 28px;gap:4px}
+.cell{border-radius:8px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
+.c-g{background:#BFE5CB}.c-a{background:#F6D9A2}.c-r{background:#F2B6AE}
+.dot{background:#1B2631;color:#fff;border-radius:999px;font-size:12px;font-weight:700;min-width:24px;height:24px;display:grid;place-items:center;padding:0 6px}
+.dot.after{background:#fff;color:#1B2631;border:2px dashed #1B2631}
+.yl{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.xl{text-align:center;font-size:12px;color:var(--muted)}
+.measure{font-size:14px;color:var(--muted);margin-top:6px}
+textarea{width:100%;min-height:150px;font:14px/1.5 Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Risikolab</b><span>Risiko, sletting og personvern</span></div>
+  <div style="display:flex;gap:8px;align-items:center"><span class="score" id="score" aria-live="polite"></span><a class="home" href="../../">← Alle ressurser</a></div>
+</header>
+<nav class="tabs" aria-label="Aktiviteter">
+  <button data-t="matrise">1 · Risikomatrise</button>
+  <button data-t="gp">2 · Grunnprinsippene</button>
+  <button data-t="slett">3 · Hvordan slette?</button>
+  <button data-t="gdpr">4 · Når er det lov?</button>
+  <button data-t="hvem">5 · Hvem kontakter du?</button>
+</nav>
+<main>
+
+<section id="matrise">
+  <h1>Lag din egen risikomatrise</h1>
+  <p class="lead">Vurder sannsynlighet og konsekvens for hver hendelse. Velg så et tiltak og se hvordan risikoen endrer seg. Risiko = sannsynlighet × konsekvens. Det finnes ikke ett fasitsvar – begrunnelsen er det viktige.</p>
+  <div class="rl">
+    <div id="evList"></div>
+    <div>
+      <div class="card" style="margin-top:8px">
+        <div class="mx" id="mx" aria-label="Risikomatrise"></div>
+        <p class="measure">Fylt prikk = før tiltak · stiplet prikk = etter tiltak</p>
+      </div>
+      <div class="card"><h2 style="margin-top:0;font-size:17px">Risikovurderingen din</h2>
+        <textarea id="rText" readonly aria-label="Tekstsammendrag av risikovurderingen"></textarea>
+        <div class="btns"><button class="btn ghost" id="rCopy">Kopier til dokumentasjonen</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gp">
+  <h1>NSMs grunnprinsipper: hvor hører tiltaket hjemme?</h1>
+  <p class="lead">Sorter tiltakene i de fire kategoriene fra NSMs grunnprinsipper for IKT-sikkerhet.</p>
+  <div class="card" id="gpGame"></div>
+</section>
+
+<section id="slett">
+  <h1>Hvordan bør dataene slettes?</h1>
+  <p class="lead">Velg riktig metode for hver situasjon. Tenk på type lagringsmedium og hvor sensitive dataene er.</p>
+  <div id="sQuiz"></div>
+</section>
+
+<section id="gdpr">
+  <h1>Når er det lov å behandle personopplysninger?</h1>
+  <p class="lead">Alle som behandler personopplysninger, må ha et behandlingsgrunnlag etter personvernforordningen (GDPR) artikkel 6. Hvilket passer best?</p>
+  <div id="gQuiz"></div>
+</section>
+
+<section id="hvem">
+  <h1>Hvem kontakter du?</h1>
+  <p class="lead">Ulike hendelser hører hjemme hos ulike aktører. Hvem er riktig sted å henvende seg?</p>
+  <div id="hQuiz"></div>
+  <div class="btns"><button class="btn ghost" id="resetAll">Nullstill alle poeng</button></div>
+</section>
+
+</main>
+<footer>Laget for Vg1 IT og medieproduksjon · Fremgangen lagres bare i denne nettleseren</footer>
+<script src="../felles.js"></script>
+<script>
+{
+App.init("ds-risikolab", { gp: 1, slett: 1, gdpr: 1, hvem: 1 });
+
+/* ---------- Risikomatrise ---------- */
+const EV = [
+  { t: "Du mister mobilen, og den har ikke skjermlås", m: [["Skjermlås + «Finn enheten min»", -1, -1]] },
+  { t: "Skolens server rammes av løsepengevirus", m: [["Frakoblet backup som testes", 0, -1], ["Automatiske oppdateringer", -1, 0]] },
+  { t: "Du glemmer å logge ut på en skole-PC", m: [["Automatisk utlogging etter 10 minutter", -1, 0]] },
+  { t: "En app du bruker får en datalekkasje", m: [["Unike passord + totrinn", 0, -1]] },
+  { t: "Du blir lurt av en phishing-e-post", m: [["Opplæring i å kjenne igjen phishing", -1, 0], ["Passnøkler som ikke kan phishes", -1, -1]] },
+  { t: "Strømbrudd i en time på et sykehus", m: [["Nødstrømsaggregat", 0, -1]] },
+];
+const ST = EV.map(() => ({ s: 0, k: 0, m: -1 }));
+const L = ["", "Lav", "Middels", "Høy"], K = ["", "Liten", "Middels", "Stor"];
+const lvl = (s, k) => s * k >= 6 ? "Høy" : s * k >= 3 ? "Middels" : "Lav";
+function drawEv() {
+  document.getElementById("evList").innerHTML = EV.map((e, i) => {
+    const st = ST[i];
+    const seg = (lab, key, names) => `<div class="seg"><span>${lab}</span>${[1, 2, 3].map(v => `<button aria-pressed="${st[key] === v}" data-i="${i}" data-key="${key}" data-v="${v}">${names[v]}</button>`).join("")}</div>`;
+    const ms = st.s && st.k ? `<div class="seg"><span>Tiltak</span>${e.m.map((m, j) => `<button aria-pressed="${st.m === j}" data-i="${i}" data-key="m" data-v="${j}">${m[0]}</button>`).join("")}</div>` : "";
+    const risk = st.s && st.k ? `<span class="pill">Risiko: ${lvl(st.s, st.k)}</span>` : "";
+    return `<div class="ev"><h3><span>${i + 1}. ${e.t}</span>${risk}</h3>${seg("Sannsynlighet", "s", L)}${seg("Konsekvens", "k", K)}${ms}</div>`;
+  }).join("");
+  document.querySelectorAll("#evList button").forEach(b => b.onclick = () => {
+    const st = ST[+b.dataset.i]; st[b.dataset.key] = +b.dataset.v; drawEv(); drawMx();
+  });
+}
+function drawMx() {
+  const cls = (s, k) => s * k >= 6 ? "c-r" : s * k >= 3 ? "c-a" : "c-g";
+  let h = "";
+  for (let s = 3; s >= 1; s--) {
+    h += `<div class="yl">${L[s]}</div>`;
+    for (let k = 1; k <= 3; k++) {
+      const dots = ST.map((st, i) => {
+        let out = "";
+        if (st.s === s && st.k === k) out += `<span class="dot" title="${EV[i].t}">${i + 1}</span>`;
+        if (st.m >= 0) { const m = EV[i].m[st.m]; const s2 = Math.max(1, st.s + m[1]), k2 = Math.max(1, st.k + m[2]); if (s2 === s && k2 === k) out += `<span class="dot after" title="${EV[i].t} etter tiltak">${i + 1}</span>`; }
+        return out;
+      }).join("");
+      h += `<div class="cell ${cls(s, k)}">${dots}</div>`;
+    }
+  }
+  h += `<div></div>${[1, 2, 3].map(k => `<div class="xl">${K[k]}</div>`).join("")}`;
+  document.getElementById("mx").innerHTML = h;
+  document.getElementById("rText").value = ST.map((st, i) => {
+    if (!st.s || !st.k) return `${i + 1}. ${EV[i].t}: ikke vurdert`;
+    let line = `${i + 1}. ${EV[i].t}: sannsynlighet ${L[st.s].toLowerCase()}, konsekvens ${K[st.k].toLowerCase()} → risiko ${lvl(st.s, st.k).toLowerCase()}`;
+    if (st.m >= 0) { const m = EV[i].m[st.m]; const s2 = Math.max(1, st.s + m[1]), k2 = Math.max(1, st.k + m[2]); line += `. Tiltak: ${m[0]} → risiko ${lvl(s2, k2).toLowerCase()}`; }
+    return line;
+  }).join("\n") + "\n\nBegrunnelse: ";
+}
+document.getElementById("rCopy").onclick = async (e) => { try { await navigator.clipboard.writeText(document.getElementById("rText").value); e.target.textContent = "Kopiert"; } catch (err) { document.getElementById("rText").select(); e.target.textContent = "Marker og kopier manuelt"; } };
+drawEv(); drawMx();
+
+/* ---------- Grunnprinsipper ---------- */
+App.sortGame(document.getElementById("gpGame"), {
+  bins: [{ id: "1", label: "1. Identifisere og kartlegge" }, { id: "2", label: "2. Beskytte og opprettholde" }, { id: "3", label: "3. Oppdage" }, { id: "4", label: "4. Håndtere og gjenopprette" }],
+  items: [
+    { t: "Lage en oversikt over alle PC-er og servere", b: "1" },
+    { t: "Finne ut hvilke data som er viktigst å beskytte", b: "1" },
+    { t: "Ha oversikt over hvem som trenger tilgang til hva", b: "1" },
+    { t: "Slå på automatiske oppdateringer", b: "2" },
+    { t: "Kreve totrinnsbekreftelse for alle ansatte", b: "2" },
+    { t: "Ta jevnlig backup", b: "2" },
+    { t: "Logge innlogginger og samle loggene sentralt", b: "3" },
+    { t: "Få varsel når noen logger inn fra et nytt land", b: "3" },
+    { t: "Analysere loggene for mistenkelig aktivitet", b: "3" },
+    { t: "Lage en plan for hva vi gjør ved et dataangrep", b: "4" },
+    { t: "Øve på å gjenopprette fra backup", b: "4" },
+    { t: "Evaluere og lære etter en hendelse", b: "4" },
+  ],
+}, "gp");
+
+/* ---------- Sletting ---------- */
+const M = (right, fb, list) => list.map(t => ({ t, ok: t === right, fb }));
+const SM = ["Slette filene og tømme papirkurven", "Tilbakestille til fabrikkinnstillinger (enheten er kryptert)", "Avmagnetisering (degausser)", "Overskrive hele disken med et sletteprogram", "Fysisk destruering (knusing/kverning)"];
+App.quiz(document.getElementById("sQuiz"), [
+  { q: "Du skal selge mobilen din. Den har skjermlås, og lagringen er kryptert.", opts: M(SM[1], "Moderne mobiler er kryptert. Fabrikkinnstilling sletter krypteringsnøkkelen (kryptografisk sletting). Husk å logge ut av Apple-ID/Google først.", SM) },
+  { q: "En gammel magnetisk harddisk (HDD) med pasientjournaler skal kasseres.", opts: M(SM[4], "Svært sensitive data på utstyr som ikke skal gjenbrukes: fysisk destruering er sikrest. Avmagnetisering virker også på HDD, men destruering gir best sikkerhet.", SM) },
+  { q: "Du skal gi bort en gammel ekstern HDD med skolearbeid til en venn.", opts: M(SM[3], "Overskriving fungerer godt på magnetiske harddisker og gjør at disken kan brukes videre.", SM) },
+  { q: "En skole-PC med SSD skal gjenbrukes av en annen elev. Disken er kryptert med BitLocker.", opts: M(SM[1], "På kryptert SSD er kryptografisk sletting (tilbakestill og slett nøkkelen) riktig. Overskriving er upålitelig på SSD, og avmagnetisering virker ikke.", SM) },
+  { q: "Du vil være sikker på at bildene på en minnepinne ikke kan gjenopprettes før du gir den bort.", opts: M(SM[3], "Overskriv hele pinnen (for eksempel full formatering i Windows, som skriver nuller). Bare å slette filene er ikke nok.", SM) },
+  { q: "Hvilken metode virker IKKE på SSD og minnepinner?", opts: M(SM[2], "Avmagnetisering virker bare på magnetiske medier. SSD og minnepinner lagrer data elektronisk.", SM) },
+], "slett");
+
+/* ---------- GDPR ---------- */
+const B = ["Samtykke", "Avtale", "Rettslig forpliktelse", "Vitale interesser", "Offentlig oppgave", "Berettiget interesse"];
+const GQ = (q, right, fb) => ({ q, opts: B.map(t => ({ t, ok: t === right, fb })) });
+App.quiz(document.getElementById("gQuiz"), [
+  GQ("En nettbutikk lagrer adressen din for å kunne sende pakken du har kjøpt.", "Avtale", "Adressen er nødvendig for å oppfylle kjøpsavtalen."),
+  GQ("En arbeidsgiver lagrer lønnsopplysninger fordi bokføringsloven krever det.", "Rettslig forpliktelse", "Loven krever at opplysningene lagres."),
+  GQ("Klubben vil legge ut bilder av deg på nettsiden og spør om du sier ja.", "Samtykke", "Samtykket må være frivillig og informert, og du kan trekke det tilbake – da skal bildene fjernes."),
+  GQ("En bevisstløs person blir fraktet inn, og sykehuset henter fram helseopplysninger.", "Vitale interesser", "Behandlingen er nødvendig for å beskytte liv og helse."),
+  GQ("En nettbutikk logger IP-adresser for å stoppe svindelforsøk.", "Berettiget interesse", "Virksomhetens behov (stoppe svindel) veies mot personvernet ditt i en interesseavveining."),
+], "gdpr");
+
+/* ---------- Hvem ---------- */
+const A = ["Politiet", "Datatilsynet", "Slettmeg.no", "NSM (Nasjonalt cybersikkerhetssenter)", "Banken din"];
+const HQ = (q, right, fb) => ({ q, opts: A.map(t => ({ t, ok: t === right, fb })) });
+App.quiz(document.getElementById("hQuiz"), [
+  HQ("Noen har lagt ut et bilde av deg på nett uten tillatelse, og du vil ha det fjernet.", "Slettmeg.no", "Slettmeg.no (NorSIS i NSM) gir råd og hjelp når noe om deg ligger ute uten at du vil det. Er det straffbart, bør det også anmeldes."),
+  HQ("En virksomhet har mistet kontroll over kundenes personopplysninger og må melde avvik.", "Datatilsynet", "Avvik som gir risiko for de registrerte, skal meldes til Datatilsynet innen 72 timer."),
+  HQ("Du har oppdaget at noen har brutt seg inn på kontoen din og brukt den til å svindle venner.", "Politiet", "Datainnbrudd og bedrageri er straffbart og skal anmeldes. Politiet har en egen løsning for å anmelde eller tipse om datakriminalitet."),
+  HQ("Du ga bort kortopplysningene dine på en falsk nettside for fem minutter siden.", "Banken din", "Kontakt banken med en gang og sperr kortet. Anmeld etterpå."),
+  HQ("Et kraftselskap oppdager at noen har tatt seg inn i styringssystemene.", "NSM (Nasjonalt cybersikkerhetssenter)", "NSMs nasjonale cybersikkerhetssenter koordinerer håndteringen av alvorlige dataangrep mot samfunnsviktige virksomheter. Hendelsen bør også anmeldes til politiet."),
+], "hvem");
+document.getElementById("resetAll").onclick = () => { App.reset(); location.reload(); };
+}
+</script>
+</body>
+</html>

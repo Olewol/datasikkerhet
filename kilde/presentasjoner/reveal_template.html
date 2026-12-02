@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ – Datasikkerhet</title>
+<link rel="stylesheet" href="../../vendor/reveal/reset.css">
+<link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+<style>
+html,body{background:__BG__}
+.reveal{font-family:"Segoe UI",system-ui,Calibri,Arial,sans-serif}
+.reveal .slides section{padding:0}
+.reveal img.slide{position:absolute;left:0;top:0;width:1600px;height:900px;margin:0;max-width:none;max-height:none}
+.reveal a.hot{position:absolute;display:block;border-radius:10px;z-index:2}
+.reveal a.hot:hover,.reveal a.hot:focus-visible{outline:4px solid rgba(250,204,21,.9);outline-offset:2px;background:rgba(250,204,21,.08)}
+.sr{position:absolute;left:-99999px;width:1px;height:1px;overflow:hidden}
+.reveal .controls{color:rgba(255,255,255,.75)}
+.reveal .progress{color:rgba(255,255,255,.6)}
+.reveal .slide-number{background:rgba(0,0,0,.35);font-size:13px}
+/* Verktøylinje */
+#bar{position:fixed;top:10px;left:10px;z-index:40;display:flex;gap:6px;flex-wrap:wrap;opacity:.15;transition:opacity .25s}
+#bar:hover,#bar:focus-within,body.idle-off #bar{opacity:1}
+#bar a,#bar button{all:unset;cursor:pointer;font:600 13px/1 "Segoe UI",system-ui,Arial,sans-serif;color:#fff;background:rgba(15,15,20,.78);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 12px}
+#bar a:hover,#bar button:hover{background:rgba(40,40,50,.95)}
+#bar a:focus-visible,#bar button:focus-visible{outline:3px solid #facc15}
+#help{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+#help.on{display:flex}
+#help .box{background:#fff;color:#111;max-width:640px;border-radius:16px;padding:24px 28px;font:16px/1.55 "Segoe UI",system-ui,Arial,sans-serif}
+#help h2{margin:0 0 10px;font-size:22px}
+#help kbd{background:#eee;border:1px solid #ccc;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:14px}
+#help ol{padding-left:20px}
+#help button{all:unset;cursor:pointer;background:#111;color:#fff;border-radius:10px;padding:9px 16px;font-weight:600;margin-top:8px}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(15,15,20,.92);color:#fff;font:14px/1.4 "Segoe UI",system-ui,Arial,sans-serif;padding:10px 16px;border-radius:10px;z-index:45;display:none;max-width:90vw}
+body.receiver #bar,body.receiver #msg{display:none!important}
+@media print{#bar,#msg,#help{display:none!important}}
+</style>
+</head>
+<body>
+<nav id="bar" aria-label="Presentasjonsverktøy">
+  <a href="../../">← Alle ressurser</a>
+  <button id="bNotes" title="Åpner presentatørvisning med notater i et eget vindu (tast S)">Presentatørvisning</button>
+  <button id="bScreen" title="Viser presentasjonen i fullskjerm på den andre skjermen">Vis på skjerm 2</button>
+  <button id="bFull" title="Fullskjerm (tast F)">Fullskjerm</button>
+  <a href="__PPTX__" download>PowerPoint</a>
+  <button id="bHelp" aria-haspopup="dialog">Hjelp</button>
+</nav>
+<div id="msg" role="status" aria-live="polite"></div>
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="helpT"><div class="box">
+  <h2 id="helpT">Slik presenterer du med to skjermer</h2>
+  <ol>
+    <li>Koble til projektoren/skjerm 2 og velg <b>Utvid</b> i Windows (<kbd>Win</kbd> + <kbd>P</kbd>).</li>
+    <li>Åpne presentasjonen på din egen skjerm og trykk <b>Presentatørvisning</b> (eller <kbd>S</kbd>). Et nytt vindu med notater, neste lysbilde og tidtaker åpnes. Tillat popup-vinduer hvis nettleseren spør.</li>
+    <li>Gå tilbake til presentasjonsvinduet og trykk <b>Vis på skjerm 2</b>. I Chrome og Edge flyttes presentasjonen da i fullskjerm til projektoren (nettleseren spør om tillatelse første gang). Virker ikke det: dra vinduet til skjerm 2 og trykk <kbd>F</kbd>.</li>
+    <li>Styr presentasjonen fra notatvinduet på din skjerm. Begge vinduene følger hverandre.</li>
+  </ol>
+  <p><b>Taster:</b> <kbd>→</kbd>/<kbd>Mellomrom</kbd> neste · <kbd>←</kbd> forrige · <kbd>S</kbd> notater · <kbd>F</kbd> fullskjerm · <kbd>O</kbd> oversikt · <kbd>B</kbd> svart skjerm · <kbd>Esc</kbd> avslutt.</p>
+  <p>Lenker på lysbildene er klikkbare og åpnes i ny fane.</p>
+  <button id="helpClose">Lukk</button>
+</div></div>
+<div class="reveal" aria-label="__TITLE__">
+<div class="slides">
+__SECTIONS__
+</div>
+</div>
+<script src="../../vendor/reveal/reveal.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script>
+{
+const receiver = /receiver/.test(location.search) || window.self !== window.top;
+if (receiver) document.body.classList.add("receiver");
+Reveal.initialize({
+  width: 1600, height: 900, margin: 0, minScale: 0.1, maxScale: 3, center: false,
+  hash: true, slideNumber: "c/t", controls: true, progress: true, transition: "fade", backgroundTransition: "none",
+  plugins: [RevealNotes],
+});
+const msg = (t, ms = 5000) => { const m = document.getElementById("msg"); m.textContent = t; m.style.display = "block"; clearTimeout(msg.t); msg.t = setTimeout(() => m.style.display = "none", ms); };
+document.getElementById("bNotes").onclick = () => { const p = Reveal.getPlugin("notes"); if (p && p.open) p.open(); else msg("Trykk S for å åpne presentatørvisningen."); };
+document.getElementById("bFull").onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => msg("Fullskjerm ble stoppet av nettleseren. Trykk F.")); };
+document.getElementById("bScreen").onclick = async () => {
+  if (!("getScreenDetails" in window)) { msg("Nettleseren støtter ikke automatisk flytting. Dra vinduet til skjerm 2 og trykk F. (Chrome og Edge støtter knappen.)", 8000); return; }
+  try {
+    const d = await window.getScreenDetails();
+    const other = d.screens.find(s => s !== d.currentScreen) || d.screens.find(s => !s.isPrimary);
+    if (!other || d.screens.length < 2) { msg("Fant bare én skjerm. Koble til skjerm 2 og velg «Utvid» (Win + P)."); return; }
+    await document.documentElement.requestFullscreen({ screen: other });
+  } catch (e) { msg("Tillatelsen er gitt – trykk «Vis på skjerm 2» én gang til. Virker det ikke: dra vinduet til skjerm 2 og trykk F.", 8000); }
+};
+const help = document.getElementById("help");
+document.getElementById("bHelp").onclick = () => { help.classList.add("on"); document.getElementById("helpClose").focus(); };
+document.getElementById("helpClose").onclick = () => help.classList.remove("on");
+help.onclick = (e) => { if (e.target === help) help.classList.remove("on"); };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") help.classList.remove("on"); }, true);
+if (!receiver) { document.body.classList.add("idle-off"); setTimeout(() => document.body.classList.remove("idle-off"), 4000); }
+}
+</script>
+</body>
+</html>

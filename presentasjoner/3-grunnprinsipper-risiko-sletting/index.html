@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grunnprinsipper, risiko, sletting og organisasjoner – Datasikkerhet</title>
+<link rel="stylesheet" href="../../vendor/reveal/reset.css">
+<link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+<style>
+html,body{background:#0F2A3D}
+.reveal{font-family:"Segoe UI",system-ui,Calibri,Arial,sans-serif}
+.reveal .slides section{padding:0}
+.reveal img.slide{position:absolute;left:0;top:0;width:1600px;height:900px;margin:0;max-width:none;max-height:none}
+.reveal a.hot{position:absolute;display:block;border-radius:10px;z-index:2}
+.reveal a.hot:hover,.reveal a.hot:focus-visible{outline:4px solid rgba(250,204,21,.9);outline-offset:2px;background:rgba(250,204,21,.08)}
+.sr{position:absolute;left:-99999px;width:1px;height:1px;overflow:hidden}
+.reveal .controls{color:rgba(255,255,255,.75)}
+.reveal .progress{color:rgba(255,255,255,.6)}
+.reveal .slide-number{background:rgba(0,0,0,.35);font-size:13px}
+/* Verktøylinje */
+#bar{position:fixed;top:10px;left:10px;z-index:40;display:flex;gap:6px;flex-wrap:wrap;opacity:.15;transition:opacity .25s}
+#bar:hover,#bar:focus-within,body.idle-off #bar{opacity:1}
+#bar a,#bar button{all:unset;cursor:pointer;font:600 13px/1 "Segoe UI",system-ui,Arial,sans-serif;color:#fff;background:rgba(15,15,20,.78);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 12px}
+#bar a:hover,#bar button:hover{background:rgba(40,40,50,.95)}
+#bar a:focus-visible,#bar button:focus-visible{outline:3px solid #facc15}
+#help{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+#help.on{display:flex}
+#help .box{background:#fff;color:#111;max-width:640px;border-radius:16px;padding:24px 28px;font:16px/1.55 "Segoe UI",system-ui,Arial,sans-serif}
+#help h2{margin:0 0 10px;font-size:22px}
+#help kbd{background:#eee;border:1px solid #ccc;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:14px}
+#help ol{padding-left:20px}
+#help button{all:unset;cursor:pointer;background:#111;color:#fff;border-radius:10px;padding:9px 16px;font-weight:600;margin-top:8px}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(15,15,20,.92);color:#fff;font:14px/1.4 "Segoe UI",system-ui,Arial,sans-serif;padding:10px 16px;border-radius:10px;z-index:45;display:none;max-width:90vw}
+body.receiver #bar,body.receiver #msg{display:none!important}
+@media print{#bar,#msg,#help{display:none!important}}
+</style>
+</head>
+<body>
+<nav id="bar" aria-label="Presentasjonsverktøy">
+  <a href="../../">← Alle ressurser</a>
+  <button id="bNotes" title="Åpner presentatørvisning med notater i et eget vindu (tast S)">Presentatørvisning</button>
+  <button id="bScreen" title="Viser presentasjonen i fullskjerm på den andre skjermen">Vis på skjerm 2</button>
+  <button id="bFull" title="Fullskjerm (tast F)">Fullskjerm</button>
+  <a href="../../filer/Datasikkerhet%203%20-%20Grunnprinsipper,%20risiko,%20sletting%20og%20organisasjoner.pptx" download>PowerPoint</a>
+  <button id="bHelp" aria-haspopup="dialog">Hjelp</button>
+</nav>
+<div id="msg" role="status" aria-live="polite"></div>
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="helpT"><div class="box">
+  <h2 id="helpT">Slik presenterer du med to skjermer</h2>
+  <ol>
+    <li>Koble til projektoren/skjerm 2 og velg <b>Utvid</b> i Windows (<kbd>Win</kbd> + <kbd>P</kbd>).</li>
+    <li>Åpne presentasjonen på din egen skjerm og trykk <b>Presentatørvisning</b> (eller <kbd>S</kbd>). Et nytt vindu med notater, neste lysbilde og tidtaker åpnes. Tillat popup-vinduer hvis nettleseren spør.</li>
+    <li>Gå tilbake til presentasjonsvinduet og trykk <b>Vis på skjerm 2</b>. I Chrome og Edge flyttes presentasjonen da i fullskjerm til projektoren (nettleseren spør om tillatelse første gang). Virker ikke det: dra vinduet til skjerm 2 og trykk <kbd>F</kbd>.</li>
+    <li>Styr presentasjonen fra notatvinduet på din skjerm. Begge vinduene følger hverandre.</li>
+  </ol>
+  <p><b>Taster:</b> <kbd>→</kbd>/<kbd>Mellomrom</kbd> neste · <kbd>←</kbd> forrige · <kbd>S</kbd> notater · <kbd>F</kbd> fullskjerm · <kbd>O</kbd> oversikt · <kbd>B</kbd> svart skjerm · <kbd>Esc</kbd> avslutt.</p>
+  <p>Lenker på lysbildene er klikkbare og åpnes i ny fane.</p>
+  <button id="helpClose">Lukk</button>
+</div></div>
+<div class="reveal" aria-label="Grunnprinsipper, risiko, sletting og organisasjoner">
+<div class="slides">
+<section data-title="Sikkerhet i praksis">
+  <img class="slide" src="lysbilder/01.jpg" alt="Sikkerhet i praksis" width="1600" height="900" >
+  
+  <div class="sr">Sikkerhet i praksis · NSMs grunnprinsipper, risiko, sikker sletting, sikkerhetsorganisasjoner og personvern · DATASIKKERHET · VG1 IKM</div>
+  <aside class="notes"><p>Denne presentasjonen samler fire temaer: (1) NSMs grunnprinsipper for IKT-sikkerhet, (2) risiko og konsekvens, (3) sikker sletting og (4) hvem som jobber med informasjonssikkerhet i Norge – pluss personopplysninger.</p>
+<p>Fakta det er lurt å sjekke jevnlig, fordi de endrer seg:<br>• Versjon av grunnprinsippene (versjon 2.1 er fra mai 2024) – se nsm.no/grunnprinsipper-ikt.<br>• Organiseringen av aktørene (Difi ble Digitaliseringsdirektoratet i 2020; NorSIS ble en del av NSM i 2024).<br>• Lovverket (digitalsikkerhetsloven trådte i kraft 1. oktober 2025; NIS2 er varslet).<br>• Standarden for sletting (NIST SP 800-88 Rev. 2 er fra september 2025).<br>• De årlige trusselvurderingene, som kommer hver februar.</p></aside>
+</section>
+<section data-title="Kompetansemål og læringsutbytte">
+  <img class="slide" src="lysbilder/02.jpg" alt="Kompetansemål og læringsutbytte" width="1600" height="900" >
+  <a class="hot" href="https://www.udir.no/lk20/ikm01-01/kompetansemaal-og-vurdering/kv235" target="_blank" rel="noopener" style="left:80px;top:832px;width:1360px;height:48px" aria-label="Kilde: Udir – Læreplan i Vg1 informasjonsteknologi og medieproduksjon (IKM01-01) (åpnes i ny fane)" title="https://www.udir.no/lk20/ikm01-01/kompetansemaal-og-vurdering/kv235"></a>
+  <div class="sr">Kompetansemål og læringsutbytte · Kompetansemål – LK20, Vg1 IT og medieproduksjon Teknologiforståelse «utforske og beskrive digitale trusler, verdier og sårbarheter i samfunnet» Teknologiforståelse «gjøre rede for hvordan man behandler informasjon og personopplysninger i tråd med gjeldende regelverk» Teknologiforståelse «vurdere, anbefale og kvalitetssikre tiltak som reduserer risiko for uønsket spredning av data» Teknologiforståelse «gjøre rede for hvordan hensynet til bærekraft påvirker anskaffelse, drift og avhending av utstyr og materiell» · Etter denne økta skal du kunne · gjøre rede for de fire kategoriene i NSMs grunnprinsipper med egne eksempler vurdere risiko som sannsynlighet × konsekvens og bruke en risikomatrise velge riktig slettemetode for harddisk, SSD og mobil – og begrunne valget forklare hvem som gjør hva i norsk informasjonssikkerhet, og hvordan et brudd anmeldes gjøre rede for behandlingsgrunnlag og sletting av personopplysninger · Kilde: Udir – Læreplan i Vg1 informasjonsteknologi og medieproduksjon (IKM01-01) · 2</div>
+  <aside class="notes"><p>Kompetansemålene er sitert ordrett fra læreplanen (IKM01-01), programfagene Teknologiforståelse og Produksjon og historiefortelling. Læringsutbyttet til høyre er en konkretisering av hva eleven skal kunne vise etter arbeidet med temaet – bruk det gjerne som kriterier i vurderingen og som «sjekkliste» elevene kan krysse av på til slutt.</p>
+<p>Vurderingsforslag:<br>• Lav måloppnåelse: kan gjengi begreper og gi enkle eksempler.<br>• Middels: kan forklare sammenhenger og bruke begrepene på egne eksempler.<br>• Høy: kan vurdere, begrunne og anbefale tiltak i nye situasjoner, og drøfte fordeler og ulemper.</p>
+<p>Kobling til læreplanen: Grunnprinsippene og risikovurdering handler om å vurdere og anbefale tiltak (T12) mot digitale trusler og sårbarheter (T10). Behandlingsgrunnlag og sletting av personopplysninger dekker regelverket (T11). Sikker sletting før gjenbruk, salg eller kassering henger sammen med avhending av utstyr (T7): Sikker sletting gjør det trygt å gjenbruke utstyr i stedet for å destruere det.</p></aside>
+</section>
+<section data-title="NSMs grunnprinsipper for IKT-sikkerhet">
+  <img class="slide" src="lysbilder/03.jpg" alt="NSMs grunnprinsipper for IKT-sikkerhet" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://nsm.no/grunnprinsipper-ikt" target="_blank" rel="noopener" style="left:80px;top:832px;width:1360px;height:48px" aria-label="Kilde: NSMs grunnprinsipper for IKT-sikkerhet, versjon 2.1 (mai 2024) (åpnes i ny fane)" title="https://nsm.no/grunnprinsipper-ikt"></a>
+  <div class="sr">NSMs grunnprinsipper for IKT-sikkerhet · 1 · Identifisere og kartlegge Vit hva du har og hva som er viktigst · › · 2 · Beskytte og opprettholde Oppdatering, tilgang, MFA, backup · › · 3 · Oppdage Logging og varsler fanger opp angrep · › · 4 · Håndtere og gjenopprette Ha en plan – og øv på den · Kilde: NSMs grunnprinsipper for IKT-sikkerhet, versjon 2.1 (mai 2024) · 3</div>
+  <aside class="notes"><p>Nasjonal sikkerhetsmyndighet (NSM) er Norges direktorat for forebyggende sikkerhet. Grunnprinsippene for IKT-sikkerhet er NSMs anbefalte tiltak for å beskytte IKT-systemer. Gjeldende versjon er 2.1 (31. mai 2024). Prinsippene brukes av kommuner, sykehus, kraftselskaper og mange private bedrifter – og fylkeskommunen.</p>
+<p>De fire kategoriene:<br>1. Identifisere og kartlegge – vite hva du har: utstyr, programvare, data, brukere og hva som er viktigst å beskytte.<br>2. Beskytte og opprettholde – tiltakene: oppdatering, tilgangsstyring, MFA, kryptering, backup, sikker konfigurasjon.<br>3. Oppdage – overvåke og fange opp angrep tidlig: logging, varsler, analyse.<br>4. Håndtere og gjenopprette – ha en plan for hva som skjer når noe går galt, og øve på den.</p>
+<p>Under kategoriene ligger 21 prinsipper og over 100 konkrete tiltak. NSM har også gratis e-læringskurs og et regneark-verktøy for risikovurdering basert på prinsippene.</p>
+<p>NSM har tidligere skrevet at det å følge grunnprinsippene beskytter mot de aller fleste digitale angrep.</p></aside>
+</section>
+<section data-title="Grunnprinsippene brukt på din egen hverdag">
+  <img class="slide" src="lysbilder/04.jpg" alt="Grunnprinsippene brukt på din egen hverdag" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">Grunnprinsippene brukt på din egen hverdag · 1 · Kartlegg Lag en liste over kontoene og enhetene dine. Hvilke er viktigst? · 2 · Beskytt Oppdateringer, skjermlås, totrinn, passordbehandler og backup. · 3 · Oppdag Slå på varsler om nye innlogginger og sjekk aktive økter. · 4 · Håndter Vet du hvordan du får tilbake e-postkontoen din? · 4</div>
+  <aside class="notes"><p>Gjør prinsippene konkrete ved å bruke dem på elevenes egne enheter og kontoer. Prinsippene er laget for virksomheter, men logikken er den samme for privatpersoner.</p>
+<p>Oppgave (10 min, individuelt eller i par): Lag en enkel tabell med de fire kategoriene og skriv ned hva DU gjør – og hva du burde gjøre – for hver.</p>
+<p>Eksempler på svar:<br>1. Kartlegge: Lag en liste over kontoene dine. Hvilke er viktigst? (E-post er nøkkelen til de andre.)<br>2. Beskytte: Automatiske oppdateringer, skjermlås, totrinn, passordbehandler, backup.<br>3. Oppdage: Slå på varsler om nye innlogginger. Sjekk «aktive økter» i Google/Snapchat/Instagram.<br>4. Håndtere: Vet du hvordan du gjenoppretter e-postkontoen din? Har du gjenopprettingskoder lagret et trygt sted?</p>
+<p>Kobling: Dette er det samme som skolens IT-avdeling gjør – bare i større skala.</p></aside>
+</section>
+<section data-title="Risiko = sannsynlighet × konsekvens">
+  <img class="slide" src="lysbilder/05.jpg" alt="Risiko = sannsynlighet × konsekvens" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">Risiko = sannsynlighet × konsekvens · Sannsynlighet Hvor sannsynlig er det at noe går galt? · × · Konsekvens Hvor ille blir det hvis det skjer? · = · Risiko Kombinasjonen avgjør hva vi prioriterer · Tiltak kan senke sannsynligheten – for eksempel totrinnsbekreftelse … eller senke konsekvensen – for eksempel backup · 5</div>
+  <aside class="notes"><p>Vanlig misforståelse: «Risiko» brukes ofte om sjansen for at noe skjer. Det riktige fagordet for det er SANNSYNLIGHET. Risiko er produktet av sannsynlighet og konsekvens.</p>
+<p>• Sannsynlighet: Hvor sannsynlig er det at noe uønsket skjer?<br>• Konsekvens: Hvor ille blir det hvis det skjer?<br>• Risiko: kombinasjonen av de to.</p>
+<p>Eksempel: Et meteornedslag på skolen har enorm konsekvens, men ekstremt lav sannsynlighet – lav risiko. Å miste mobilen har ganske høy sannsynlighet; konsekvensen avhenger av om den har skjermlås og backup.</p>
+<p>Hvorfor viktig: Vi har ikke tid og penger til å beskytte alt like godt. En risikovurdering hjelper oss å prioritere tiltakene der risikoen er størst. Tiltak kan enten senke sannsynligheten (f.eks. totrinn) eller senke konsekvensen (f.eks. backup).</p>
+<p>NSM har et eget veiledningsdokument og regneark for risikovurdering av IKT-systemer basert på grunnprinsippene.</p></aside>
+</section>
+<section data-title="Risikomatrise – eksempel: phishing">
+  <img class="slide" src="lysbilder/06.jpg" alt="Risikomatrise – eksempel: phishing" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">Risikomatrise – eksempel: phishing · Høy · Middels · Lav · Liten · Middels · Stor · Konsekvens → · Sannsynlighet → · PHISHING · Skjer svært ofte Middels sannsynlighet for å bli lurt Middels–stor konsekvens · 6</div>
+  <aside class="notes"><p>Risikomatrise der radene viser sannsynlighet og kolonnene konsekvens.</p>
+<p>Plassering av phishing:<br>• Phishing skjer svært ofte – de fleste får svindelmeldinger hver uke.<br>• Sannsynligheten for å faktisk bli LURT vurderes som middels.<br>• Konsekvensen er middels til stor – avhenger helt av hva phishingen gjelder (en spillkonto vs. BankID eller e-postkonto).</p>
+<p>Fargene: grønn = lav risiko (akseptabel), gul = middels (vurder tiltak), rød = høy (tiltak må gjøres).</p>
+<p>Spørsmål til klassen: Hvilke tiltak flytter phishing ned eller til venstre i matrisen?<br>• Ned (lavere sannsynlighet): opplæring, spamfilter, passnøkler som ikke kan phishes.<br>• Til venstre (lavere konsekvens): totrinn, unike passord, begrenset tilgang.</p>
+<p>Øvelse (neste lysbilde): elevene plasserer egne hendelser i matrisen.</p></aside>
+</section>
+<section data-title="Øvelse: plasser hendelsene i matrisen">
+  <img class="slide" src="lysbilder/07.jpg" alt="Øvelse: plasser hendelsene i matrisen" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">Øvelse: plasser hendelsene i matrisen · Du mister mobilen – den har ikke skjermlås · Skolens server rammes av løsepengevirus · Du glemmer å logge ut på en skole-PC · En app du bruker får en datalekkasje · Strømbrudd i en time – hos deg vs. et sykehus · Finn på en egen hendelse! · 7</div>
+  <aside class="notes"><p>Øvelse i grupper (10 min). Gi hver gruppe matrisen (tegn på tavla eller del ut) og la dem plassere hendelsene. Det finnes ikke ett fasitsvar – begrunnelsen er det viktige.</p>
+<p>Forslag til vurdering:<br>• Mister mobilen uten skjermlås: middels–høy sannsynlighet, stor konsekvens (tilgang til alt) → høy risiko. Tiltak: skjermlås + «Finn enheten min».<br>• Løsepengevirus på skolens server: lav–middels sannsynlighet, stor konsekvens → middels/høy. Tiltak: backup, oppdatering, segmentering.<br>• Glemmer å logge ut på skole-PC: høy sannsynlighet, liten–middels konsekvens → middels. Tiltak: automatisk utlogging.<br>• Datalekkasje fra en app du bruker: middels sannsynlighet, konsekvens avhenger av passordgjenbruk → unike passord senker konsekvensen.<br>• Strømbrudd i en time: middels sannsynlighet, liten konsekvens for elever, stor for sykehus – viser at samme hendelse gir ulik risiko for ulike virksomheter.</p></aside>
+</section>
+<section data-title="Sikker sletting: «slett» betyr ikke borte">
+  <img class="slide" src="lysbilder/08.jpg" alt="Sikker sletting: «slett» betyr ikke borte" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" target="_blank" rel="noopener" style="left:80px;top:832px;width:1360px;height:48px" aria-label="Kilde: NIST SP 800-88 Rev. 2 – Guidelines for Media Sanitization (sept. 2025) (åpnes i ny fane)" title="https://csrc.nist.gov/pubs/sp/800/88/r2/final"></a>
+  <div class="sr">Sikker sletting: «slett» betyr ikke borte · OBS! Slett-knappen, papirkurven og rask formatering fjerner bare «adressen» til filen.   Dataene ligger igjen og kan ofte gjenopprettes. · Tømme (clear) Overskrive eller tilbakestille. Holder til gjenbruk innad. · Rense (purge) Avmagnetisering, kryptografisk sletting, «secure erase». · Ødelegge (destroy) Knuse, kverne eller brenne lagringsmediet. · Kilde: NIST SP 800-88 Rev. 2 – Guidelines for Media Sanitization (sept. 2025) · 8</div>
+  <aside class="notes"><p>Hvorfor slette data med sikre metoder?<br>• Når du sletter en fil eller tømmer papirkurven, fjernes bare «adressen» til filen. Selve dataene ligger igjen til de blir overskrevet. Gratis gjenopprettingsprogrammer kan ofte hente dem tilbake.<br>• En rask formatering gjør i prinsippet det samme.<br>• Det er derfor brukte PC-er, harddisker og minnepinner som selges på Finn ofte fortsatt inneholder bilder, dokumenter og passord.</p>
+<p>For virksomheter er dette også et lovkrav: personopplysninger skal slettes på en forsvarlig måte (GDPR).</p>
+<p>Spør klassen: Hvem har solgt eller gitt bort en gammel mobil eller PC? Hva gjorde dere med dataene før?</p>
+<p>Ny standard: NIST SP 800-88 Rev. 2 (september 2025) er den mest brukte internasjonale veiledningen for sletting. Den deler metodene i tre nivåer: tømme (clear), rense (purge) og ødelegge (destroy).</p></aside>
+</section>
+<section data-title="Metoder – og hvorfor SSD er annerledes">
+  <img class="slide" src="lysbilder/09.jpg" alt="Metoder – og hvorfor SSD er annerledes" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">Metoder – og hvorfor SSD er annerledes · Avmagnetisering Kun magnetiske HDD · Destruering Sikrest – alle medier · Overskriving God på HDD, upålitelig på SSD · SSD og mobil: Avmagnetisering virker ikke. Bruk kryptografisk sletting – krypter disken og slett nøkkelen – eller produsentens «secure erase». · 9</div>
+  <aside class="notes"><p>Tre klassiske metoder – og hvorfor nyere lagringsmedier krever andre metoder:</p>
+<p>• Avmagnetisering (degausser): et kraftig magnetfelt sletter magnetiske harddisker (HDD) og bånd. Disken blir som regel ubrukelig etterpå. FUNGERER IKKE på SSD, minnepinner eller mobiler – de lagrer data elektronisk, ikke magnetisk.<br>• Destruering: fysisk knusing eller kverning. Den sikreste metoden, brukes for svært sensitive data. Hammeren på bildet er dramatisk, men profesjonelle bruker industrikverner som lager små biter.<br>• Overskriving: programmer skriver tilfeldige data eller nuller over hele disken («dummy-filer»). Fungerer godt på HDD. På SSD er det upålitelig, fordi SSD-en selv flytter data rundt (wear levelling) og har reserveområder programmet ikke når.</p>
+<p>For SSD og mobiler anbefales:<br>• Kryptografisk sletting: Hvis disken er kryptert (BitLocker, FileVault, alle moderne mobiler), sletter man krypteringsnøkkelen. Da er dataene ubrukelig chiffertekst.<br>• Produsentens «secure erase»-funksjon.<br>• Fabrikkinnstilling på en kryptert mobil gjør i praksis en kryptografisk sletting.</p></aside>
+</section>
+<section data-title="Sjekkliste: før du selger eller gir bort en enhet">
+  <img class="slide" src="lysbilder/10.jpg" alt="Sjekkliste: før du selger eller gir bort en enhet" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">Sjekkliste: før du selger eller gir bort en enhet · 1. Ta backup Bilder, filer og gjenopprettingskoder · 2. Logg ut av kontoer Apple-ID/Google – slå av «Finn enheten min» · 3. Flytt BankID og kodeapp Før du sletter den gamle enheten · 4. Sjekk kryptering BitLocker, FileVault – mobiler har det som standard · 5. Tilbakestill «Fjern alt» / «Slett alt innhold» · 6. Ta ut SIM og minnekort Og destruer disker som ikke virker · 10</div>
+  <aside class="notes"><p>Praktisk sjekkliste elevene kan bruke selv:</p>
+<p>1. Ta backup av det du vil beholde (bilder, dokumenter, spillfiler, gjenopprettingskoder for totrinn!).<br>2. Logg ut av Apple-ID / Google-konto. Viktig: «Finn min iPhone» / Googles enhetsbeskyttelse må slås av, ellers kan neste eier ikke bruke enheten – og den er låst til deg.<br>3. Fjern enheten fra BankID, Vipps og totrinn-apper. Overfør kodeappen (Authenticator) til den nye enheten FØR du sletter den gamle.<br>4. Sjekk at lagringen er kryptert (iPhone/Android er det som standard; Windows: BitLocker eller enhetskryptering; Mac: FileVault).<br>5. Tilbakestill:<br>   • Mobil: Innstillinger → Tilbakestill / Slett alt innhold og alle innstillinger.<br>   • Windows: Innstillinger → System → Gjenoppretting → Tilbakestill PC → Fjern alt (velg «rens stasjonen» hvis du får valget).<br>   • Mac: Innstillinger → Generelt → Overfør eller nullstill → Slett alt innhold.<br>6. Ta ut SIM-kort og minnekort.<br>7. Er disken ødelagt og kan ikke slettes? Destruer den, eller lever den til et firma som gir slettesertifikat.</p></aside>
+</section>
+<section data-title="03">
+  <img class="slide" src="lysbilder/11.jpg" alt="03" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">03 · Hvem jobber med sikkerhet? · Anmeldelse av sikkerhetsbrudd og de viktigste aktørene</div>
+  <aside class="notes"><p>Overgang. Elevene skal kjenne til de viktigste norske aktørene og vite hva man gjør når noe har skjedd.</p></aside>
+</section>
+<section data-title="Anmeldelse av IKT-sikkerhetsbrudd">
+  <img class="slide" src="lysbilder/12.jpg" alt="Anmeldelse av IKT-sikkerhetsbrudd" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://www.politiet.no/rad/datakriminalitet-og-bedrageri/" target="_blank" rel="noopener" style="left:912px;top:600px;width:608px;height:136px" aria-label="https://www.politiet.no/rad/datakriminalitet-og-bedrageri/ (åpnes i ny fane)" title="https://www.politiet.no/rad/datakriminalitet-og-bedrageri/"></a><a class="hot" href="https://www.securityworldmarket.com/no/Nyheter/Bedriftsnyheter/na-er-det-enklere-a-anmelde-datakriminalitet" target="_blank" rel="noopener" style="left:80px;top:832px;width:1360px;height:48px" aria-label="Kilde: NSR / SecurityWorldMarket – «Nå er det enklere å anmelde datakriminalitet» (2026) (åpnes i ny fane)" title="https://www.securityworldmarket.com/no/Nyheter/Bedriftsnyheter/na-er-det-enklere-a-anmelde-datakriminalitet"></a>
+  <div class="sr">Anmeldelse av IKT-sikkerhetsbrudd · En god anmeldelse inneholder Kontaktinfo til den som anmelder Beskrivelse av lovbruddet og fakta Dokumentasjon og bevis (skjermbilder, logger) Eventuelle mistenkte og vitner Straffebestemmelser og hva som er gjort før Eventuelt krav om erstatning · 12 % av rammede virksomheter anmeldte hendelsen (Mørketallsundersøkelsen 2026) · Politiet: datakriminalitet og bedrageri Anmeld eller tips · tlf. 02800 · Kilde: NSR / SecurityWorldMarket – «Nå er det enklere å anmelde datakriminalitet» (2026) · 12</div>
+  <aside class="notes"><p>Alvorlig datakriminalitet – datainnbrudd, informasjonstyveri, identitetstyveri, databedrageri o.l. – skal anmeldes til politiet.</p>
+<p>Hvorfor anmelde? I Mørketallsundersøkelsen 2026 anmeldte bare 12 % av virksomhetene som ble rammet av en digital sikkerhetshendelse. Kripos/NC3 understreker at også små saker kan avsløre større mønstre og hjelpe politiet å stoppe nye angrep. Politiet har lansert en ny digital løsning for å anmelde datakriminalitet.</p>
+<p>En god anmeldelse inneholder (basert på NorSIS&#x27; retningslinjer):<br>• Navn, adresse og telefonnummer til den som anmelder<br>• Beskrivelse av lovbruddet og oversikt over fakta<br>• Dokumentasjon og bevis (skjermbilder, logger, e-poster), eventuelle vitner<br>• Eventuelle mistenkte – bare ved konkret mistanke<br>• Hvilke straffebestemmelser du mener er brutt, og hva som er gjort før anmeldelsen<br>• Eventuelt erstatningskrav – si tydelig at du ønsker at politiet tar det med i straffesaken</p>
+<p>Hvem anmelder? Gjelder det virksomheten du jobber for, kan du ikke anmelde på egen hånd. I utgangspunktet er det styret som beslutter, men ansvaret ender ofte hos daglig leder eller ledelsen. Det samme gjelder erstatningskrav.</p>
+<p>Viktige numre: Politiet 02800. Kripos/NC3 har en døgnåpen desk der virksomheter kan varsle tidskritisk. Man kan også bare TIPSE politiet uten å anmelde.</p></aside>
+</section>
+<section data-title="Hvem gjør hva?">
+  <img class="slide" src="lysbilder/13.jpg" alt="Hvem gjør hva?" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">Hvem gjør hva? · NSM Forebyggende sikkerhet, NCSC og grunnprinsippene · NorSIS Del av NSM fra 2024. Nettvett.no og slettmeg.no · Digdir Erstattet Difi i 2020. Digitalisering av offentlig sektor · Datatilsynet Personvern og GDPR – kan gi bøter · Politiet / Kripos NC3 Etterforsker datakriminalitet · ISF Ideell forening og møteplass for fagfolk · 13</div>
+  <aside class="notes"><p>Oversikt over de viktigste aktørene:</p>
+<p>• NSM (Nasjonal sikkerhetsmyndighet): Norges direktorat for forebyggende sikkerhet. Har ansvar for Nasjonalt cybersikkerhetssenter (NCSC), varslingssystemet for digital infrastruktur (VDI) og koordinering av alvorlige dataangrep. Gir ut grunnprinsippene og den årlige risikovurderingen «Risiko». NSM er administrativt underlagt Justis- og beredskapsdepartementet (siden 2019), men rapporterer også til Forsvarsdepartementet.<br>• NorSIS (Norsk senter for informasjonssikring): En del av NSM fra 2024. Driver nettvett.no, slettmeg.no og den årlige Nasjonal sikkerhetsmåned i oktober.<br>• Difi finnes ikke lenger. Oppgavene innen digitalisering ble overført til Digitaliseringsdirektoratet (Digdir) i 2020.<br>• Datatilsynet: tilsyn med personvern og GDPR. Kan gi overtredelsesgebyr – f.eks. 4 mill. kr til Østre Toten kommune.<br>• Politiet / Kripos – Nasjonalt cyberkrimsenter (NC3): etterforsker og bekjemper datakriminalitet.<br>• PST og E-tjenesten: trusler fra statlige aktører; årlige trusselvurderinger (neste lysbilde).<br>• Norsk informasjonssikkerhetsforum (ISF): ideell forening og møteplass for fagfolk innen informasjonssikkerhet.</p></aside>
+</section>
+<section data-title="Trusselbildet og lovverket">
+  <img class="slide" src="lysbilder/14.jpg" alt="Trusselbildet og lovverket" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://www.regjeringen.no/no/aktuelt/la-frem-arets-apne-trussel-og-risikovurderinger/id3148007/" target="_blank" rel="noopener" style="left:80px;top:704px;width:704px;height:112px" aria-label="https://www.regjeringen.no/no/aktuelt/la-frem-arets-apne-trussel-og-risikovurderinger/id3148007/ (åpnes i ny fane)" title="https://www.regjeringen.no/no/aktuelt/la-frem-arets-apne-trussel-og-risikovurderinger/id3148007/"></a><a class="hot" href="https://www.regjeringen.no/no/aktuelt/ny-lov-om-digital-sikkerhet-trer-i-kraft-i-dag/id3121009/" target="_blank" rel="noopener" style="left:816px;top:704px;width:704px;height:112px" aria-label="https://www.regjeringen.no/no/aktuelt/ny-lov-om-digital-sikkerhet-trer-i-kraft-i-dag/id3121009/ (åpnes i ny fane)" title="https://www.regjeringen.no/no/aktuelt/ny-lov-om-digital-sikkerhet-trer-i-kraft-i-dag/id3121009/"></a>
+  <div class="sr">Trusselbildet og lovverket · NSM – Risiko (årlig) Risiko 2026: vesentlige mangler i forebyggende arbeid, og avhengighet av få utenlandske skytjenester. · PST – Nasjonal trusselvurdering 2026: ventet flere russiske cyber- og påvirkningsoperasjoner, også via digitale kanaler. · Digitalsikkerhetsloven I kraft 1. oktober 2025. Krav til samfunnsviktige tjenester (NIS-direktivet). · Regjeringen: åpne trussel- og risikovurderinger Fokus, NTV og Risiko (2026-utgavene) · Ny lov om digital sikkerhet Regjeringen, 1. oktober 2025 · 14</div>
+  <aside class="notes"><p>Hvert år i februar legger E-tjenesten (Fokus), PST (Nasjonal trusselvurdering) og NSM (Risiko) fram sine åpne vurderinger. Bruk alltid de nyeste rapportene – lenken på lysbildet går til regjeringens samleside for vurderingene som ble lagt fram 6. februar 2026. Kortene viser eksempler fra disse; bytt dem ut når nye rapporter kommer.</p>
+<p>Eksempler fra vurderingene for 2026:<br>• NSM (Risiko 2026, «Dagens valg – morgendagens risiko») peker på vesentlige mangler i det forebyggende sikkerhetsarbeidet i norske virksomheter, og advarer mot at mange er avhengige av et fåtall utenlandske skytjenester (konsentrasjonsrisiko).<br>• PST forventer i 2026 en økning i russiske cyberoperasjoner, påvirkningsoperasjoner og rekrutteringsforsøk via digitale kanaler.<br>• Regjeringen har kalt 2026 «totalforsvarsåret».</p>
+<p>Ny lov: Digitalsikkerhetsloven trådte i kraft 1. oktober 2025. Den gjennomfører EUs NIS-direktiv og stiller krav til digital sikkerhet hos tilbydere av samfunnsviktige tjenester (energi, transport, helse, drikkevann, digital infrastruktur m.m.). Det nyere NIS2-direktivet er ennå ikke norsk lov.</p>
+<p>Tips: Gi elevene i oppgave å finne de nyeste rapportene selv og trekke ut tre hovedpunkter (kildekritikk og søk).</p>
+<p>Diskusjon: Hva betyr «konsentrasjonsrisiko» for en skole som har alt i Microsoft 365 eller Google Workspace?</p></aside>
+</section>
+<section data-title="Behandlingsgrunnlag: når er det lov?">
+  <img class="slide" src="lysbilder/15.jpg" alt="Behandlingsgrunnlag: når er det lov?" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://www.datatilsynet.no/rettigheter-og-plikter/virksomhetenes-plikter/behandlingsgrunnlag/veileder-om-behandlingsgrunnlag/" target="_blank" rel="noopener" style="left:80px;top:688px;width:832px;height:104px" aria-label="https://www.datatilsynet.no/rettigheter-og-plikter/virksomhetenes-plikter/behandlingsgrunnlag/veileder-om-behandlingsgrunnlag/ (åpnes i ny fane)" title="https://www.datatilsynet.no/rettigheter-og-plikter/virksomhetenes-plikter/behandlingsgrunnlag/veileder-om-behandlingsgrunnlag/"></a>
+  <div class="sr">Behandlingsgrunnlag: når er det lov? · Samtykke · Avtale · Rettslig forpliktelse · Vitale interesser · Offentlig oppgave · Berettiget interesse · Seks lovlige grunnlag (GDPR art. 6) · Særlige kategorier – i utgangspunktet forbudt Helse Etnisitet og religion Politisk syn Seksuell orientering Biometri og genetikk Fagforening · Datatilsynet: veileder om behandlingsgrunnlag datatilsynet.no · 15</div>
+  <aside class="notes"><p>Alle som behandler personopplysninger (samler inn, lagrer, deler, bruker) må ha et behandlingsgrunnlag etter personvernforordningen (GDPR) artikkel 6. Det finnes seks:<br>1. Samtykke – frivillig, informert og kan trekkes tilbake.<br>2. Avtale – nødvendig for å oppfylle en avtale (f.eks. adresse for å sende en pakke).<br>3. Rettslig forpliktelse – loven krever det (f.eks. regnskap).<br>4. Vitale interesser – for å beskytte liv og helse.<br>5. Offentlig myndighet / allmennhetens interesse – f.eks. skolens behandling av elevopplysninger.<br>6. Berettiget interesse – en interesseavveining der virksomhetens behov veies mot personvernet.</p>
+<p>Særlige kategorier (artikkel 9) – det mange kaller «sensitive personopplysninger»: helse, etnisk opprinnelse, religion, politisk syn, seksuell orientering, fagforeningsmedlemskap, genetiske og biometriske data. Utgangspunktet er at det er FORBUDT å behandle disse, med noen unntak (f.eks. uttrykkelig samtykke).</p>
+<p>Merk: Fingeravtrykk og ansiktsgjenkjenning for å identifisere personer er biometri – kobling til autentiseringstimen.</p>
+<p>Datatilsynet har en egen veileder om behandlingsgrunnlag (lenke).</p></aside>
+</section>
+<section data-title="Sletting av personopplysninger">
+  <img class="slide" src="lysbilder/16.jpg" alt="Sletting av personopplysninger" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://slettmeg.no/" target="_blank" rel="noopener" style="left:80px;top:688px;width:704px;height:112px" aria-label="https://slettmeg.no/ (åpnes i ny fane)" title="https://slettmeg.no/"></a><a class="hot" href="https://www.datatilsynet.no/" target="_blank" rel="noopener" style="left:816px;top:688px;width:704px;height:112px" aria-label="https://www.datatilsynet.no/ (åpnes i ny fane)" title="https://www.datatilsynet.no/"></a>
+  <div class="sr">Sletting av personopplysninger · Ikke lenger enn nødvendig Når formålet er nådd, skal opplysningene slettes – av virksomheten selv. · Samtykke trukket tilbake Da skal opplysninger som bygger på samtykket slettes. · Retten til å bli glemt Du kan be om sletting (GDPR art. 17). Retten er ikke absolutt. · Slettmeg.no Hjelp til å fjerne innhold om deg · Datatilsynet Personvern og dine rettigheter · 16</div>
+  <aside class="notes"><p>Prinsippet om lagringsbegrensning: Det er ikke lov å oppbevare personopplysninger lenger enn nødvendig. Når formålet er nådd, skal opplysningene slettes (eller anonymiseres).</p>
+<p>Virksomheten skal slette av eget tiltak – ikke bare når noen ber om det. Er behandlingen basert på samtykke og personen trekker samtykket tilbake, skal opplysningene slettes.</p>
+<p>Retten til sletting («retten til å bli glemt», GDPR art. 17): Du kan be en virksomhet slette opplysninger om deg, for eksempel når de ikke lenger er nødvendige eller du trekker samtykket. Retten er ikke absolutt – noe må lagres av hensyn til andre lover (regnskap, arkiv).</p>
+<p>Kobling til sikker sletting: Når personopplysninger slettes, må det gjøres på en måte som faktisk fjerner dem (jf. NIST-metodene tidligere).</p>
+<p>Praktisk for elevene:<br>• De fleste tjenester har «Slett kontoen min» i innstillingene.<br>• Slettmeg.no (NorSIS/NSM) gir råd og hjelp hvis noe om deg ligger ute på nett og du vil ha det fjernet.<br>• Søkemotorer har egne skjema for å fjerne treff om deg.</p></aside>
+</section>
+<section data-title="Praktisk øving: «slettet» betyr ikke borte">
+  <img class="slide" src="lysbilder/17.jpg" alt="Praktisk øving: «slettet» betyr ikke borte" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://www.cgsecurity.org/wiki/PhotoRec" target="_blank" rel="noopener" style="left:928px;top:512px;width:592px;height:128px" aria-label="https://www.cgsecurity.org/wiki/PhotoRec (åpnes i ny fane)" title="https://www.cgsecurity.org/wiki/PhotoRec"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/sikker-sletting/52d69005a3" target="_blank" rel="noopener" style="left:928px;top:664px;width:592px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/sikker-sletting/52d69005a3 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/sikker-sletting/52d69005a3"></a>
+  <div class="sr">Praktisk øving: «slettet» betyr ikke borte · 1 · Legg testfiler på en tom minnepinne · 2 · Slett, tøm papirkurven og hurtigformater · 3 · Gjenopprett med PhotoRec – hva fikk dere tilbake? · 4 · Overskriv pinnen og prøv igjen · 5 · Skriv en kort rapport med anbefaling · Etisk ramme Bare egne pinner og testfiler. Andres data er ikke ditt å gjenopprette. · PhotoRec (CGSecurity) Gratis gjenopprettingsprogram · NDLA: Sikker sletting Fagstoff · 17</div>
+  <aside class="notes"><p>Praktisk øving (45–60 min, i par). Krever minnepinner som kan tømmes og et gjenopprettingsprogram. PhotoRec (CGSecurity) er gratis og åpen kildekode, og finnes til Windows, macOS og Linux. Avklar med skolens IT-avdeling om programmet kan kjøres på elevmaskinene.</p>
+<p>Gjennomføring:<br>1. Legg 5–10 bilder og dokumenter på en tom minnepinne.<br>2. Slett filene og tøm papirkurven. Hurtigformater deretter pinnen.<br>3. Kjør PhotoRec mot pinnen. Hvor mange filer fikk dere tilbake?<br>4. Overskriv pinnen (Windows: full formatering, som skriver nuller over hele pinnen – eller et sletteprogram) og prøv igjen.<br>5. Skriv en kort rapport: Hva skjedde i hvert steg, og hva betyr det for en som skal selge en brukt PC eller mobil?</p>
+<p>Viktig etisk ramme: Bruk bare egne pinner med testfiler. Å gjenopprette data fra andres utstyr uten tillatelse kan være ulovlig. Dette kobler til kjerneelementet etikk, lovverk og yrkesutøvelse.</p>
+<p>Merk: På minnepinner og SSD kan resultatet variere fordi kontrolleren flytter data rundt. Det er i seg selv et godt diskusjonspunkt (se lysbildet om SSD).</p></aside>
+</section>
+<section data-title="Interaktivt og oppgaver">
+  <img class="slide" src="lysbilder/18.jpg" alt="Interaktivt og oppgaver" width="1600" height="900" loading="lazy">
+  <a class="hot" href="../../apper/risikolab/" target="_blank" rel="noopener" style="left:80px;top:200px;width:706px;height:136px" aria-label="https://olewol.github.io/datasikkerhet/apper/risikolab/ (åpnes i ny fane)" title="../../apper/risikolab/"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/oppgaver-om-risikovurdering/74e010ef5b" target="_blank" rel="noopener" style="left:814px;top:200px;width:706px;height:136px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/oppgaver-om-risikovurdering/74e010ef5b (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/oppgaver-om-risikovurdering/74e010ef5b"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/oppgaver-om-fysisk-og-logisk-sikkerhet/8c0e93a023" target="_blank" rel="noopener" style="left:80px;top:365px;width:706px;height:136px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/oppgaver-om-fysisk-og-logisk-sikkerhet/8c0e93a023 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/oppgaver-om-fysisk-og-logisk-sikkerhet/8c0e93a023"></a><a class="hot" href="https://www.dubestemmer.no/" target="_blank" rel="noopener" style="left:814px;top:365px;width:706px;height:136px" aria-label="https://www.dubestemmer.no/ (åpnes i ny fane)" title="https://www.dubestemmer.no/"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/reflekter-over-sosiale-medier-og-personvern/9840cd5c70" target="_blank" rel="noopener" style="left:80px;top:530px;width:706px;height:136px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/reflekter-over-sosiale-medier-og-personvern/9840cd5c70 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/reflekter-over-sosiale-medier-og-personvern/9840cd5c70"></a><a class="hot" href="https://nsm.no/getfile.php/136603-1718717207/NSM/Filer/Bildegalleri/Bilder%20til%20grunnprinsipper/Risikovurdering%20av%20IKT-systemer.pdf" target="_blank" rel="noopener" style="left:814px;top:530px;width:706px;height:136px" aria-label="https://nsm.no/getfile.php/136603-1718717207/NSM/Filer/Bildegalleri/Bilder%20til%20grunnprinsipper/Risikovurdering%20av%20IKT-systemer.pdf (åpnes i ny fane)" title="https://nsm.no/getfile.php/136603-1718717207/NSM/Filer/Bildegalleri/Bilder%20til%20grunnprinsipper/Risikovurdering%20av%20IKT-systemer.pdf"></a>
+  <div class="sr">Interaktivt og oppgaver · Risikolab Risikomatrise, sletting og personvern · Oppgaver om risikovurdering NDLA · oppgave · Oppgaver om fysisk og logisk sikkerhet NDLA · oppgave · Du bestemmer: Personvern Datatilsynet og Udir · Reflekter over sosiale medier og personvern NDLA · oppgave · NSM: Risikovurdering av IKT-systemer Veileder (PDF) · 18</div>
+  <aside class="notes"><p>Flere interaktive opplegg og oppgaver:</p>
+<p>• Risikolab (laget til opplegget): elevene lager sin egen risikomatrise for seks hendelser, velger tiltak og ser risikoen endre seg – med tekstsammendrag de kan lime inn i dokumentasjonen. I tillegg: sortering av tiltak i NSMs fire kategorier, «Hvordan slette?», «Når er det lov?» (behandlingsgrunnlag) og «Hvem kontakter du?». Ligger på https://olewol.github.io/datasikkerhet/.<br>• NDLA «Oppgaver om risikovurdering»: elevene gjennomfører en enkel risikovurdering. Passer rett etter øvelsen med risikomatrisen.<br>• NDLA «Oppgaver om fysisk og logisk sikkerhet»: kobler grunnprinsippene til skolen og hjemmet.<br>• Du bestemmer (Datatilsynet og Udir): temaene «Personvern» og «Digitale spor» for videregående.<br>• NDLA «Reflekter over sosiale medier og personvern»: refleksjonsoppgave om personopplysninger.<br>• NSM har et gratis veiledningsdokument og et regneark for risikovurdering basert på grunnprinsippene – for elever som vil se hvordan profesjonelle gjør det.</p></aside>
+</section>
+<section data-title="Fagstoff på NDLA">
+  <img class="slide" src="lysbilder/19.jpg" alt="Fagstoff på NDLA" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/vurdere-risiko/3ef5e8dda1" target="_blank" rel="noopener" style="left:80px;top:200px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/vurdere-risiko/3ef5e8dda1 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/vurdere-risiko/3ef5e8dda1"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/risikoanalyse/4ebd88072a" target="_blank" rel="noopener" style="left:814px;top:200px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/risikoanalyse/4ebd88072a (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/risikoanalyse/4ebd88072a"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/skadepyramiden/63fa2fea78" target="_blank" rel="noopener" style="left:80px;top:357px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/skadepyramiden/63fa2fea78 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/skadepyramiden/63fa2fea78"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/sikker-sletting/52d69005a3" target="_blank" rel="noopener" style="left:814px;top:357px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/sikker-sletting/52d69005a3 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/sikker-sletting/52d69005a3"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/norske-ikt-sikkerhetsorganisasjoner/679ebc6398" target="_blank" rel="noopener" style="left:80px;top:514px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/norske-ikt-sikkerhetsorganisasjoner/679ebc6398 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/norske-ikt-sikkerhetsorganisasjoner/679ebc6398"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/personvernprinsippene/80da5a4576" target="_blank" rel="noopener" style="left:814px;top:514px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/personvernprinsippene/80da5a4576 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/personvernprinsippene/80da5a4576"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/personopplysningsloven/c11fad08e4" target="_blank" rel="noopener" style="left:80px;top:670px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/personopplysningsloven/c11fad08e4 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/personopplysningsloven/c11fad08e4"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/datatilsynet/f8f557c533" target="_blank" rel="noopener" style="left:814px;top:670px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/datatilsynet/f8f557c533 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/datatilsynet/f8f557c533"></a>
+  <div class="sr">Fagstoff på NDLA · Vurdere risiko NDLA · fagstoff · Risikoanalyse NDLA · fagstoff · Skadepyramiden NDLA · fagstoff · Sikker sletting NDLA · fagstoff · Norske IKT-sikkerhetsorganisasjoner NDLA · fagstoff · Personvernprinsippene NDLA · fagstoff · Personopplysningsloven NDLA · fagstoff · Datatilsynet NDLA · fagstoff · 19</div>
+  <aside class="notes"><p>Lenkene går til NDLA, Teknologiforståelse (IM-IKM vg1), emnene Datasikkerhet og Personvern.</p>
+<p>Merk: NDLA-artikkelen «Norske IKT-sikkerhetsorganisasjoner» kan omtale organiseringen slik den var da artikkelen ble skrevet. Sammenlign med lysbildet «Hvem gjør hva?» – en fin kildekritisk øvelse: Hva har endret seg, og hvordan finner vi ut hva som gjelder nå?</p></aside>
+</section>
+<section data-title="Lenker og ressurser">
+  <img class="slide" src="lysbilder/20.jpg" alt="Lenker og ressurser" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" target="_blank" rel="noopener" style="left:80px;top:200px;width:706px;height:136px" aria-label="https://csrc.nist.gov/pubs/sp/800/88/r2/final (åpnes i ny fane)" title="https://csrc.nist.gov/pubs/sp/800/88/r2/final"></a><a class="hot" href="https://www.politiet.no/rad/datakriminalitet-og-bedrageri/" target="_blank" rel="noopener" style="left:814px;top:200px;width:706px;height:136px" aria-label="https://www.politiet.no/rad/datakriminalitet-og-bedrageri/ (åpnes i ny fane)" title="https://www.politiet.no/rad/datakriminalitet-og-bedrageri/"></a><a class="hot" href="https://www.datatilsynet.no/" target="_blank" rel="noopener" style="left:80px;top:365px;width:706px;height:136px" aria-label="https://www.datatilsynet.no/ (åpnes i ny fane)" title="https://www.datatilsynet.no/"></a><a class="hot" href="https://nettvett.no/" target="_blank" rel="noopener" style="left:814px;top:365px;width:706px;height:136px" aria-label="https://nettvett.no/ (åpnes i ny fane)" title="https://nettvett.no/"></a><a class="hot" href="https://www.digdir.no/" target="_blank" rel="noopener" style="left:80px;top:530px;width:706px;height:136px" aria-label="https://www.digdir.no/ (åpnes i ny fane)" title="https://www.digdir.no/"></a><a class="hot" href="https://slettmeg.no/" target="_blank" rel="noopener" style="left:814px;top:530px;width:706px;height:136px" aria-label="https://slettmeg.no/ (åpnes i ny fane)" title="https://slettmeg.no/"></a>
+  <div class="sr">Lenker og ressurser · NIST SP 800-88 Rev. 2 Standard for sikker sletting · Politiet: datakriminalitet Anmeld eller tips · Datatilsynet Personvern og GDPR · Nettvett.no / NorSIS Råd for privatpersoner · Digdir Digitaliseringsdirektoratet · Slettmeg.no Hjelp til å fjerne innhold om deg · 20</div>
+  <aside class="notes"><p>Alle kortene er klikkbare i lysbildefremvisning.</p>
+<p>NSM har gratis e-læringskurs om grunnprinsippene i perioder (blant annet under Nasjonal sikkerhetsmåned i oktober) – sjekk nsm.no.</p></aside>
+</section>
+</div>
+</div>
+<script src="../../vendor/reveal/reveal.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script>
+{
+const receiver = /receiver/.test(location.search) || window.self !== window.top;
+if (receiver) document.body.classList.add("receiver");
+Reveal.initialize({
+  width: 1600, height: 900, margin: 0, minScale: 0.1, maxScale: 3, center: false,
+  hash: true, slideNumber: "c/t", controls: true, progress: true, transition: "fade", backgroundTransition: "none",
+  plugins: [RevealNotes],
+});
+const msg = (t, ms = 5000) => { const m = document.getElementById("msg"); m.textContent = t; m.style.display = "block"; clearTimeout(msg.t); msg.t = setTimeout(() => m.style.display = "none", ms); };
+document.getElementById("bNotes").onclick = () => { const p = Reveal.getPlugin("notes"); if (p && p.open) p.open(); else msg("Trykk S for å åpne presentatørvisningen."); };
+document.getElementById("bFull").onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => msg("Fullskjerm ble stoppet av nettleseren. Trykk F.")); };
+document.getElementById("bScreen").onclick = async () => {
+  if (!("getScreenDetails" in window)) { msg("Nettleseren støtter ikke automatisk flytting. Dra vinduet til skjerm 2 og trykk F. (Chrome og Edge støtter knappen.)", 8000); return; }
+  try {
+    const d = await window.getScreenDetails();
+    const other = d.screens.find(s => s !== d.currentScreen) || d.screens.find(s => !s.isPrimary);
+    if (!other || d.screens.length < 2) { msg("Fant bare én skjerm. Koble til skjerm 2 og velg «Utvid» (Win + P)."); return; }
+    await document.documentElement.requestFullscreen({ screen: other });
+  } catch (e) { msg("Tillatelsen er gitt – trykk «Vis på skjerm 2» én gang til. Virker det ikke: dra vinduet til skjerm 2 og trykk F.", 8000); }
+};
+const help = document.getElementById("help");
+document.getElementById("bHelp").onclick = () => { help.classList.add("on"); document.getElementById("helpClose").focus(); };
+document.getElementById("helpClose").onclick = () => help.classList.remove("on");
+help.onclick = (e) => { if (e.target === help) help.classList.remove("on"); };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") help.classList.remove("on"); }, true);
+if (!receiver) { document.body.classList.add("idle-off"); setTimeout(() => document.body.classList.remove("idle-off"), 4000); }
+}
+</script>
+</body>
+</html>

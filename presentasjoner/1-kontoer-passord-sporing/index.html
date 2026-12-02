@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontoer, passord og sporing – Datasikkerhet</title>
+<link rel="stylesheet" href="../../vendor/reveal/reset.css">
+<link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+<style>
+html,body{background:#1E1B4B}
+.reveal{font-family:"Segoe UI",system-ui,Calibri,Arial,sans-serif}
+.reveal .slides section{padding:0}
+.reveal img.slide{position:absolute;left:0;top:0;width:1600px;height:900px;margin:0;max-width:none;max-height:none}
+.reveal a.hot{position:absolute;display:block;border-radius:10px;z-index:2}
+.reveal a.hot:hover,.reveal a.hot:focus-visible{outline:4px solid rgba(250,204,21,.9);outline-offset:2px;background:rgba(250,204,21,.08)}
+.sr{position:absolute;left:-99999px;width:1px;height:1px;overflow:hidden}
+.reveal .controls{color:rgba(255,255,255,.75)}
+.reveal .progress{color:rgba(255,255,255,.6)}
+.reveal .slide-number{background:rgba(0,0,0,.35);font-size:13px}
+/* Verktøylinje */
+#bar{position:fixed;top:10px;left:10px;z-index:40;display:flex;gap:6px;flex-wrap:wrap;opacity:.15;transition:opacity .25s}
+#bar:hover,#bar:focus-within,body.idle-off #bar{opacity:1}
+#bar a,#bar button{all:unset;cursor:pointer;font:600 13px/1 "Segoe UI",system-ui,Arial,sans-serif;color:#fff;background:rgba(15,15,20,.78);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 12px}
+#bar a:hover,#bar button:hover{background:rgba(40,40,50,.95)}
+#bar a:focus-visible,#bar button:focus-visible{outline:3px solid #facc15}
+#help{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+#help.on{display:flex}
+#help .box{background:#fff;color:#111;max-width:640px;border-radius:16px;padding:24px 28px;font:16px/1.55 "Segoe UI",system-ui,Arial,sans-serif}
+#help h2{margin:0 0 10px;font-size:22px}
+#help kbd{background:#eee;border:1px solid #ccc;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:14px}
+#help ol{padding-left:20px}
+#help button{all:unset;cursor:pointer;background:#111;color:#fff;border-radius:10px;padding:9px 16px;font-weight:600;margin-top:8px}
+#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(15,15,20,.92);color:#fff;font:14px/1.4 "Segoe UI",system-ui,Arial,sans-serif;padding:10px 16px;border-radius:10px;z-index:45;display:none;max-width:90vw}
+body.receiver #bar,body.receiver #msg{display:none!important}
+@media print{#bar,#msg,#help{display:none!important}}
+</style>
+</head>
+<body>
+<nav id="bar" aria-label="Presentasjonsverktøy">
+  <a href="../../">← Alle ressurser</a>
+  <button id="bNotes" title="Åpner presentatørvisning med notater i et eget vindu (tast S)">Presentatørvisning</button>
+  <button id="bScreen" title="Viser presentasjonen i fullskjerm på den andre skjermen">Vis på skjerm 2</button>
+  <button id="bFull" title="Fullskjerm (tast F)">Fullskjerm</button>
+  <a href="../../filer/Datasikkerhet%201%20-%20Kontoer,%20passord%20og%20sporing.pptx" download>PowerPoint</a>
+  <button id="bHelp" aria-haspopup="dialog">Hjelp</button>
+</nav>
+<div id="msg" role="status" aria-live="polite"></div>
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="helpT"><div class="box">
+  <h2 id="helpT">Slik presenterer du med to skjermer</h2>
+  <ol>
+    <li>Koble til projektoren/skjerm 2 og velg <b>Utvid</b> i Windows (<kbd>Win</kbd> + <kbd>P</kbd>).</li>
+    <li>Åpne presentasjonen på din egen skjerm og trykk <b>Presentatørvisning</b> (eller <kbd>S</kbd>). Et nytt vindu med notater, neste lysbilde og tidtaker åpnes. Tillat popup-vinduer hvis nettleseren spør.</li>
+    <li>Gå tilbake til presentasjonsvinduet og trykk <b>Vis på skjerm 2</b>. I Chrome og Edge flyttes presentasjonen da i fullskjerm til projektoren (nettleseren spør om tillatelse første gang). Virker ikke det: dra vinduet til skjerm 2 og trykk <kbd>F</kbd>.</li>
+    <li>Styr presentasjonen fra notatvinduet på din skjerm. Begge vinduene følger hverandre.</li>
+  </ol>
+  <p><b>Taster:</b> <kbd>→</kbd>/<kbd>Mellomrom</kbd> neste · <kbd>←</kbd> forrige · <kbd>S</kbd> notater · <kbd>F</kbd> fullskjerm · <kbd>O</kbd> oversikt · <kbd>B</kbd> svart skjerm · <kbd>Esc</kbd> avslutt.</p>
+  <p>Lenker på lysbildene er klikkbare og åpnes i ny fane.</p>
+  <button id="helpClose">Lukk</button>
+</div></div>
+<div class="reveal" aria-label="Kontoer, passord og sporing">
+<div class="slides">
+<section data-title="Datasikkerhet">
+  <img class="slide" src="lysbilder/01.jpg" alt="Datasikkerhet" width="1600" height="900" >
+  
+  <div class="sr">Datasikkerhet · Kontoer, passord, svindel – og hvordan vi spores på nett · DATASIKKERHET · VG1 IKM</div>
+  <aside class="notes"><p>Velkommen. Denne økta handler om det elevene faktisk bruker hver dag: kontoene sine. Målet er at alle skal gå ut av timen med minst ett konkret grep de gjør på egne kontoer (for eksempel slå på totrinnsbekreftelse eller ta i bruk passordbehandler).</p>
+<p>Skadelig programvare, grunnprinsipper og kryptering har egne presentasjoner i samme serie.</p>
+<p>Kompetansemål (LK20, IT og medieproduksjon vg1): gjøre rede for personvern og informasjonssikkerhet og vurdere tiltak for å ivareta dette. Tips: Spør innledningsvis «Hvor mange kontoer tror dere at dere har?» – de fleste undervurderer det kraftig (spill, skole, sosiale medier, butikker).</p></aside>
+</section>
+<section data-title="Kompetansemål og læringsutbytte">
+  <img class="slide" src="lysbilder/02.jpg" alt="Kompetansemål og læringsutbytte" width="1600" height="900" >
+  <a class="hot" href="https://www.udir.no/lk20/ikm01-01/kompetansemaal-og-vurdering/kv235" target="_blank" rel="noopener" style="left:80px;top:832px;width:1360px;height:48px" aria-label="Kilde: Udir – Læreplan i Vg1 informasjonsteknologi og medieproduksjon (IKM01-01) (åpnes i ny fane)" title="https://www.udir.no/lk20/ikm01-01/kompetansemaal-og-vurdering/kv235"></a>
+  <div class="sr">Kompetansemål og læringsutbytte · Kompetansemål – LK20, Vg1 IT og medieproduksjon Teknologiforståelse «utforske og beskrive digitale trusler, verdier og sårbarheter i samfunnet» Teknologiforståelse «gjøre rede for hvordan man behandler informasjon og personopplysninger i tråd med gjeldende regelverk» Teknologiforståelse «vurdere, anbefale og kvalitetssikre tiltak som reduserer risiko for uønsket spredning av data» Produksjon og historiefortelling «utøve kildekritikk og etisk refleksjon og anvende relevante regelverk i egen produksjon» · Etter denne økta skal du kunne · forklare de tre autentiseringsfaktorene og hvorfor totrinnsbekreftelse beskytter lage og vurdere passord etter dagens anbefalinger – og bruke passordbehandler kjenne igjen varseltegn på svindel, også når KI brukes forklare KIT-modellen med egne eksempler beskrive hvordan du spores på nett, og velge tiltak som begrenser det · Kilde: Udir – Læreplan i Vg1 informasjonsteknologi og medieproduksjon (IKM01-01) · 2</div>
+  <aside class="notes"><p>Kompetansemålene er sitert ordrett fra læreplanen (IKM01-01), programfagene Teknologiforståelse og Produksjon og historiefortelling. Læringsutbyttet til høyre er en konkretisering av hva eleven skal kunne vise etter arbeidet med temaet – bruk det gjerne som kriterier i vurderingen og som «sjekkliste» elevene kan krysse av på til slutt.</p>
+<p>Vurderingsforslag:<br>• Lav måloppnåelse: kan gjengi begreper og gi enkle eksempler.<br>• Middels: kan forklare sammenhenger og bruke begrepene på egne eksempler.<br>• Høy: kan vurdere, begrunne og anbefale tiltak i nye situasjoner, og drøfte fordeler og ulemper.</p>
+<p>Kobling til læreplanen: Kontosikkerhet og svindel handler om digitale trusler og sårbarheter (T10) og tiltak mot uønsket spredning av data (T12). Sporing og informasjonskapsler handler om personopplysninger og regelverk (T11). Svindel og deepfakes krever kildekritikk (P7).</p></aside>
+</section>
+<section data-title="Svindlernes oppskrift">
+  <img class="slide" src="lysbilder/03.jpg" alt="Svindlernes oppskrift" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://www.youtube.com/watch?v=VrKW58MS12g" target="_blank" rel="noopener" style="left:880px;top:200px;width:640px;height:136px" aria-label="https://www.youtube.com/watch?v=VrKW58MS12g (åpnes i ny fane)" title="https://www.youtube.com/watch?v=VrKW58MS12g"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/phishing---nettfisking/7b385ab16f" target="_blank" rel="noopener" style="left:880px;top:365px;width:640px;height:136px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/phishing---nettfisking/7b385ab16f (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/phishing---nettfisking/7b385ab16f"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/identitetstyveri/a1b7cfc0f1" target="_blank" rel="noopener" style="left:880px;top:530px;width:640px;height:136px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/identitetstyveri/a1b7cfc0f1 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/identitetstyveri/a1b7cfc0f1"></a>
+  <div class="sr">Svindlernes oppskrift · Fire knep som går igjen Skap hastverk og frykt – «kontoen din blir sperret i dag» Utgi deg for å være en autoritet: bank, politi, Microsoft Få offeret til å gjøre jobben: installere programmer, gi koder, kjøpe gavekort Bruk betalingsmåter som ikke kan spores tilbake · Glitterbomb Trap Catches Phone Scammer Mark Rober · YouTube (2021) · NDLA: Phishing – nettfisking Fagstoff, Teknologiforståelse · NDLA: Identitetstyveri Fagstoff, Teknologiforståelse · 3</div>
+  <aside class="notes"><p>Start gjerne med Mark Rober-videoen (eller deler av den) og spør: «Hvordan gjorde svindlerne det?»</p>
+<p>Svar dere bør få fram:<br>• De skaper hastverk og frykt («kontoen din er sperret», «du har fått en refusjon»).<br>• De utgir seg for å være en autoritet (bank, Microsoft, myndigheter).<br>• De får offeret til å gjøre jobben selv – installere fjernstyringsprogram, lese opp koder eller kjøpe gavekort.<br>• Pengene kan ikke spores eller hentes tilbake (gavekort, krypto).</p>
+<p>Videoen er fra 2021, men oppskriften er den samme. Neste lysbilde viser hvordan KI gjør svindelen vanskeligere å avsløre.</p>
+<p>NDLA har fagstoff om phishing og identitetstyveri som passer som lekse eller fordypning (lenker på ressurslysbildet).</p></aside>
+</section>
+<section data-title="Svindel med KI: vanskeligere å avsløre">
+  <img class="slide" src="lysbilder/04.jpg" alt="Svindel med KI: vanskeligere å avsløre" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/" target="_blank" rel="noopener" style="left:80px;top:832px;width:1360px;height:48px" aria-label="Kilde: CNN / Fortune (mai 2024) om Arup-saken (åpnes i ny fane)" title="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/"></a>
+  <div class="sr">Svindel med KI: vanskeligere å avsløre · Perfekt norsk KI skriver feilfrie meldinger. Skrivefeil er ikke lenger et godt varseltegn. · Klonede stemmer Et kort lydopptak kan holde for å etterligne en stemme i telefonen. · Deepfake-video Arup tapte rundt 25 mill. dollar etter et falskt videomøte med «sjefen» (2024). · SMS og QR-koder «Pakke venter», «ubetalt bom» og QR-koder som leder til falske sider. · Beste råd: Ring tilbake på et nummer du har funnet selv – aldri det som står i meldingen. · Kilde: CNN / Fortune (mai 2024) om Arup-saken · 4</div>
+  <aside class="notes"><p>Før kunne man ofte avsløre svindel på dårlig norsk og skrivefeil. Det rådet holder ikke lenger.</p>
+<p>Kjent eksempel (Arup, 2024): En ansatt i ingeniørselskapet Arups kontor i Hongkong ble med i et videomøte der «finansdirektøren» og flere kollegaer deltok. Alle var KI-genererte deepfakes. Den ansatte gjorde 15 overføringer på til sammen rundt 25 millioner dollar (200 mill. HK-dollar) før svindelen ble oppdaget.</p>
+<p>Poeng til elevene:<br>• Stemme og video kan forfalskes. Avtal gjerne et «kodeord» med familien til bruk hvis noen ringer og ber om penger.<br>• Ring tilbake på et nummer du selv finner – aldri det som står i meldingen.<br>• QR-koder (quishing) brukes nå i stedet for lenker fordi de er vanskeligere å sjekke.</p>
+<p>Spør: Har noen fått en SMS om en «pakke som venter» eller en «ubetalt bompengeregning»?</p></aside>
+</section>
+<section data-title="01">
+  <img class="slide" src="lysbilder/05.jpg" alt="01" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">01 · Autentisering · Hvordan beviser du at du er deg?</div>
+  <aside class="notes"><p>Overgang. Autentisering betyr å bevise hvem du er overfor et system. Spør klassen: «Hvilke måter logger dere inn på i løpet av en vanlig dag?» (Feide, BankID, Face ID, PIN på mobilen, passord i spill, Vipps).</p></aside>
+</section>
+<section data-title="Tre måter å bevise hvem du er">
+  <img class="slide" src="lysbilder/06.jpg" alt="Tre måter å bevise hvem du er" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">Tre måter å bevise hvem du er · Noe du VET Passord og passordfraser PIN-kode Sikkerhetsspørsmål · Noe du HAR Mobil med BankID eller kodeapp Kodebrikke Sikkerhetsnøkkel (USB/NFC) · Noe du ER Fingeravtrykk Ansiktsgjenkjenning (Stemme, iris) · Totrinnsbekreftelse = minst to forskjellige kategorier · 6</div>
+  <aside class="notes"><p>De tre autentiseringsfaktorene:<br>1. Noe du VET – passord, PIN, svar på sikkerhetsspørsmål.<br>2. Noe du HAR – mobilen, BankID-appen, en kodebrikke, en sikkerhetsnøkkel (f.eks. YubiKey).<br>3. Noe du ER – fingeravtrykk, ansikt (biometri).</p>
+<p>Flerfaktorautentisering (MFA / totrinnsbekreftelse) = du bruker minst to av de tre KATEGORIENE. To passord er ikke to faktorer.</p>
+<p>Diskusjonsspørsmål:<br>• Hvilke metoder fant dere?<br>• Hvor finner vi lister over dårlige / vanlige passord? (Lister over de vanligste passordene publiseres jevnlig, og enkle tallrekker som «123456» går igjen.)<br>• Fingeravtrykk og ansiktsgjenkjenning – bra eller dårlig? Fordel: kan ikke glemmes og er raskt. Ulempe: kan ikke byttes hvis det lekker, og noen kan tvinge deg til å låse opp. På mobilen lagres biometrien lokalt i en egen sikker brikke, ikke hos Apple/Google.</p></aside>
+</section>
+<section data-title="Passordråd: dette har endret seg">
+  <img class="slide" src="lysbilder/07.jpg" alt="Passordråd: dette har endret seg" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final" target="_blank" rel="noopener" style="left:80px;top:832px;width:1360px;height:48px" aria-label="Kilde: NIST SP 800-63B-4, juli 2025 (åpnes i ny fane)" title="https://csrc.nist.gov/pubs/sp/800/63/b/4/final"></a>
+  <div class="sr">Passordråd: dette har endret seg · Gamle råd · Bytt passord hver 3. måned Krav om tall, store bokstaver og spesialtegn Kort og komplisert: P@ss0rd! Ett «sterkt» passord du kan huske · Nye råd (NIST 2025) · Bytt bare ved mistanke om lekkasje Lengde slår kompleksitet: bruk passordfraser Eksempel: hoppe-blå-kaffe-turnsko Unikt passord overalt – med passordbehandler · Kilde: NIST SP 800-63B-4, juli 2025 · 7</div>
+  <aside class="notes"><p>VIKTIG: Det gamle rådet om å «bytte passord med jevne mellomrom» er ikke lenger anbefalt.</p>
+<p>Den amerikanske standarden NIST SP 800-63B-4 (endelig versjon juli 2025), som mange land og virksomheter følger, sier at tjenester IKKE skal kreve periodiske passordbytter. Bytte skal skje når det er tegn på at passordet er lekket. Standarden sier også at tjenester ikke skal stille krav om spesialtegn/tall-kombinasjoner, men heller sjekke nye passord mot lister over lekkede og vanlige passord.</p>
+<p>Hvorfor? Når folk tvinges til å bytte ofte, ender de opp med Sommer2025! → Høst2025! – forutsigbart og svakt.</p>
+<p>Det som faktisk virker:<br>• Lengde slår kompleksitet: en passordfrase på fire–fem tilfeldige ord er både sterkere og lettere å huske.<br>• Unikt passord på hver tjeneste – ellers kan én lekkasje åpne alle kontoene dine (credential stuffing).<br>• Passordbehandler (Bitwarden, 1Password, iCloud-nøkkelring, Google Passordbehandler) husker for deg.<br>• Å skrive passord på en lapp hjemme er bedre enn å gjenbruke ett passord – men passordbehandler er best.</p></aside>
+</section>
+<section data-title="Totrinnsbekreftelse – ikke alle er like sterke">
+  <img class="slide" src="lysbilder/08.jpg" alt="Totrinnsbekreftelse – ikke alle er like sterke" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://nettvett.no/2-trinns-bekreftelse/" target="_blank" rel="noopener" style="left:80px;top:832px;width:1360px;height:48px" aria-label="Slik slår du på totrinn: nettvett.no/2-trinns-bekreftelse (åpnes i ny fane)" title="https://nettvett.no/2-trinns-bekreftelse/"></a>
+  <div class="sr">Totrinnsbekreftelse – ikke alle er like sterke · SMS-kode Bra start, kan lures ut · Kodeapp Koden lages på mobilen · Push + tallmatching Stopper «trykk ja»-spam · Passnøkkel Phishing-resistent · Svakere · Sterkere → · Slik slår du på totrinn: nettvett.no/2-trinns-bekreftelse · 8</div>
+  <aside class="notes"><p>Totrinnsbekreftelse er det enkeltgrepet som stopper flest kontokapringer. Men det finnes nivåer:</p>
+<p>1. SMS-kode – mye bedre enn ingenting, men kan lures ut av deg («les opp koden du nettopp fikk») eller fanges via SIM-bytte.<br>2. Kodeapp (Microsoft/Google Authenticator) – koden lages på mobilen, ikke sendt over mobilnettet.<br>3. Push-varsel med tallmatching – du må taste et tall som vises på skjermen. Beskytter mot «trykk ja»-spam (MFA-tretthet).<br>4. Passnøkkel eller sikkerhetsnøkkel – phishing-resistent: nøkkelen er knyttet til den ekte nettsiden, så den virker ikke på en falsk side.</p>
+<p>NSM omtaler passnøkler som et moderne alternativ til passord i sin temarapport om flerfaktorautentisering.</p>
+<p>BankID er i praksis totrinn: noe du har (mobilen/BankID-appen) + noe du vet (passord) eller er (biometri).</p>
+<p>Oppgave: Gå inn på nettvett.no/2-trinns-bekreftelse og slå på totrinn på minst én konto (Snapchat, Instagram, Google, Discord, Epic Games…).</p></aside>
+</section>
+<section data-title="Passnøkler: innlogging uten passord">
+  <img class="slide" src="lysbilder/09.jpg" alt="Passnøkler: innlogging uten passord" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://nsm.no/getfile.php/1314181-1734004986/NSM/Filer/Dokumenter/Rapporter/NSM%20Flerfaktorautentisering%20temarapport.pdf" target="_blank" rel="noopener" style="left:976px;top:576px;width:544px;height:136px" aria-label="https://nsm.no/getfile.php/1314181-1734004986/NSM/Filer/Dokumenter/Rapporter/NSM%20Flerfaktorautentisering%20temarapport.pdf (åpnes i ny fane)" title="https://nsm.no/getfile.php/1314181-1734004986/NSM/Filer/Dokumenter/Rapporter/NSM%20Flerfaktorautentisering%20temarapport.pdf"></a>
+  <div class="sr">Passnøkler: innlogging uten passord · Enheten lager et nøkkelpar: privat nøkkel blir hos deg, offentlig nøkkel hos tjenesten Du låser opp med fingeravtrykk, ansikt eller PIN Virker bare på den ekte nettsiden – falske sider får ingenting Lekker tjenestens database, finnes det ingen passord å stjele · Prøv selv Google, Microsoft og Apple-kontoer: Sikkerhet → Passnøkler → Opprett. Tar under ett minutt. · NSM: Flerfaktorautentisering Temarapport (PDF) · 9</div>
+  <aside class="notes"><p>Passnøkler (passkeys) er i ferd med å erstatte passord. Google, Apple, Microsoft og mange andre støtter dem allerede.</p>
+<p>Slik fungerer det (forenklet):<br>• Når du lager en passnøkkel, lager enheten din et nøkkelpar: en privat nøkkel som blir på enheten, og en offentlig nøkkel som tjenesten lagrer.<br>• Når du logger inn, låser du opp med fingeravtrykk, ansikt eller PIN, og enheten beviser at den har den private nøkkelen – uten å sende den.<br>• Passnøkkelen er knyttet til den ekte nettadressen. En falsk «g00gle»-side får ingenting – derfor kalles det phishing-resistent.<br>• Tjenesten lagrer bare den offentlige nøkkelen. Lekker databasen, kan ingen logge inn med den.</p>
+<p>Koblingen til kryptering-presentasjonen: dette er asymmetrisk kryptering i praksis.</p>
+<p>Ulempe: Mister du alle enhetene dine uten synkronisering eller reserveløsning, kan det bli vanskelig å komme inn igjen. Sørg for at passnøklene synkroniseres (iCloud, Google, passordbehandler) eller ha en reservemetode.</p>
+<p>Video: Computerphile «How Passkeys Work» (Mike Pound) er en god fordypning for interesserte.</p></aside>
+</section>
+<section data-title="Har passordet ditt allerede lekket?">
+  <img class="slide" src="lysbilder/10.jpg" alt="Har passordet ditt allerede lekket?" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://haveibeenpwned.com/" target="_blank" rel="noopener" style="left:80px;top:608px;width:736px;height:136px" aria-label="https://haveibeenpwned.com/ (åpnes i ny fane)" title="https://haveibeenpwned.com/"></a><a class="hot" href="https://www.verizon.com/business/resources/reports/dbir/" target="_blank" rel="noopener" style="left:80px;top:832px;width:1360px;height:48px" aria-label="Kilde: Verizon Data Breach Investigations Report 2025 (åpnes i ny fane)" title="https://www.verizon.com/business/resources/reports/dbir/"></a>
+  <div class="sr">Har passordet ditt allerede lekket? · Skriv inn e-postadressen din – aldri passordet ditt – Treff? Bytt passordet der, og overalt der du har brukt det samme. · haveibeenpwned.com Sjekk om e-posten din har vært i en datalekkasje · 32 % av innbrudd med menneskelig faktor skyldtes misbruk av stjålne innlogginger · Kilde: Verizon Data Breach Investigations Report 2025 · 10</div>
+  <aside class="notes"><p>Aktivitet (5 min): La elevene sjekke e-postadressen sin på haveibeenpwned.com. Tjenesten drives av sikkerhetsforskeren Troy Hunt og er mye brukt og anbefalt.</p>
+<p>Viktig å si:<br>• Skriv inn e-postadressen – ALDRI passordet ditt på slike sider.<br>• Får du treff, betyr det at en tjeneste du har brukt har hatt et datainnbrudd der din e-post var med. Bytt passordet på den tjenesten og alle steder der du har brukt samme passord.<br>• Dette er grunnen til at gjenbruk av passord er så farlig: kriminelle tester lekkede e-post/passord-kombinasjoner automatisk mot hundrevis av andre tjenester (credential stuffing).</p>
+<p>Kobling til statistikk: I Verizons Data Breach Investigations Report 2025 var misbruk av stjålne påloggingsopplysninger den største enkeltkategorien blant innbrudd som involverte et menneskelig element.</p>
+<p>Mange passordbehandlere og nettlesere varsler nå automatisk om lekkede passord – vis gjerne hvor dette ligger i Chrome/Edge/Safari.</p></aside>
+</section>
+<section data-title="KIT: de tre målene med informasjonssikkerhet">
+  <img class="slide" src="lysbilder/11.jpg" alt="KIT: de tre målene med informasjonssikkerhet" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">KIT: de tre målene med informasjonssikkerhet · Konfidensialitet Bare de som skal ha tilgang, får se informasjonen.  Brudd: noen leser meldingene dine eller en karakterliste lekker. · Integritet Informasjonen er riktig og ikke endret uten lov.  Brudd: en karakter endres, eller en faktura får nytt kontonummer. · Tilgjengelighet Systemene virker når vi trenger dem.  Brudd: DDoS-angrep eller løsepengevirus (Østre Toten 2021). · 11</div>
+  <aside class="notes"><p>KIT (engelsk: CIA – Confidentiality, Integrity, Availability) er grunnmodellen for informasjonssikkerhet. Alle sikkerhetstiltak handler om å beskytte en eller flere av disse.</p>
+<p>Konfidensialitet – bare de som skal ha tilgang, får tilgang. Brudd: noen leser meldingene dine, en karakterliste lekker, nakenbilder spres.<br>Integritet – informasjonen er riktig og ikke endret uten lov. Brudd: noen endrer en karakter, en falsk faktura med nytt kontonummer, et manipulert bilde.<br>Tilgjengelighet – informasjonen og systemene er der når vi trenger dem. Brudd: DDoS-angrep, løsepengevirus, strømbrudd i datasenteret.</p>
+<p>Norsk eksempel på tilgjengelighet: Østre Toten kommune ble rammet av løsepengevirus i januar 2021. Rundt 240 systemer ble utilgjengelige, og ansatte måtte gå tilbake til penn og papir. Det var også brudd på konfidensialitet, fordi data ble stjålet.</p>
+<p>Oppgave: Gi elevene tre hendelser og la dem plassere dem i K, I eller T (flere svar kan være riktige):<br>• Noen logger seg inn på Snapchat-kontoen din og leser meldinger (K)<br>• En elev endrer en karakter i et skolesystem (I)<br>• Skolens Wi-Fi er nede under heldagsprøve (T)</p></aside>
+</section>
+<section data-title="02">
+  <img class="slide" src="lysbilder/12.jpg" alt="02" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">02 · Hvordan spores vi på nett? · Informasjonskapsler, fingeravtrykk og kontoer</div>
+  <aside class="notes"><p>Overgang. Start med en kjapp gjennomgang: «Har dere noen gang snakket om noe og så fått reklame for det etterpå?» Det skyldes nesten alltid sporing av hva du søker, klikker og ser på – ikke at mobilen avlytter deg. Det er likevel en god inngang til temaet.</p></aside>
+</section>
+<section data-title="Fem måter du blir fulgt på">
+  <img class="slide" src="lysbilder/13.jpg" alt="Fem måter du blir fulgt på" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">Fem måter du blir fulgt på · Informasjonskapsler Tredjeparts-cookies følger deg på tvers av nettsteder. · Fingeravtrykk Skjerm, fonter og nettleser blir til en unik ID – også i privat modus. · Innlogging Er du logget inn, kobles aktiviteten til deg på alle enheter. · IP og posisjon Avslører omtrent hvor du er. GPS fra mobilen er helt presis. · Apper og annonse-ID Mobilen har en reklame-ID som apper kan dele. · Privat modus? Sletter bare spor på din enhet – nettsidene ser deg fortsatt. · 13</div>
+  <aside class="notes"><p>Gjennomgang av de vanligste sporingsmetodene:</p>
+<p>1. Informasjonskapsler (cookies): små tekstfiler nettsiden lagrer i nettleseren. Førsteparts-cookies husker handlekurven din. Tredjeparts-cookies fra annonsenettverk følger deg på tvers av nettsteder. Flere nettlesere blokkerer tredjeparts-cookies som standard.<br>2. Nettleserfingeravtrykk: nettsiden leser skjermstørrelse, fonter, språk, nettleserversjon, grafikkort osv. Kombinasjonen er ofte unik – og kan ikke slettes som en cookie. Virker også i privat modus.<br>3. Innlogging: Er du logget inn på Google/Meta/TikTok, kan de koble aktiviteten til deg uansett enhet. «Logg inn med Google»-knapper og «Like»-knapper på andre nettsider sender også data.<br>4. IP-adresse og posisjon: avslører omtrent hvor du er. Posisjonsdata fra mobilen er langt mer presis.<br>5. Apper og annonse-ID: mobilen har en egen reklame-ID som kan nullstilles eller begrenses.</p>
+<p>Privat/inkognito-modus sletter bare historikk og cookies på DIN enhet etter økta. Den skjuler deg ikke for nettsidene, skolen eller internettleverandøren.</p>
+<p>I EU/EØS krever personvernreglene (GDPR og ekomloven) samtykke for ikke-nødvendige cookies – derfor alle cookie-bannerne.</p></aside>
+</section>
+<section data-title="Aktivitet: hvor unik er nettleseren din?">
+  <img class="slide" src="lysbilder/14.jpg" alt="Aktivitet: hvor unik er nettleseren din?" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://coveryourtracks.eff.org/" target="_blank" rel="noopener" style="left:960px;top:208px;width:560px;height:144px" aria-label="https://coveryourtracks.eff.org/ (åpnes i ny fane)" title="https://coveryourtracks.eff.org/"></a>
+  <div class="sr">Aktivitet: hvor unik er nettleseren din? · 1 · Åpne coveryourtracks.eff.org · 2 · Trykk «Test your browser» · 3 · Les resultatet: blokkeres sporere? Er fingeravtrykket unikt? · 4 · Test i en annen nettleser og sammenlign · Cover Your Tracks EFF – test nettleseren din · Bonus på mobilen Innstillinger → Personvern → Posisjon. Hvilke apper har tilgang «alltid»? · 14</div>
+  <aside class="notes"><p>Aktivitet (10 min): Elevene går inn på coveryourtracks.eff.org (laget av Electronic Frontier Foundation) og trykker «Test your browser».</p>
+<p>Resultatet viser:<br>• Om nettleseren blokkerer sporingsannonser og usynlige sporere.<br>• Om nettleseren har et unikt fingeravtrykk – det vil si om du kan gjenkjennes uten cookies.</p>
+<p>Diskusjon etterpå:<br>• Hvor mange hadde et unikt fingeravtrykk? (Vanligvis nesten alle.)<br>• Prøv i en annen nettleser (f.eks. Firefox eller Brave) og sammenlign.<br>• Hvorfor er det paradoksalt at «spesielle» innstillinger og mange utvidelser kan gjøre deg MER unik?</p>
+<p>Bonus: Be elevene åpne innstillingene på mobilen og se hvilke apper som har tilgang til posisjon «alltid». Mange blir overrasket.</p></aside>
+</section>
+<section data-title="Dette kan du gjøre med sporing">
+  <img class="slide" src="lysbilder/15.jpg" alt="Dette kan du gjøre med sporing" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">Dette kan du gjøre med sporing · Avvis cookies «Avvis alle» skal være like enkelt som «Godta». · Sporingsbeskyttelse Bruk nettleser med innebygd blokkering, eller slå den på. · Sjekk app-tillatelser Posisjon, mikrofon, kamera og kontakter. · Se hva de vet Google «Min aktivitet» og Metas nedlasting av data. · 15</div>
+  <aside class="notes"><p>Konkrete tiltak elevene kan gjøre i dag. Poenget er ikke å bli usynlig – det er nesten umulig – men å redusere hvor mye som samles inn.</p>
+<p>• Cookie-banner: trykk «Avvis alle» / «Bare nødvendige». Det skal etter reglene være like enkelt som å godta.<br>• Velg en nettleser med innebygd sporingsbeskyttelse (Firefox, Safari, Brave) eller skru på streng sporingsbeskyttelse i Edge/Chrome.<br>• Logg ut av Google/Meta når du ikke bruker dem, eller bruk egne nettleserprofiler.<br>• Gå gjennom app-tillatelser jevnlig: posisjon, mikrofon, kamera, kontakter.<br>• iPhone: «Be apper om ikke å spore». Android: slett eller begrens annonse-ID.<br>• Se hva Google og Meta vet: Google «Min aktivitet» og Metas «Last ned informasjonen din». Elevene kan ha rett til innsyn i hva som er lagret om dem etter GDPR.</p></aside>
+</section>
+<section data-title="Refleksjon: hvor trygg er du?">
+  <img class="slide" src="lysbilder/16.jpg" alt="Refleksjon: hvor trygg er du?" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">Refleksjon: hvor trygg er du? · Har du lange, unike passord på alle viktige kontoer? · Har du slått på totrinnsbekreftelse der det er mulig? · Når du trenger hjelp – taster du inn passordet selv? · Skjuler du alltid tastingen av passord og PIN? · Bruker du passordbehandler eller passnøkler? · Hva er ÉN ting du skal fikse på kontoene dine? · 16</div>
+  <aside class="notes"><p>Individuell refleksjon (3–5 min). Elevene svarer for seg selv – ikke høyt.</p>
+<p>Etterpå: Be hver elev skrive ned ÉN ting de skal gjøre på egne kontoer (f.eks. slå på totrinn på Snapchat, installere passordbehandler, sjekke haveibeenpwned). Kan samles inn som exit-lapp.</p>
+<p>Merk: «Godt passordregime» betyr nå: lange, unike passord og passordbehandler – ikke hyppig bytting (jf. lysbildet om nye passordråd).</p></aside>
+</section>
+<section data-title="Gruppediskusjon: hacking av kontoer">
+  <img class="slide" src="lysbilder/17.jpg" alt="Gruppediskusjon: hacking av kontoer" width="1600" height="900" loading="lazy">
+  
+  <div class="sr">Gruppediskusjon: hacking av kontoer · Hva kan hackes? · Er noe verre å få hacket enn annet? · Hvilke konsekvenser kan det få? · Hvilke tiltak beskytter deg og dine opplysninger? · Hva gjør du hvis du blir hacket? · Hvorfor blir noen hackere? Hvem er de? · 17</div>
+  <aside class="notes"><p>Gruppearbeid (15 min), 3–4 elever per gruppe. Hver gruppe tar to spørsmål og presenterer kort.</p>
+<p>Stikkord til læreren:<br>• Hva kan hackes? Alt med innlogging: e-post, sosiale medier, spillkontoer, skolekontoer, smarthjem, bil.<br>• Verre enn andre? E-postkontoen er «hovednøkkelen» – med den kan man tilbakestille passord på alt annet. Bank og BankID har store konsekvenser.<br>• Konsekvenser: økonomisk tap, identitetstyveri, utpressing, at noen sender meldinger i ditt navn, tapte spillgjenstander.<br>• Tiltak: unike passord, passordbehandler, totrinn/passnøkler, oppdatering, ikke dele koder.<br>• Hvis du blir hacket: bytt passord fra en trygg enhet, logg ut alle økter, slå på totrinn, varsle venner, kontakt tjenesten. Ved økonomisk tap: kontakt banken og anmeld til politiet. Slettmeg.no hjelper hvis bilder eller informasjon om deg spres.<br>• Hvem blir hackere? Organiserte kriminelle (penger), statlige aktører (spionasje, påvirkning), aktivister, og ungdom som starter med juks i spill. Kobling til etikk og lovverk: datainnbrudd er straffbart etter straffeloven § 204.</p></aside>
+</section>
+<section data-title="Interaktivt: test deg selv">
+  <img class="slide" src="lysbilder/18.jpg" alt="Interaktivt: test deg selv" width="1600" height="900" loading="lazy">
+  <a class="hot" href="../../apper/kontosjekk/" target="_blank" rel="noopener" style="left:80px;top:200px;width:706px;height:136px" aria-label="https://olewol.github.io/datasikkerhet/apper/kontosjekk/ (åpnes i ny fane)" title="../../apper/kontosjekk/"></a><a class="hot" href="../../apper/kryptolab/#pw" target="_blank" rel="noopener" style="left:814px;top:200px;width:706px;height:136px" aria-label="https://olewol.github.io/datasikkerhet/apper/kryptolab/#pw (åpnes i ny fane)" title="../../apper/kryptolab/#pw"></a><a class="hot" href="https://phishingquiz.withgoogle.com/" target="_blank" rel="noopener" style="left:80px;top:365px;width:706px;height:136px" aria-label="https://phishingquiz.withgoogle.com/ (åpnes i ny fane)" title="https://phishingquiz.withgoogle.com/"></a><a class="hot" href="https://www.dubestemmer.no/" target="_blank" rel="noopener" style="left:814px;top:365px;width:706px;height:136px" aria-label="https://www.dubestemmer.no/ (åpnes i ny fane)" title="https://www.dubestemmer.no/"></a><a class="hot" href="https://coveryourtracks.eff.org/" target="_blank" rel="noopener" style="left:80px;top:530px;width:706px;height:136px" aria-label="https://coveryourtracks.eff.org/ (åpnes i ny fane)" title="https://coveryourtracks.eff.org/"></a><a class="hot" href="https://haveibeenpwned.com/" target="_blank" rel="noopener" style="left:814px;top:530px;width:706px;height:136px" aria-label="https://haveibeenpwned.com/ (åpnes i ny fane)" title="https://haveibeenpwned.com/"></a>
+  <div class="sr">Interaktivt: test deg selv · Kontosjekk Phishing-detektiv, totrinn og KIT · Kryptolab: passordstyrke Hvor lang tid tar rå kraft? · Jigsaw Phishing Quiz Ekte eller phishing? (engelsk) · Du bestemmer (Datatilsynet/Udir) Personvern og digitale spor · Cover Your Tracks (EFF) Test sporing i nettleseren · Have I Been Pwned Sjekk datalekkasjer · 18</div>
+  <aside class="notes"><p>Interaktive aktiviteter som passer til temaet. Velg én eller flere, alt etter tid:</p>
+<p>• Kontosjekk (laget til opplegget): Phishing-detektiv med åtte oppdiktede meldinger der elevene klikker på varseltegn, sortering av vet/har/er, «Er dette totrinn?» og KIT-sortering. Poeng lagres i nettleseren.<br>• Kryptolab – modulen «Passordstyrke» viser hvor lang tid rå kraft bruker på ulike passord.<br>Begge ligger på nettstedet https://olewol.github.io/datasikkerhet/ sammen med presentasjonene.<br>• Jigsaw Phishing Quiz (Google): kort quiz der elevene avgjør om e-poster er ekte eller phishing. På engelsk – fint å gjøre i par.<br>• Du bestemmer (Datatilsynet og Udir): undervisningsopplegg for ungdomsskole og videregående om personvern, digitale spor, sosial på nett og uønskede hendelser – med fakta, filmer og oppgaver.<br>• Cover Your Tracks (EFF): test hvor sporbar nettleseren er.<br>• Have I Been Pwned: sjekk om e-postadressen har vært med i en datalekkasje.</p>
+<p>Husk å minne elevene på aldri å skrive inn ekte passord på nettsider som «tester» passord.</p></aside>
+</section>
+<section data-title="Fagstoff og oppgaver på NDLA">
+  <img class="slide" src="lysbilder/19.jpg" alt="Fagstoff og oppgaver på NDLA" width="1600" height="900" loading="lazy">
+  <a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/hvordan-autentiserer-vi-oss/c1dda89b6d" target="_blank" rel="noopener" style="left:80px;top:200px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/hvordan-autentiserer-vi-oss/c1dda89b6d (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/hvordan-autentiserer-vi-oss/c1dda89b6d"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/oppgaver-om-autentisering/56ef1dc75c" target="_blank" rel="noopener" style="left:814px;top:200px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/oppgaver-om-autentisering/56ef1dc75c (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/oppgaver-om-autentisering/56ef1dc75c"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/hvordan-lager-vi-gode-passord/889aaa06c9" target="_blank" rel="noopener" style="left:80px;top:357px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/hvordan-lager-vi-gode-passord/889aaa06c9 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/hvordan-lager-vi-gode-passord/889aaa06c9"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/flerfaktor-palogging/d1c9072167" target="_blank" rel="noopener" style="left:814px;top:357px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/flerfaktor-palogging/d1c9072167 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/flerfaktor-palogging/d1c9072167"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/konfidensialitet-integritet-og-tilgjengelighet/bfa554f38c" target="_blank" rel="noopener" style="left:80px;top:514px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/konfidensialitet-integritet-og-tilgjengelighet/bfa554f38c (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/konfidensialitet-integritet-og-tilgjengelighet/bfa554f38c"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/hvordan-spores-vi-pa-nett/65c1a779fb" target="_blank" rel="noopener" style="left:814px;top:514px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/hvordan-spores-vi-pa-nett/65c1a779fb (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/hvordan-spores-vi-pa-nett/65c1a779fb"></a><a class="hot" href="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/reflekter-over-sosiale-medier-og-personvern/9840cd5c70" target="_blank" rel="noopener" style="left:80px;top:670px;width:706px;height:128px" aria-label="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/reflekter-over-sosiale-medier-og-personvern/9840cd5c70 (åpnes i ny fane)" title="https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/reflekter-over-sosiale-medier-og-personvern/9840cd5c70"></a><a class="hot" href="https://nettvett.no/" target="_blank" rel="noopener" style="left:814px;top:670px;width:706px;height:128px" aria-label="https://nettvett.no/ (åpnes i ny fane)" title="https://nettvett.no/"></a>
+  <div class="sr">Fagstoff og oppgaver på NDLA · Hvordan autentiserer vi oss? NDLA · fagstoff · Oppgaver om autentisering NDLA · oppgave · Hvordan lager vi gode passord? NDLA · fagstoff · Flerfaktor-pålogging NDLA · fagstoff med video · Konfidensialitet, integritet og tilgjengelighet NDLA · fagstoff · Hvordan spores vi på nett? NDLA · fagstoff · Reflekter over sosiale medier og personvern NDLA · oppgave · Nettvett.no og Slettmeg.no Råd og hjelp fra NorSIS/NSM · 19</div>
+  <aside class="notes"><p>Alle lenkene går til NDLA, Teknologiforståelse (IM-IKM vg1), emnene Datasikkerhet og Personvern. Fagstoffet passer som lekse, fordypning eller for elever som var borte.</p>
+<p>Forslag:<br>• Før økta: «Hvordan autentiserer vi oss?» som forberedelse.<br>• Etter økta: «Oppgaver om autentisering» som individuelt arbeid.<br>• Fordypning: «Hvordan lager vi gode passord?» og «Flerfaktor-pålogging».<br>• Sporing: «Hvordan spores vi på nett?» + oppgaven «Reflekter over sosiale medier og personvern».</p>
+<p>Merk: NDLA-artikler oppdateres fortløpende. Sjekk at rådene om passord stemmer med lysbildet om nye passordråd (NIST 2025).</p></aside>
+</section>
+</div>
+</div>
+<script src="../../vendor/reveal/reveal.js"></script>
+<script src="../../vendor/reveal/notes.js"></script>
+<script>
+{
+const receiver = /receiver/.test(location.search) || window.self !== window.top;
+if (receiver) document.body.classList.add("receiver");
+Reveal.initialize({
+  width: 1600, height: 900, margin: 0, minScale: 0.1, maxScale: 3, center: false,
+  hash: true, slideNumber: "c/t", controls: true, progress: true, transition: "fade", backgroundTransition: "none",
+  plugins: [RevealNotes],
+});
+const msg = (t, ms = 5000) => { const m = document.getElementById("msg"); m.textContent = t; m.style.display = "block"; clearTimeout(msg.t); msg.t = setTimeout(() => m.style.display = "none", ms); };
+document.getElementById("bNotes").onclick = () => { const p = Reveal.getPlugin("notes"); if (p && p.open) p.open(); else msg("Trykk S for å åpne presentatørvisningen."); };
+document.getElementById("bFull").onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => msg("Fullskjerm ble stoppet av nettleseren. Trykk F.")); };
+document.getElementById("bScreen").onclick = async () => {
+  if (!("getScreenDetails" in window)) { msg("Nettleseren støtter ikke automatisk flytting. Dra vinduet til skjerm 2 og trykk F. (Chrome og Edge støtter knappen.)", 8000); return; }
+  try {
+    const d = await window.getScreenDetails();
+    const other = d.screens.find(s => s !== d.currentScreen) || d.screens.find(s => !s.isPrimary);
+    if (!other || d.screens.length < 2) { msg("Fant bare én skjerm. Koble til skjerm 2 og velg «Utvid» (Win + P)."); return; }
+    await document.documentElement.requestFullscreen({ screen: other });
+  } catch (e) { msg("Tillatelsen er gitt – trykk «Vis på skjerm 2» én gang til. Virker det ikke: dra vinduet til skjerm 2 og trykk F.", 8000); }
+};
+const help = document.getElementById("help");
+document.getElementById("bHelp").onclick = () => { help.classList.add("on"); document.getElementById("helpClose").focus(); };
+document.getElementById("helpClose").onclick = () => help.classList.remove("on");
+help.onclick = (e) => { if (e.target === help) help.classList.remove("on"); };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") help.classList.remove("on"); }, true);
+if (!receiver) { document.body.classList.add("idle-off"); setTimeout(() => document.body.classList.remove("idle-off"), 4000); }
+}
+</script>
+</body>
+</html>

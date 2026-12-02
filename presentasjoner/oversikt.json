@@ -1,0 +1,32 @@
+[
+ {
+  "slug": "1-kontoer-passord-sporing",
+  "title": "Kontoer, passord og sporing",
+  "slides": 19,
+  "pptx": "filer/Datasikkerhet 1 - Kontoer, passord og sporing.pptx"
+ },
+ {
+  "slug": "2-skadelig-programvare",
+  "title": "Skadelig programvare",
+  "slides": 18,
+  "pptx": "filer/Datasikkerhet 2 - Skadelig programvare.pptx"
+ },
+ {
+  "slug": "3-grunnprinsipper-risiko-sletting",
+  "title": "Grunnprinsipper, risiko, sletting og organisasjoner",
+  "slides": 20,
+  "pptx": "filer/Datasikkerhet 3 - Grunnprinsipper, risiko, sletting og organisasjoner.pptx"
+ },
+ {
+  "slug": "4-kryptering",
+  "title": "Kryptering",
+  "slides": 16,
+  "pptx": "filer/Datasikkerhet 4 - Kryptering.pptx"
+ },
+ {
+  "slug": "5-kryptering-ovinger",
+  "title": "Kryptering – praktiske øvinger",
+  "slides": 17,
+  "pptx": "filer/Datasikkerhet 5 - Kryptering, praktiske øvinger.pptx"
+ }
+]

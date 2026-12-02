@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angrepet! – hendelsesspill om skadevare</title>
+<link rel="stylesheet" href="../felles.css">
+<style>
+:root{--bg:#121316;--panel:#1C1D22;--ink:#F1F1F3;--muted:#A1A1AA;--accent:#F43F5E;--accent-ink:#FFFFFF;--line:#33343C}
+.screen{font-family:"Cascadia Mono",Consolas,"Courier New",monospace;background:#0A0A0C;border:1px solid #3F1D24;border-radius:14px;padding:18px;color:#FCA5A5;font-size:15px;white-space:pre-wrap}
+.time{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.04em}
+.meter{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 0}
+.meter div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px}
+.meter b{font-size:18px;color:var(--accent);margin-left:6px}
+.choice.right{border-color:#22c55e;background:rgba(34,197,94,.12)}
+.choice.mid{border-color:#f59e0b;background:rgba(245,158,11,.12)}
+.choice.wrong{border-color:#ef4444;background:rgba(239,68,68,.12)}
+.store{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.store label{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.store input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin-top:2px}
+.store small{display:block;color:var(--muted)}
+.rule{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rule b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:2px solid var(--line);flex:none}
+.rule.yes b{border-color:#22c55e;color:#22c55e}.rule.no b{border-color:#ef4444;color:#ef4444}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Angrepet!</b><span>Hendelsesspill om skadevare</span></div>
+  <div style="display:flex;gap:8px;align-items:center"><span class="score" id="score" aria-live="polite"></span><a class="home" href="../../">← Alle ressurser</a></div>
+</header>
+<nav class="tabs" aria-label="Aktiviteter">
+  <button data-t="spill">1 · Hendelsesspill</button>
+  <button data-t="match">2 · Hvilken skadevare?</button>
+  <button data-t="backup">3 · Backup-planleggeren</button>
+</nav>
+<main>
+
+<section id="spill">
+  <h1>Mandag morgen: skolen er rammet</h1>
+  <p class="lead">Du er IT-ansvarlig på en videregående skole. Ta åtte valg mens angrepet utvikler seg. Hvert valg har konsekvenser – og du får forklaring underveis. Scenarioet er oppdiktet, men bygger på erfaringer fra ekte hendelser.</p>
+  <div id="game"></div>
+</section>
+
+<section id="match">
+  <h1>Hvilken skadevare er det?</h1>
+  <p class="lead">Les beskrivelsen og velg riktig type skadevare.</p>
+  <div id="mQuiz"></div>
+</section>
+
+<section id="backup">
+  <h1>Backup-planleggeren</h1>
+  <p class="lead">3-2-1-regelen: <b>3</b> kopier av dataene, på <b>2</b> ulike lagringstyper, og <b>1</b> kopi et annet sted eller frakoblet. Velg hvor du lagrer skoleprosjektet og bildene dine – og se om planen holder mot et løsepengevirus.</p>
+  <div class="card">
+    <div class="store" id="bStore"></div>
+  </div>
+  <div class="card" id="bResult" aria-live="polite"></div>
+  <div class="btns"><button class="btn ghost" id="resetAll">Nullstill alle poeng</button></div>
+</section>
+
+</main>
+<footer>Laget for Vg1 IT og medieproduksjon · Fremgangen lagres bare i denne nettleseren</footer>
+<script src="../felles.js"></script>
+<script>
+{
+App.init("ds-angrepet", { spill: 1, match: 1, backup: 1 });
+
+/* ---------- Hendelsesspill ---------- */
+const STEPS = [
+  { time: "07:40", sit: "Resepsjonen ringer: «Flere PC-er viser en rød skjerm. Det står at alle filer er kryptert, og at vi må betale 5 bitcoin innen 72 timer.»",
+    screen: "!!! ALLE FILENE DINE ER KRYPTERT !!!\nBetal 5 BTC innen 72:00:00 for å få nøkkelen.\nPrøver du å gjenopprette filene, slettes nøkkelen.",
+    q: "Hva gjør du først?", opts: [
+      { t: "Kobler berørte maskiner og servere fra nettverket (isolerer), men lar dem stå på", p: 2, fb: "Riktig. Isolering stopper spredningen. Maskinene står på, slik at spor i minnet kan sikres." },
+      { t: "Slår av og på alle PC-ene for å se om det hjelper", p: 0, fb: "Omstart stopper ikke spredningen, og du kan miste spor som etterforskere trenger." },
+      { t: "Skriver til angriperne for å spørre hva det koster å få filene tilbake raskt", p: 0, fb: "Kontakt med angriperne er en beslutning for ledelsen og politiet – ikke det første du gjør." } ] },
+  { time: "07:55", sit: "Spredningen ser ut til å ha stoppet. Rektor er på vei inn.", q: "Hvem varsler du?", opts: [
+      { t: "Ledelsen, og setter i gang skolens beredskapsplan for IT-hendelser", p: 2, fb: "Bra. Ledelsen eier krisen. En plan med roller og ansvar gjør at alle vet hva de skal gjøre." },
+      { t: "Ingen ennå – du vil vite mer før du sier noe", p: 0, fb: "Tidlig varsling er avgjørende. Andre kan være rammet uten å vite det." },
+      { t: "Legger ut en advarsel i skolens sosiale medier", p: 1, fb: "Elever og foresatte må få beskjed, men først etter at ledelsen har vurdert situasjonen. Kommunikasjon skal være koordinert." } ] },
+  { time: "08:30", sit: "Det er klart at angrepet er alvorlig. Dere trenger hjelp utenfra.", q: "Hvor henter du hjelp?", opts: [
+      { t: "Fylkeskommunens IT, Nasjonalt cybersikkerhetssenter (NSM) og politiet (Kripos NC3)", p: 2, fb: "Riktig. NCSC i NSM bistår med håndtering, og NC3 ved Kripos har en døgnåpen desk for tidskritiske varsler." },
+      { t: "Laster ned et «gratis dekrypteringsprogram» fra et forum", p: 0, fb: "Ukjente programmer kan være ny skadevare. Det finnes seriøse dekrypteringsverktøy (No More Ransom-prosjektet), men det vurderes av fagfolk." },
+      { t: "Spør en elev som er flink med data", p: 0, fb: "Velment, men en alvorlig hendelse krever profesjonell hendelseshåndtering og dokumentasjon." } ] },
+  { time: "10:00", sit: "Ledelsen spør om dere skal betale. Kravet tilsvarer flere hundre tusen kroner.", q: "Hva anbefaler du?", opts: [
+      { t: "Ikke betale – gjenopprett fra frakoblede sikkerhetskopier", p: 2, fb: "Riktig. Det er ingen garanti for at du får nøkkelen, og betaling finansierer nye angrep. Hydro betalte ikke og gjenopprettet fra backup." },
+      { t: "Betale – det er raskest", p: 0, fb: "Du kan betale og likevel ikke få dataene, og du kan bli et mål igjen." },
+      { t: "Forhandle ned prisen og betale halvparten", p: 0, fb: "Problemet er det samme: Ingen garanti, og pengene går til kriminelle." } ] },
+  { time: "11:30", sit: "Loggene viser at angriperne lastet ned en mappe med elevopplysninger før krypteringen.", q: "Hva med personopplysningene?", opts: [
+      { t: "Melde avviket til Datatilsynet innen 72 timer og informere de berørte", p: 2, fb: "Riktig. Personvernforordningen (GDPR) krever melding til Datatilsynet innen 72 timer etter at man ble klar over bruddet, når det er risiko for de berørte." },
+      { t: "Ikke nødvendig – dataene var jo kryptert av angriperne", p: 0, fb: "Angriperne kopierte dataene først. De kan publisere eller misbruke dem." },
+      { t: "Vente til politiet er ferdig med etterforskningen", p: 0, fb: "Fristen på 72 timer gjelder uansett. Politiet og Datatilsynet har ulike roller." } ] },
+  { time: "13:00", sit: "Noen i ledelsen lurer på om det er vits i å anmelde, siden angriperne trolig sitter i utlandet.", q: "Anmelde?", opts: [
+      { t: "Ja – anmeld til politiet", p: 2, fb: "Riktig. Anmeldelser gir politiet et bedre bilde av trusselen og kan hjelpe andre. Få virksomheter anmelder i dag – det gjør det vanskeligere å stoppe angriperne." },
+      { t: "Nei – det nytter ikke", p: 0, fb: "Selv om gjerningspersonene er i utlandet, samarbeider politiet internasjonalt, og informasjonen kan stoppe nye angrep." } ] },
+  { time: "15:00", sit: "Foresatte ringer, og en lokalavis spør hva som har skjedd.", q: "Hvordan kommuniserer skolen?", opts: [
+      { t: "Åpent og faktabasert: hva vi vet, hva vi gjør, og når det kommer mer informasjon", p: 2, fb: "Riktig. Åpenhet bygger tillit. Hydro holdt pressekonferanser og ble et eksempel på god krisekommunikasjon." },
+      { t: "«Ingen kommentar» til saken er løst", p: 0, fb: "Taushet skaper rykter og mistillit – særlig når elevers data kan være på avveie." },
+      { t: "Sier at alt er under kontroll", p: 0, fb: "Å love mer enn du vet, svekker tilliten når sannheten kommer fram." } ] },
+  { time: "Uka etter", sit: "Systemene er gjenopprettet fra backup. Ledelsen vil sikre at det ikke skjer igjen.", q: "Hva er viktigst nå?", opts: [
+      { t: "Finne ut hvordan angriperne kom inn, tette hullet, evaluere og øve på planen", p: 2, fb: "Riktig. Det fjerde grunnprinsippet til NSM er «håndtere og gjenopprette» – og å lære av hendelser." },
+      { t: "Kjøpe et dyrere antivirusprogram og gå videre", p: 0, fb: "Uten å vite hvordan de kom inn, kan det skje igjen – for eksempel via et stjålet passord eller et hull som ikke er tettet." },
+      { t: "Gi skylden til den som klikket på lenken", p: 0, fb: "Å lete etter syndebukker gjør at folk slutter å si fra. Bygg en kultur der det er trygt å melde fra raskt." } ] },
+];
+let gi = 0, gp = 0;
+const MAX = STEPS.reduce((a, s) => a + Math.max(...s.opts.map(o => o.p)), 0);
+function drawGame() {
+  const g = document.getElementById("game");
+  if (gi >= STEPS.length) {
+    const pct = gp / MAX, verdict = pct >= .85 ? "Profesjonell håndtering. Skolen kom seg raskt på beina, og tilliten er intakt." : pct >= .55 ? "Greit håndtert, men noen valg gjorde krisen større enn nødvendig. Se på forklaringene igjen." : "Krisen ble verre av valgene som ble tatt. Prøv igjen – og tenk: isoler, varsle, ikke betal, gjenopprett, lær.";
+    g.innerHTML = `<div class="card"><h2 style="margin-top:0">Hendelsen er over</h2><div class="meter"><div>Poeng<b>${gp} / ${MAX}</b></div></div><p>${verdict}</p>
+      <p><b>Huskeregel:</b> Isoler → varsle → hent hjelp → ikke betal → gjenopprett → meld avvik → anmeld → kommuniser → lær.</p>
+      <div class="btns"><button class="btn" id="gAgain">Spill på nytt</button></div></div>`;
+    document.getElementById("gAgain").onclick = () => { gi = 0; gp = 0; drawGame(); };
+    App.record("spill", gp, MAX); return;
+  }
+  const s0 = STEPS[gi]; const s = { ...s0, opts: s0.opts.slice().sort(() => Math.random() - .5) };
+  g.innerHTML = `<div class="progress" aria-hidden="true"><i style="width:${100 * gi / STEPS.length}%"></i></div>
+    <div class="card"><div class="time">KL. ${s.time} · VALG ${gi + 1} AV ${STEPS.length}</div>
+    <p style="font-size:17px">${s.sit}</p>${s.screen ? `<div class="screen" role="img" aria-label="Løsepengekrav på skjermen">${s.screen}</div>` : ""}
+    <h2>${s.q}</h2><div>${s.opts.map((o, k) => `<button class="choice" data-k="${k}">${o.t}</button>`).join("")}</div><div id="gFb" aria-live="polite"></div>
+    <div class="meter"><div>Poeng så langt<b>${gp}</b></div></div></div>`;
+  g.querySelectorAll(".choice").forEach(b => b.onclick = () => {
+    if (g.dataset.lock === "1") return; g.dataset.lock = "1";
+    const o = s.opts[+b.dataset.k]; gp += o.p;
+    b.classList.add(o.p === 2 ? "right" : o.p === 1 ? "mid" : "wrong");
+    if (o.p < 2) g.querySelectorAll(".choice").forEach((x, k) => { if (s.opts[k].p === 2) x.classList.add("right"); });
+    document.getElementById("gFb").innerHTML = `<div class="feedback">${o.p === 2 ? '<span class="ok">Godt valg.</span>' : o.p === 1 ? '<span style="color:#f59e0b;font-weight:600">Delvis.</span>' : '<span class="bad">Dårlig valg.</span>'} ${o.fb}</div><div class="btns"><button class="btn" id="gNext">${gi + 1 < STEPS.length ? "Fortsett" : "Se resultat"}</button></div>`;
+    document.getElementById("gNext").onclick = () => { g.dataset.lock = "0"; gi++; drawGame(); };
+  });
+}
+drawGame();
+
+/* ---------- Match ---------- */
+const T = ["Virus", "Orm", "Trojaner", "Løsepengevirus", "Spionvare", "Passordtyv (infostealer)", "Reklamevare", "Botnett"];
+const mk = (q, right, fb) => { let o = [right, ...T.filter(t => t !== right).sort(() => Math.random() - .5).slice(0, 3)].sort(() => Math.random() - .5); return { q, opts: o.map(t => ({ t, ok: t === right, fb })) }; };
+App.quiz(document.getElementById("mQuiz"), [
+  mk("Du laster ned et «gratis» juksprogram til et spill. Etter noen dager er Discord-, Steam- og e-postkontoen din kapret.", "Passordtyv (infostealer)", "Passordtyver stjeler lagrede passord og innloggingsøkter fra nettleseren – ofte via juks, cracks og mods."),
+  mk("Alle filene på skolens server får ny filendelse, og en melding krever betaling for å låse dem opp.", "Løsepengevirus", "Løsepengevirus krypterer filer og krever løsepenger."),
+  mk("Skadevaren sprer seg automatisk fra maskin til maskin i nettverket, uten at noen klikker på noe.", "Orm", "En orm sprer seg selv via nettverket. WannaCry var en orm."),
+  mk("Et program later som det er en nyttig PDF-leser, men åpner en bakdør for angripere.", "Trojaner", "En trojaner later som den er nyttig, men skjuler noe skadelig."),
+  mk("Nettleseren har fått ny startside, og det dukker opp reklame overalt.", "Reklamevare", "Reklamevare (adware) viser uønsket reklame og endrer nettleseren."),
+  mk("Tusenvis av smart-TV-er og nettverkskameraer brukes samtidig til å overbelaste en nettside.", "Botnett", "Et botnett er mange kaprede enheter som styres sammen, for eksempel til DDoS-angrep."),
+  mk("En app på mobilen sender i hemmelighet meldingene og posisjonen din til en annen person.", "Spionvare", "Spionvare overvåker hva du gjør. Varianten som installeres på en partners mobil kalles stalkerware."),
+  mk("Skadelig kode fester seg til andre programfiler og sprer seg når de kjøres.", "Virus", "Et virus trenger en vertsfil og sprer seg når den kjøres."),
+], "match");
+
+/* ---------- Backup ---------- */
+const OPTS = [
+  { id: "pc", t: "Harddisken i PC-en", d: "Originalen – der du jobber", media: "intern", off: false, online: true },
+  { id: "ext", t: "Ekstern disk som alltid står tilkoblet", d: "Kopieres automatisk hver natt", media: "ekstern", off: false, online: true },
+  { id: "extoff", t: "Ekstern disk du kobler fra etter kopiering", d: "Oppbevares i skuffen hjemme", media: "ekstern", off: false, online: false },
+  { id: "cloud", t: "Skylagring med versjonshistorikk", d: "For eksempel OneDrive eller iCloud", media: "sky", off: true, online: true },
+  { id: "usb", t: "Minnepinne i sekken", d: "Kopierer innimellom", media: "minnepinne", off: true, online: false },
+  { id: "gran", t: "Disk hos besteforeldre", d: "Oppdateres en gang i måneden", media: "ekstern", off: true, online: false },
+];
+const box = document.getElementById("bStore");
+box.innerHTML = OPTS.map(o => `<label><input type="checkbox" value="${o.id}" ${o.id === "pc" ? "checked disabled" : ""}><span><b>${o.t}</b><small>${o.d}</small></span></label>`).join("");
+function evalBackup() {
+  const sel = OPTS.filter(o => box.querySelector(`[value="${o.id}"]`).checked);
+  const copies = sel.length, media = new Set(sel.map(o => o.media)).size, off = sel.some(o => o.off);
+  const safe = sel.some(o => o.id !== "pc" && !o.online), cloudVer = sel.some(o => o.id === "cloud");
+  const r = (ok, n, t) => `<div class="rule ${ok ? "yes" : "no"}"><b>${n}</b><span>${t}</span></div>`;
+  const all = copies >= 3 && media >= 2 && off;
+  document.getElementById("bResult").innerHTML =
+    r(copies >= 3, "3", `kopier: du har ${copies}`) + r(media >= 2, "2", `lagringstyper: du har ${media}`) + r(off, "1", off ? "kopi et annet sted: ja" : "kopi et annet sted: nei") +
+    `<p style="margin-top:14px"><b>Løsepengevirus-testen:</b> ${safe ? "Minst én kopi er frakoblet, så den kan ikke krypteres av viruset." : cloudVer ? "Alle kopiene er tilkoblet. Skylagring med versjonshistorikk kan redde deg, men en frakoblet kopi er tryggere." : "Alle kopiene er tilkoblet. Et løsepengevirus kan kryptere alt – også backupen. Slik gikk det i Østre Toten."}</p>` +
+    (all && (safe || cloudVer) ? '<p class="ok">Planen holder etter 3-2-1-regelen.</p>' : '<p class="bad">Planen holder ikke helt ennå.</p>') +
+    `<p style="color:var(--muted);font-size:14px;margin:0">Husk: En backup du aldri har prøvd å hente noe tilbake fra, er ikke testet.</p>`;
+  if (all && safe) App.record("backup", 1, 1);
+}
+box.querySelectorAll("input").forEach(i => i.onchange = evalBackup); evalBackup();
+document.getElementById("resetAll").onclick = () => { App.reset(); location.reload(); };
+}
+</script>
+</body>
+</html>

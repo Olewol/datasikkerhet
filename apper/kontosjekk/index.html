@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontosjekk – svindel, innlogging og KIT</title>
+<link rel="stylesheet" href="../felles.css">
+<style>
+:root{--bg:#F4F5FB;--panel:#FFFFFF;--ink:#1E1B3A;--muted:#5B587A;--accent:#4F46E5;--accent-ink:#FFFFFF;--line:#DADCF0}
+.msg{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:10px}
+.msg .from{font-size:13px;color:var(--muted);margin-bottom:6px}
+.msg .from b{color:var(--ink)}
+.kind{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;color:#fff;background:#6B6894;border-radius:6px;padding:2px 8px;margin-right:8px}
+.flag{cursor:pointer;border-radius:4px;padding:0 2px;border-bottom:2px dotted #9A97C2}
+.flag:hover{background:#ECEBFD}
+.flag.hit{background:#FDE68A;border-bottom-color:#D97706}
+.flag.miss{background:#FEE2E2;border-bottom-color:#DC2626}
+.dec{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ex{font-size:15px}
+.ex li{margin:4px 0}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Kontosjekk</b><span>Svindel, innlogging og KIT</span></div>
+  <div style="display:flex;gap:8px;align-items:center"><span class="score" id="score" aria-live="polite"></span><a class="home" href="../../">← Alle ressurser</a></div>
+</header>
+<nav class="tabs" aria-label="Aktiviteter">
+  <button data-t="phish">1 · Phishing-detektiv</button>
+  <button data-t="faktor">2 · Vet, har eller er?</button>
+  <button data-t="totrinn">3 · Er dette totrinn?</button>
+  <button data-t="kit">4 · KIT-sortering</button>
+</nav>
+<main>
+
+<section id="phish">
+  <h1>Phishing-detektiv</h1>
+  <p class="lead">Les hver melding. Klikk på det som virker mistenkelig, og avgjør om meldingen er ekte eller svindel. Alle avsendere og nettadresser er oppdiktet.</p>
+  <div class="progress" aria-hidden="true"><i id="pProg"></i></div>
+  <div class="card" id="pCard"></div>
+</section>
+
+<section id="faktor">
+  <h1>Vet, har eller er?</h1>
+  <p class="lead">Totrinnsbekreftelse betyr at du bruker minst to <b>forskjellige</b> typer bevis. Sorter kortene i riktig kategori.</p>
+  <div class="card" id="fGame"></div>
+</section>
+
+<section id="totrinn">
+  <h1>Er dette totrinnsbekreftelse?</h1>
+  <p class="lead">Avgjør om innloggingen bruker to forskjellige faktorer – eller bare to ting av samme type.</p>
+  <div id="tQuiz"></div>
+</section>
+
+<section id="kit">
+  <h1>KIT-sortering</h1>
+  <p class="lead">Hvilket sikkerhetsmål er brutt? Konfidensialitet (hvem kan se), integritet (er det riktig og uendret) eller tilgjengelighet (virker det når vi trenger det)? Noen hendelser bryter flere – velg det viktigste.</p>
+  <div class="card" id="kGame"></div>
+  <div class="btns"><button class="btn ghost" id="resetAll">Nullstill alle poeng</button></div>
+</section>
+
+</main>
+<footer>Laget for Vg1 IT og medieproduksjon · Fremgangen lagres bare i denne nettleseren</footer>
+<script src="../felles.js"></script>
+<script>
+{
+App.init("ds-kontosjekk", { phish: 1, faktor: 1, totrinn: 1, kit: 1 });
+
+/* ---------- Phishing ---------- */
+// [[tekst|forklaring]] = mistenkelig del. Uten markering = nøytral tekst.
+const MSGS = [
+  { kind: "SMS", from: "Pakkeposten", body: "Pakken din kunne ikke leveres. [[Betal 29 kr i tollgebyr|Et lite beløp får deg til å senke garden – målet er kortopplysningene dine.]] [[innen 24 timer|Hastverk er et klassisk knep.]], ellers returneres den: [[pakkeposten-levering.co/betal|Domenet ligner, men er ikke det offisielle. Skriv inn adressen selv eller bruk appen.]]", scam: true, why: "Svindel. Lite beløp, hastverk og en falsk nettadresse. Sjekk sendingen i den offisielle appen i stedet." },
+  { kind: "E-post", from: "Fjordbank Sikkerhet &lt;sikkerhet@[[fjordbank-kundeservice.net|Avsenderdomenet er ikke bankens eget.]]&gt;", body: "Kjære kunde. [[Kontoen din er midlertidig sperret|Trusler og frykt skal få deg til å handle uten å tenke.]] på grunn av uvanlig aktivitet. [[Logg inn med BankID via lenken under|En bank ber aldri om innlogging via lenke i e-post eller SMS.]] for å åpne kontoen igjen.", scam: true, why: "Svindel. Banker ber aldri om innlogging via lenke. Gå inn i nettbanken eller appen selv." },
+  { kind: "Teams", from: "Kontaktlærer (skolens Teams)", body: "Hei! Husk innleveringen på fredag. Oppgaven ligger i Teams under Oppgaver, som vanlig. Si fra hvis noe er uklart.", scam: false, why: "Trolig ekte. Ingen lenke, ingen hastverk, ingen forespørsel om passord – og du blir bedt om å gå til stedet selv." },
+  { kind: "Chat i spill", from: "Gratisgaver_2000", body: "Gratulerer! Du er valgt ut til å få [[5000 gratis mynter|For godt til å være sant.]] i spillet. [[Logg inn med spillkontoen din her|De er ute etter brukernavn og passord.]]: [[gratis-mynter-gave.xyz|Ukjent domene som ikke tilhører spillet.]]", scam: true, why: "Svindel. «Gratis»-tilbud som krever innlogging på en annen side er en vanlig måte å stjele spillkontoer på." },
+  { kind: "SMS", from: "Ukjent nummer", body: "[[Hei mamma, jeg har mistet mobilen|Du kan ikke sjekke hvem som skriver – ring det gamle nummeret.]], dette er nytt nummer. [[Kan du overføre 4000 kr til en regning?|Penger til en ukjent konto.]] [[Det haster!|Hastverk igjen.]]", scam: true, why: "Svindel («Hei mamma»-svindel). Ring alltid det kjente nummeret, eller still et spørsmål bare den ekte personen kan svare på." },
+  { kind: "E-post", from: "IT-støtte &lt;it@[[skolen-support.com|Ikke skolens offisielle domene.]]&gt;", body: "[[Passordet ditt utløper i dag.|Moderne råd sier at passord ikke skal kreve jevnlig bytte – og IT-avdelingen ber deg aldri skrive det i et skjema fra en e-post.]] Behold det samme passordet ved å [[bekrefte det her|Et skjema som ber om passordet ditt.]].", scam: true, why: "Svindel. Ingen seriøs IT-avdeling ber deg «bekrefte» passordet i et skjema fra en lenke." },
+  { kind: "E-post", from: "Strømmeflix &lt;kvittering@strommeflix-billing.com&gt;", body: "Kvittering: Abonnementet ditt er fornyet for 149 kr. Hvis du ikke kjenner igjen dette, [[ring kundeservice på nummeret under|Tilbakeringingssvindel: Du ringer selv, og «kundeservice» lurer deg til å installere programmer eller gi koder.]] med en gang.", scam: true, why: "Svindel (tilbakeringingssvindel). Ring aldri et nummer fra en uventet melding – sjekk abonnementet i appen." },
+  { kind: "SMS", from: "Kodeløsning", body: "Koden din er 482913. Ikke del koden med noen. Vi ber deg aldri oppgi den på telefon.", scam: false, why: "Trolig ekte – hvis du nettopp prøvde å logge inn. Fikk du den uten å be om den, har noen passordet ditt: bytt det med en gang." },
+];
+let pi = 0, pRight = 0;
+function parseBody(s) {
+  return s.replace(/\[\[(.+?)\|(.+?)\]\]/g, (_, t, w) => `<span class="flag" tabindex="0" role="button" data-why="${w.replace(/"/g, "&quot;")}">${t}</span>`);
+}
+function drawPhish() {
+  const card = document.getElementById("pCard");
+  document.getElementById("pProg").style.width = (100 * pi / MSGS.length) + "%";
+  if (pi >= MSGS.length) {
+    card.innerHTML = `<h2 style="margin-top:0">Ferdig!</h2><p>Du avslørte <b>${pRight} av ${MSGS.length}</b> meldinger riktig.</p>
+      <p>Varseltegn som går igjen: hastverk, trusler, lenker som ber deg logge inn, ukjente domener og forespørsler om koder eller penger.</p>
+      <div class="btns"><button class="btn" id="pAgain">Prøv igjen</button></div>`;
+    document.getElementById("pAgain").onclick = () => { pi = 0; pRight = 0; drawPhish(); };
+    App.record("phish", pRight, MSGS.length); return;
+  }
+  const m = MSGS[pi];
+  card.innerHTML = `<p class="pill">Melding ${pi + 1} av ${MSGS.length}</p>
+    <div class="msg"><div class="from"><span class="kind">${m.kind}</span>Fra: <b>${parseBody(m.from)}</b></div><div style="font-size:17px">${parseBody(m.body)}</div></div>
+    <p style="color:var(--muted);font-size:14px;margin:10px 0 0">Klikk på det som virker mistenkelig – og bestem deg:</p>
+    <div class="dec"><button class="btn" data-a="1">Svindel</button><button class="btn ghost" data-a="0">Ekte</button></div>
+    <div id="pFb" aria-live="polite"></div>`;
+  card.querySelectorAll(".flag").forEach(f => {
+    const act = () => { f.classList.add("hit"); document.getElementById("pFb").innerHTML = `<div class="feedback"><b>Varseltegn:</b> ${f.dataset.why}</div>`; };
+    f.onclick = act; f.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } };
+  });
+  card.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+    const guess = b.dataset.a === "1", ok = guess === m.scam; if (ok) pRight++;
+    const flags = [...card.querySelectorAll(".flag")];
+    const found = flags.filter(f => f.classList.contains("hit")).length;
+    flags.forEach(f => f.classList.add(f.classList.contains("hit") ? "hit" : "miss"));
+    const list = flags.length ? `<ul class="ex">${flags.map(f => `<li><b>${f.textContent}</b> – ${f.dataset.why}</li>`).join("")}</ul><p style="margin:0">Du fant ${found} av ${flags.length} varseltegn.</p>` : "";
+    card.querySelector(".dec").innerHTML = `<button class="btn" id="pNext">${pi + 1 < MSGS.length ? "Neste melding" : "Se resultat"}</button>`;
+    document.getElementById("pFb").innerHTML = `<div class="feedback">${ok ? '<span class="ok">Riktig!</span>' : '<span class="bad">Ikke riktig.</span>'} ${m.why}${list}</div>`;
+    document.getElementById("pNext").onclick = () => { pi++; drawPhish(); };
+  });
+}
+drawPhish();
+
+/* ---------- Faktorer ---------- */
+App.sortGame(document.getElementById("fGame"), {
+  bins: [{ id: "vet", label: "Noe du VET", desc: "Kunnskap" }, { id: "har", label: "Noe du HAR", desc: "En gjenstand" }, { id: "er", label: "Noe du ER", desc: "Biometri" }],
+  items: [
+    { t: "Passord", b: "vet" }, { t: "PIN-kode", b: "vet" }, { t: "Svar på sikkerhetsspørsmål", b: "vet" }, { t: "Mønsterlås på mobilen", b: "vet", why: "Et mønster du husker er kunnskap." },
+    { t: "BankID-appen på mobilen", b: "har" }, { t: "Kodebrikke", b: "har" }, { t: "Sikkerhetsnøkkel (USB)", b: "har" }, { t: "Kode på SMS til mobilen", b: "har", why: "Koden beviser at du har mobilen (SIM-kortet)." }, { t: "Adgangskort til skolen", b: "har" },
+    { t: "Fingeravtrykk", b: "er" }, { t: "Ansiktsgjenkjenning", b: "er" }, { t: "Stemmegjenkjenning", b: "er" },
+  ],
+}, "faktor");
+
+/* ---------- Totrinn ---------- */
+const Y = (fb) => [{ t: "Ja – to forskjellige faktorer", ok: true, fb }, { t: "Nei – samme type to ganger", ok: false, fb }];
+const N = (fb) => [{ t: "Ja – to forskjellige faktorer", ok: false, fb }, { t: "Nei – samme type to ganger", ok: true, fb }];
+App.quiz(document.getElementById("tQuiz"), [
+  { q: "Passord + svar på et sikkerhetsspørsmål", opts: N("Begge er noe du VET. En angriper som har lurt ut det ene, kan ofte finne det andre.") },
+  { q: "Passord + engangskode fra en kodeapp på mobilen", opts: Y("Noe du vet + noe du har.") },
+  { q: "Mobilen låses opp med fingeravtrykk før BankID-appen godkjenner", opts: Y("Noe du har (mobilen) + noe du er (fingeravtrykk).") },
+  { q: "To forskjellige passord etter hverandre", opts: N("To ganger noe du vet er fortsatt bare én faktor.") },
+  { q: "Adgangskort + PIN-kode på døra inn til serverrommet", opts: Y("Noe du har + noe du vet. Totrinn gjelder også fysisk sikkerhet.") },
+  { q: "Passnøkkel som låses opp med ansiktsgjenkjenning på mobilen", opts: Y("Den private nøkkelen ligger på enheten (har) og låses opp med ansiktet (er). Passnøkler er i tillegg phishing-resistente.") },
+], "totrinn");
+
+/* ---------- KIT ---------- */
+App.sortGame(document.getElementById("kGame"), {
+  bins: [{ id: "k", label: "Konfidensialitet", desc: "Uvedkommende får se noe" }, { id: "i", label: "Integritet", desc: "Noe er endret eller feil" }, { id: "t", label: "Tilgjengelighet", desc: "Noe virker ikke" }],
+  items: [
+    { t: "Noen logger inn på e-posten din og leser meldingene", b: "k" },
+    { t: "En elevliste med personnummer havner på avveie", b: "k" },
+    { t: "Noen ser passordlappen på skjermen din", b: "k" },
+    { t: "En karakter blir endret i skolesystemet", b: "i" },
+    { t: "En faktura får nytt kontonummer før den betales", b: "i" },
+    { t: "Et bilde blir manipulert og spredd som ekte", b: "i" },
+    { t: "Skolens nettverk er nede under heldagsprøven", b: "t" },
+    { t: "En nettbutikk lammes av et DDoS-angrep", b: "t" },
+    { t: "Løsepengevirus krypterer alle filene på serveren", b: "t", why: "Hovedbruddet er tilgjengelighet. Stjeles dataene også, er konfidensialiteten brutt i tillegg." },
+  ],
+}, "kit");
+document.getElementById("resetAll").onclick = () => { App.reset(); location.reload(); };
+}
+</script>
+</body>
+</html>

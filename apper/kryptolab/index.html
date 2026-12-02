@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kryptolab – praktisk kryptering</title>
+<style>
+:root{
+  --bg:#0B1F1A; --panel:#102B24; --panel2:#163A31; --line:#24524A;
+  --text:#E8F3EF; --muted:#9FC2B6; --accent:#34D399; --accent2:#10B981;
+  --warn:#F59E0B; --bad:#F43F5E; --good:#34D399;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  --sans: "Segoe UI", system-ui, -apple-system, Calibri, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
+a{color:var(--accent)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,31,26,.96);backdrop-filter:blur(6px);z-index:5}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{font-family:var(--mono);font-weight:700;font-size:22px;color:var(--accent)}
+.brand .sub{color:var(--muted);font-size:14px}
+.score{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:14px}
+.wrap{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 70px)}
+nav{border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+nav button{all:unset;cursor:pointer;padding:9px 12px;border-radius:8px;color:var(--muted);font-size:15px;display:flex;gap:10px;align-items:center}
+nav button .n{font-family:var(--mono);font-size:12px;color:var(--line);width:22px}
+nav button:hover{background:var(--panel);color:var(--text)}
+nav button[aria-selected="true"]{background:var(--panel2);color:var(--text)}
+nav button[aria-selected="true"] .n{color:var(--accent)}
+nav .grp{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:.7;padding:14px 12px 4px}
+main{padding:28px 36px 60px;max-width:1100px}
+section{display:none}
+section.active{display:block}
+h1{font-size:30px;margin:0 0 6px}
+h2{font-size:20px;margin:28px 0 10px}
+p.lead{color:var(--muted);margin:0 0 20px;max-width:760px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+.col{flex:1 1 280px;min-width:240px}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px}
+textarea,input[type=text],input[type=number],input[type=password],select{width:100%;background:#0A1A16;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:15px}
+textarea{min-height:96px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--accent2);outline-offset:1px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.btn{all:unset;cursor:pointer;background:var(--accent2);color:#04130E;font-weight:600;padding:9px 16px;border-radius:10px;font-size:15px;display:inline-block}
+.btn:hover{background:var(--accent)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.out{font-family:var(--mono);background:#071511;border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-all;min-height:46px}
+.mono{font-family:var(--mono)}
+.big{font-size:22px;letter-spacing:.08em}
+.muted{color:var(--muted)}
+.ok{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+.tip{border-left:3px solid var(--accent);padding:8px 14px;background:var(--panel2);border-radius:0 10px 10px 0;margin:12px 0;color:var(--text)}
+.alpha{display:grid;grid-template-columns:repeat(29,1fr);gap:2px;font-family:var(--mono);font-size:13px;text-align:center;margin-top:10px}
+.alpha div{padding:3px 0;border-radius:4px;background:#0A1A16}
+.alpha .top{color:var(--muted)} .alpha .bot{color:var(--accent);font-weight:700}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+tr.hit td{background:rgba(52,211,153,.12)}
+.bars{display:grid;grid-template-columns:repeat(29,1fr);gap:4px;align-items:end;height:180px;margin-top:10px}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:2px}
+.bar .b1{width:46%;background:var(--accent);border-radius:3px 3px 0 0}
+.bar .b2{width:46%;background:#5B7F75;border-radius:3px 3px 0 0}
+.bar .pair{display:flex;align-items:flex-end;justify-content:center;gap:2px;width:100%;height:150px}
+.bar span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin-top:10px}
+.map div{min-width:0;background:#0A1A16;border:1px solid var(--line);border-radius:8px;padding:4px;text-align:center}
+.map b{display:block;font-family:var(--mono);color:var(--muted);font-size:13px}
+.map input{width:100%;min-width:0;text-align:center;padding:4px;font-size:16px;text-transform:uppercase}
+.solved{color:var(--accent)} .unk{color:#4E6B63}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.mission{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.mission h3{margin:0 0 4px;font-size:17px;display:flex;justify-content:space-between;gap:10px}
+.mission .pts{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.mission.done{border-color:var(--accent2)}
+.mission.done .pts{color:var(--accent)}
+.status{margin-top:8px;min-height:22px;font-size:14px}
+.pill{display:inline-block;font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--muted);margin-right:6px}
+.kpi{display:flex;gap:14px;flex-wrap:wrap}
+.kpi div{background:var(--panel2);border-radius:12px;padding:12px 16px;min-width:160px}
+.kpi b{display:block;font-family:var(--mono);font-size:22px;color:var(--accent)}
+.meter{height:10px;border-radius:999px;background:#0A1A16;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--accent);width:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:10px}
+.tile{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile:hover{border-color:var(--accent)}
+.tile b{display:block;margin-bottom:4px}
+.tile span{color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:860px){.brand .sub{display:none}header{padding:12px 16px}.wrap{grid-template-columns:1fr}nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}nav .grp{display:none}main{padding:20px}}
+@media print{header,nav,.btns,.noprint{display:none!important}body{background:#fff;color:#000}.card,.out{border:1px solid #999;background:#fff;color:#000}section{display:none!important}section.print{display:block!important}.wrap{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">&gt; Kryptolab_</span><span class="sub">Praktisk kryptering for IT og medieproduksjon</span><a href="../../" style="font-size:14px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin-left:8px">← Alle ressurser</a></div>
+  <div class="score" id="score" aria-live="polite">0 / 10 oppdrag</div>
+</header>
+<div class="wrap">
+<nav role="tablist" aria-label="Moduler">
+  <button role="tab" data-t="start"><span class="n">00</span>Start</button>
+  <div class="grp">Klassisk</div>
+  <button role="tab" data-t="caesar"><span class="n">01</span>Cæsar-chiffer</button>
+  <button role="tab" data-t="freq"><span class="n">02</span>Frekvensanalyse</button>
+  <button role="tab" data-t="vig"><span class="n">03</span>Vigenère</button>
+  <div class="grp">Moderne</div>
+  <button role="tab" data-t="hash"><span class="n">04</span>Hashing</button>
+  <button role="tab" data-t="aes"><span class="n">05</span>Symmetrisk (AES)</button>
+  <button role="tab" data-t="dh"><span class="n">06</span>Nøkkelutveksling</button>
+  <button role="tab" data-t="rsa"><span class="n">07</span>Asymmetrisk (RSA)</button>
+  <button role="tab" data-t="sig"><span class="n">08</span>Digital signatur</button>
+  <button role="tab" data-t="pw"><span class="n">09</span>Passordstyrke</button>
+  <div class="grp">Oppgaver</div>
+  <button role="tab" data-t="missions"><span class="n">★</span>Oppdrag</button>
+</nav>
+<main>
+
+<!-- START -->
+<section id="start">
+  <h1>Velkommen til Kryptolaben</h1>
+  <p class="lead">Her prøver du kryptering i praksis – fra Cæsar-chifferet til den samme kryptografien som beskytter nettbank, BankID og meldingsapper. Alt skjer i nettleseren din. Ingenting du skriver sendes noe sted.</p>
+  <div class="tiles">
+    <button class="tile" data-go="caesar"><b>01 Cæsar-chiffer</b><span>Flytt bokstaver og knekk koden med rå kraft.</span></button>
+    <button class="tile" data-go="freq"><b>02 Frekvensanalyse</b><span>Knekk et substitusjonschiffer ved å telle bokstaver.</span></button>
+    <button class="tile" data-go="vig"><b>03 Vigenère</b><span>Et kodeord gjør koden mye sterkere.</span></button>
+    <button class="tile" data-go="hash"><b>04 Hashing</b><span>Digitale fingeravtrykk og ordbokangrep.</span></button>
+    <button class="tile" data-go="aes"><b>05 Symmetrisk (AES)</b><span>Ekte AES-256 med et felles passord.</span></button>
+    <button class="tile" data-go="dh"><b>06 Nøkkelutveksling</b><span>Bli enige om en hemmelighet i full offentlighet.</span></button>
+    <button class="tile" data-go="rsa"><b>07 Asymmetrisk (RSA)</b><span>Send en hemmelig melding til en klassekamerat.</span></button>
+    <button class="tile" data-go="sig"><b>08 Digital signatur</b><span>Bevis hvem som skrev en melding.</span></button>
+    <button class="tile" data-go="pw"><b>09 Passordstyrke</b><span>Hvor lang tid tar det å knekke passordet?</span></button>
+    <button class="tile" data-go="missions"><b>★ Oppdrag</b><span>Ti oppdrag med poeng. Klarer du alle?</span></button>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Slik jobber du</h2>
+    <ol>
+      <li>Les den korte forklaringen øverst i hver modul og prøv verktøyet.</li>
+      <li>Løs oppdragene under <b>★ Oppdrag</b>. Svaret sjekkes automatisk, og fremgangen lagres i denne nettleseren.</li>
+      <li>Noen moduler (RSA og signatur) gjøres best <b>i par</b>: dere sender meldinger til hverandre via Teams, chat eller e-post.</li>
+    </ol>
+    <div class="tip">Alfabetet i de klassiske chifrene er det norske: A–Z + Æ, Ø, Å (29 bokstaver). Mellomrom og tegn blir stående som de er.</div>
+  </div>
+</section>
+
+<!-- CAESAR -->
+<section id="caesar">
+  <h1>Cæsar-chiffer</h1>
+  <p class="lead">Hver bokstav flyttes et fast antall plasser i alfabetet. Antall plasser er <b>nøkkelen</b>. Fordi det bare finnes 28 mulige nøkler, kan en datamaskin prøve alle på et øyeblikk – det kalles <b>rå kraft</b> (brute force).</p>
+  <div class="card">
+    <div class="row">
+      <div class="col"><label for="cIn">Tekst</label><textarea id="cIn">Hei Ola, vi møtes ved inngangen klokka tolv.</textarea></div>
+      <div class="col" style="flex:0 1 260px"><label for="cKey">Nøkkel: <span id="cKeyV" class="mono">3</span></label><input type="range" id="cKey" min="0" max="28" value="3">
+        <div class="btns"><button class="btn" id="cEnc">Krypter →</button><button class="btn ghost" id="cDec">← Dekrypter</button></div></div>
+    </div>
+    <div class="alpha" id="cAlpha" aria-hidden="true"></div>
+    <label style="margin-top:14px">Resultat</label><div class="out big" id="cOut"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Rå kraft: prøv alle nøkler</h2>
+    <label for="cBf">Chiffertekst</label><input type="text" id="cBf" value="">
+    <div class="btns"><button class="btn" id="cBfGo">Prøv alle 28 nøkler</button></div>
+    <div id="cBfOut" style="margin-top:12px;max-height:380px;overflow:auto"></div>
+    <div class="tip">Se etter linjen som gir mening. Hvor lang tid tok det? Sammenlign med AES-256, som har 2<sup>256</sup> mulige nøkler.</div>
+  </div>
+</section>
+
+<!-- FREQ -->
+<section id="freq">
+  <h1>Frekvensanalyse og substitusjon</h1>
+  <p class="lead">I et substitusjonschiffer byttes hver bokstav med en annen, etter en tilfeldig nøkkel. Det gir over 10<sup>30</sup> mulige nøkler – men koden kan likevel knekkes, fordi noen bokstaver er mye vanligere enn andre. I norsk tekst er E klart vanligst.</p>
+  <div class="card">
+    <label for="fIn">Chiffertekst som skal analyseres</label>
+    <textarea id="fIn" style="min-height:120px"></textarea>
+    <div class="btns"><button class="btn" id="fGo">Tell bokstaver</button><button class="btn ghost" id="fLoad">Last inn tekst fra oppdrag 3</button><button class="btn ghost" id="fSort">Sorter etter hyppighet</button></div>
+    <div class="bars" id="fBars" aria-label="Bokstavfrekvenser"></div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Chifferteksten</span><span><i style="background:#5B7F75"></i>Vanlig norsk tekst*</span></div>
+    <p class="muted" style="font-size:13px;margin:6px 0 0">* Beregnet fra omtrent 184 000 bokstaver i bokmålsartikler fra NDLA.</p>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Knekk koden: gjett bokstav for bokstav</h2>
+    <p class="muted" style="margin-top:0">Skriv inn hva du tror hver chifferbokstav egentlig er. Klartekst vises med grønt, ukjente bokstaver som ·</p>
+    <div class="map" id="fMap"></div>
+    <div class="btns"><button class="btn ghost" id="fClear">Nullstill gjetninger</button></div>
+    <label style="margin-top:12px">Foreløpig klartekst</label><div class="out" id="fOut"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Krypteringslek (NDLA): lag din egen nøkkel</h2>
+    <p class="muted" style="margin-top:0">Til krypteringsleken på NDLA: Lag en tilfeldig nøkkel, krypter en tekst, og gi chifferteksten til fiendegruppa og nøkkelen til vennegruppa.</p>
+    <div class="row"><div class="col"><label for="gIn">Klartekst</label><textarea id="gIn">Skriv en melding på minst tre setninger her. Jo lengre tekst, jo lettere er den å knekke med frekvensanalyse.</textarea></div></div>
+    <div class="btns"><button class="btn" id="gKey">Lag tilfeldig nøkkel</button><button class="btn ghost" id="gEnc">Krypter med nøkkelen</button><button class="btn ghost" id="gCopy">Kopier nøkkel og chiffertekst</button></div>
+    <label style="margin-top:12px">Nøkkel (klartekst → chiffer)</label><div class="out" id="gKeyOut">–</div>
+    <label style="margin-top:12px">Chiffertekst</label><div class="out" id="gOut"></div>
+  </div>
+</section>
+
+<!-- VIG -->
+<section id="vig">
+  <h1>Vigenère-chiffer</h1>
+  <p class="lead">Vigenère bruker et <b>kodeord</b>. Hver bokstav i kodeordet sier hvor mye neste bokstav skal flyttes. Samme bokstav kan derfor bli til forskjellige bokstaver, og enkel frekvensanalyse virker ikke. Chifferet ble lenge kalt «det uknekkelige», men ble knekt på 1800-tallet.</p>
+  <div class="card">
+    <div class="row">
+      <div class="col"><label for="vIn">Tekst</label><textarea id="vIn">Møt meg ved biblioteket etter skolen</textarea></div>
+      <div class="col" style="flex:0 1 260px"><label for="vKey">Kodeord</label><input type="text" id="vKey" value="NØKKEL">
+        <div class="btns"><button class="btn" id="vEnc">Krypter →</button><button class="btn ghost" id="vDec">← Dekrypter</button></div></div>
+    </div>
+    <label style="margin-top:14px">Slik brukes kodeordet</label><div class="out" id="vAlign"></div>
+    <label style="margin-top:14px">Resultat</label><div class="out big" id="vOut"></div>
+  </div>
+  <div class="tip">Prøv: Krypter «EEEEEEEEE» med Cæsar og med Vigenère. Hva ser du? Hvorfor gjør dette frekvensanalyse vanskeligere?</div>
+</section>
+
+<!-- HASH -->
+<section id="hash">
+  <h1>Hashing – digitale fingeravtrykk</h1>
+  <p class="lead">En hashfunksjon lager et «fingeravtrykk» med fast lengde av hvilken som helst tekst eller fil. Den er <b>enveis</b>: Du kan ikke regne deg tilbake. Endrer du ett tegn, blir hashen helt annerledes. Her brukes SHA-256.</p>
+  <div class="card">
+    <div class="row">
+      <div class="col"><label for="h1">Tekst A</label><textarea id="h1">Hei</textarea><div class="out" id="h1o" style="margin-top:8px"></div></div>
+      <div class="col"><label for="h2">Tekst B</label><textarea id="h2">hei</textarea><div class="out" id="h2o" style="margin-top:8px"></div></div>
+    </div>
+    <div class="status" id="hCmp"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Ordbokangrep: hvorfor vanlige passord er farlige</h2>
+    <p class="muted" style="margin-top:0">Tjenester lagrer hashen av passordet ditt, ikke selve passordet. Lekker databasen, kan angripere hashe tusenvis av vanlige passord og se om noen gir samme hash.</p>
+    <div class="row">
+      <div class="col"><label for="dTarget">Hash som skal knekkes</label><input type="text" id="dTarget"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><div class="col"><label for="dList">Ordliste (ett ord per linje)</label><textarea id="dList" style="min-height:140px"></textarea></div></div>
+    <div class="btns"><button class="btn" id="dGo">Kjør ordbokangrep</button><button class="btn ghost" id="dLoad">Last inn oppdrag 6</button></div>
+    <div class="status" id="dOut"></div>
+    <div class="tip">Dette er grunnen til at seriøse tjenester bruker <b>salt</b> og trege hashfunksjoner, og at du bør bruke lange, unike passord.</div>
+  </div>
+</section>
+
+<!-- AES -->
+<section id="aes">
+  <h1>Symmetrisk kryptering med AES</h1>
+  <p class="lead">Ekte AES-256-GCM, samme algoritme som brukes i Wi-Fi, BitLocker og HTTPS. Avsender og mottaker må kjenne <b>samme passord</b>. Passordet gjøres om til en nøkkel med PBKDF2, og GCM gjør at endringer i meldingen oppdages.</p>
+  <div class="grid3">
+    <div class="card" style="margin:0"><h2 style="margin-top:0">Krypter</h2>
+      <label for="aPass">Felles passord</label><input type="password" id="aPass" value="">
+      <label for="aMsg" style="margin-top:10px">Melding</label><textarea id="aMsg">Vi møtes ved kantina 11.30.</textarea>
+      <div class="btns"><button class="btn" id="aEnc">Krypter</button></div>
+      <label style="margin-top:10px">Kryptert pakke (send denne)</label><div class="out" id="aOut"></div>
+    </div>
+    <div class="card" style="margin:0"><h2 style="margin-top:0">Dekrypter</h2>
+      <label for="aPass2">Felles passord</label><input type="password" id="aPass2" value="">
+      <label for="aPkg" style="margin-top:10px">Kryptert pakke</label><textarea id="aPkg"></textarea>
+      <div class="btns"><button class="btn" id="aDec">Dekrypter</button><button class="btn ghost" id="aLoad">Last inn oppdrag 7</button></div>
+      <label style="margin-top:10px">Klartekst</label><div class="out" id="aDecOut"></div>
+    </div>
+  </div>
+  <div class="tip">Prøv: Endre ett tegn midt i den krypterte pakken og dekrypter. Hva skjer? Det er integritet (I-en i KIT) i praksis.</div>
+</section>
+
+<!-- DH -->
+<section id="dh">
+  <h1>Nøkkelutveksling (Diffie-Hellman)</h1>
+  <p class="lead">Hvordan kan to personer bli enige om en hemmelig nøkkel når alle kan lese det de sender? Diffie-Hellman bruker regning der det er lett å gå én vei, men svært vanskelig å gå tilbake. Her med små tall, slik at du kan regne selv. I virkeligheten er tallene flere hundre sifre lange.</p>
+  <div class="card">
+    <div class="row">
+      <div class="col" style="flex:0 1 180px"><label for="dhP">Offentlig primtall p</label><input type="number" id="dhP" value="23"></div>
+      <div class="col" style="flex:0 1 180px"><label for="dhG">Offentlig grunntall g</label><input type="number" id="dhG" value="5"></div>
+    </div>
+    <div class="grid3" style="margin-top:14px">
+      <div class="card" style="margin:0;background:var(--panel2)"><h2 style="margin-top:0">Alice</h2><label for="dhA">Hemmelig tall a</label><input type="number" id="dhA" value="6"><div class="out" id="dhAo" style="margin-top:10px"></div></div>
+      <div class="card" style="margin:0;background:var(--panel2)"><h2 style="margin-top:0">Bob</h2><label for="dhB">Hemmelig tall b</label><input type="number" id="dhB" value="15"><div class="out" id="dhBo" style="margin-top:10px"></div></div>
+    </div>
+    <div class="out" id="dhOut" style="margin-top:14px"></div>
+  </div>
+  <div class="tip">Rollespill: Tre elever. Alice og Bob sier bare p, g, A og B høyt. «Eva» hører alt. Klarer Eva å finne den felles hemmeligheten? Hva om p hadde 600 sifre?</div>
+</section>
+
+<!-- RSA -->
+<section id="rsa">
+  <h1>Asymmetrisk kryptering (RSA)</h1>
+  <p class="lead">Du lager et <b>nøkkelpar</b>. Den offentlige nøkkelen deler du med alle – den er som innkastet i en postkasse. Den private nøkkelen er nøkkelen til postkassen og forlater aldri nettleseren din. Gjøres i par.</p>
+  <div class="card">
+    <h2 style="margin-top:0">1. Lag nøkkelparet ditt</h2>
+    <div class="btns" style="margin-top:0"><button class="btn" id="rGen">Lag RSA-nøkkelpar (2048 bit)</button></div>
+    <div class="status" id="rFp"></div>
+    <label style="margin-top:8px">Din offentlige nøkkel – send denne til partneren din</label><textarea id="rPub" readonly style="min-height:70px"></textarea>
+    <p class="muted" style="font-size:13px">Den private nøkkelen ligger bare i minnet og forsvinner når du lukker eller laster siden på nytt.</p>
+  </div>
+  <div class="grid3">
+    <div class="card" style="margin:0"><h2 style="margin-top:0">2. Krypter til partneren</h2>
+      <label for="rTheirPub">Partnerens offentlige nøkkel</label><textarea id="rTheirPub" style="min-height:70px"></textarea>
+      <label for="rMsg" style="margin-top:10px">Hemmelig melding (kort)</label><input type="text" id="rMsg" value="Det hemmelige ordet er: ">
+      <div class="btns"><button class="btn" id="rEnc">Krypter</button></div>
+      <label style="margin-top:10px">Chiffertekst – send denne</label><div class="out" id="rOut"></div>
+    </div>
+    <div class="card" style="margin:0"><h2 style="margin-top:0">3. Dekrypter det du fikk</h2>
+      <label for="rCt">Chiffertekst fra partneren</label><textarea id="rCt"></textarea>
+      <div class="btns"><button class="btn" id="rDec">Dekrypter med min private nøkkel</button></div>
+      <label style="margin-top:10px">Klartekst</label><div class="out" id="rDecOut"></div>
+    </div>
+  </div>
+  <div class="tip">Diskuter: Hva skjer hvis en tredje elev får tak i chifferteksten <i>og</i> den offentlige nøkkelen din? Hvorfor kan du trygt poste den offentlige nøkkelen i klassechatten?</div>
+</section>
+
+<!-- SIG -->
+<section id="sig">
+  <h1>Digital signatur</h1>
+  <p class="lead">En signatur lages med den <b>private</b> nøkkelen og kontrolleres med den <b>offentlige</b>. Den beviser hvem som skrev meldingen, og at ingen har endret den etterpå. BankID og passnøkler bygger på dette. Her brukes ECDSA (P-256).</p>
+  <div class="grid3">
+    <div class="card" style="margin:0"><h2 style="margin-top:0">Signer</h2>
+      <div class="btns" style="margin-top:0"><button class="btn ghost" id="sGen">Lag signeringsnøkler</button></div>
+      <label style="margin-top:10px">Min offentlige nøkkel</label><textarea id="sPub" readonly style="min-height:60px"></textarea>
+      <label for="sMsg" style="margin-top:10px">Melding</label><textarea id="sMsg">Jeg, eleven, lover å gjøre leksene til fredag.</textarea>
+      <div class="btns"><button class="btn" id="sSign">Signer</button></div>
+      <label style="margin-top:10px">Signatur</label><div class="out" id="sOut"></div>
+    </div>
+    <div class="card" style="margin:0"><h2 style="margin-top:0">Kontroller</h2>
+      <label for="vPub">Avsenderens offentlige nøkkel</label><textarea id="vPub" style="min-height:60px"></textarea>
+      <label for="vMsg" style="margin-top:10px">Melding</label><textarea id="vMsg"></textarea>
+      <label for="vSig" style="margin-top:10px">Signatur</label><input type="text" id="vSig">
+      <div class="btns"><button class="btn" id="vGo">Kontroller signaturen</button><button class="btn ghost" id="vLoadA">Oppdrag 8: melding A</button><button class="btn ghost" id="vLoadB">Oppdrag 8: melding B</button></div>
+      <div class="status big" id="vOut"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PW -->
+<section id="pw">
+  <h1>Passordstyrke og rå kraft</h1>
+  <p class="lead">Hvor lang tid tar det å prøve alle mulige passord? Kalkulatoren regner med en angriper som tester <b>10 milliarder</b> passord i sekundet mot en lekket hash – mulig med vanlige skjermkort mot raske hashfunksjoner. Passordet sendes ikke noe sted.</p>
+  <div class="card">
+    <label for="pIn">Passord eller passordfrase</label><input type="text" id="pIn" value="hoppe-blå-kaffe-turnsko" autocomplete="off" spellcheck="false">
+    <div class="meter" style="margin-top:14px"><i id="pMeter"></i></div>
+    <div class="kpi" style="margin-top:14px">
+      <div><span class="muted">Lengde</span><b id="pLen">–</b></div>
+      <div><span class="muted">Tegnsett</span><b id="pPool">–</b></div>
+      <div><span class="muted">Mulige kombinasjoner</span><b id="pComb">–</b></div>
+      <div><span class="muted">Tid med rå kraft</span><b id="pTime">–</b></div>
+    </div>
+    <div class="status" id="pWarn"></div>
+  </div>
+  <div class="tip">Viktig: Kalkulatoren regner bare på rå kraft. Ekte angripere prøver først vanlige passord, ord og mønstre (som <span class="mono">Sommer2025!</span>). Et passord som er vanlig eller har lekket, knekkes på sekunder uansett lengde.</div>
+</section>
+
+<!-- MISSIONS -->
+<section id="missions">
+  <h1>★ Oppdrag</h1>
+  <p class="lead">Løs oppdragene med verktøyene i laben. Skriv svaret og trykk <b>Sjekk</b>. Store og små bokstaver, mellomrom og tegnsetting spiller ingen rolle.</p>
+  <div class="btns noprint" style="margin-bottom:10px"><button class="btn ghost" id="mReset">Nullstill fremgang</button></div>
+  <div class="grid3" id="mList"></div>
+  <div class="card" style="margin-top:18px">
+    <h2 style="margin-top:0">Bonus i par (sjekkes av læreren)</h2>
+    <ol>
+      <li>Lag RSA-nøkler (modul 07). Bytt offentlige nøkler med partneren. Send hverandre et hemmelig ord. Vis læreren at dere klarte å dekryptere.</li>
+      <li>Signer en melding (modul 08) og send melding, signatur og offentlig nøkkel til partneren. Partneren endrer ett tegn i meldingen. Hva skjer når signaturen kontrolleres?</li>
+      <li>Gjennomfør krypteringsleken fra NDLA med din egen substitusjonsnøkkel (modul 02).</li>
+    </ol>
+  </div>
+</section>
+
+<footer>Kryptolab bruker nettleserens innebygde kryptografi (Web Crypto API). Fremgangen lagres bare i denne nettleseren. Laget for undervisning i Vg1 IT og medieproduksjon.</footer>
+</main>
+</div>
+
+<script>
+const DATA = {"c1": "GDWDVLNNHUKHW", "c2": "SPXXPWTRSPBPÅ SZWOPA MPAB LD BZ", "c3": "TDP ICU WBÅ LPDLLD DP JDUUDÅBH LCTD, MZG MDHNPPD UDT X KDÅÅD MCLIKRWDG. B PCGIL KDLIK DG D TDP WRPÅBHIKD MCLIKRWDP, VYÅHK RW G, P CH K. PXG TY JRG VYPPDK TD WRPÅBHIKD KDHPDPD, LRP TY HSDKKD LCGKD CGT ICU DG, CH, DP CH TDK. IWRGDK EX TDPPD CEEHRWDP DG CGTDK VNGKXGP.", "c4": "ASSMXQZO NTO U UKZOO TÅXPZO LZ UMTA PMA DSXQSUQTSSM MTQPRMØQØ", "files": {"A": "Installer Kryptolab versjon 2.4. Last ned fra den offisielle siden.", "B": "Installer Kryptolab versjon 2.4. Last ned fra den offisielle siden!", "C": "Installer Kryptolab versjon 2.4 – last ned fra den offisielle siden."}, "official": "f95fa94676c3f6bb6abeb58aabaec0c19bfcf0d00df2134340774a8579186ce3", "cands": ["123456", "passord", "qwerty", "sommerferie", "fotball", "iloveyou", "drage", "minecraft", "solskinn", "hemmelig", "kanelbolle", "abc123"], "pwHash": "a5f55421e55c614e9f3575e56ea0697b4e2caad537f373aab019bff0300feac3", "pkg": "KL1.QFTRTL7lkJqqU2Vxnt1FEg==.ym730p/sTwDHL816.h1LmEecU+LbxAcn2/1pT0moTI3J8qUrsERbadpQcwsUSASkCHhjMbCkC/sjNdGNVJv/S2Q==", "pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE1hxB3eK5brbvD1bjicjRConTGbCUJ7ES3WHU21z7C33Wpa4o4OSFUk3t0JPnDT4sQ0/cXQjoPFkRLJAKe/ppkA==", "mA": "Prøven er avlyst. Ingen trenger å møte.", "mB": "Prøven er flyttet til fredag. Husk lader!", "sigA": "LG69bvQ5RsiPUJsL01GO4cGadXZhVgmq25HTQ5EiA9xgbTy6Ec/C2P67INg/QebXrMYypgzPE1DSmgP3ueD1Bg==", "sigB": "cZB0rGZdqhSbfcNj6xETxyaeLAkl5ae4WEv1StNva8ELRwGPFhBog17NBf/Y3UUD814ay//ptXgGL2W7I45sAQ==", "perm": "RMØTDVHJBSLÅUPCEAGIKYWQÆNFOZX"};
+const HASHES = {"1": "7859861028408586f2bfbf61e02bfd200d890485d9fd728f5d8dc823ab8933be", "2": "be22042e03a742d7bd55c87ee47819c8412e624d5cd90f72b3420042c8879c94", "3": "5c15f6c7cb4487080a076a0bfdf9b3bb08eb7789c64223ffbc0d88af599f5971", "4": "f6c98b55b8f42a08f8df2577303694ee463b3c13cb277854a0276aa863aa9360", "5": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c", "6": "6bbd8a3d6c3eb446c2184621f803195c8b74c984a0e70d3bf10a223fcaa4f17e", "7": "b31238b91078ae1c2da13f3e65295675f82fe5872f62c1a415d1500cad167da6", "8": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c", "9": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35", "10": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d"};
+const NOFREQ = {"A": 5.83, "B": 1.29, "C": 0.06, "D": 4.34, "E": 16.42, "F": 2.05, "G": 3.87, "H": 1.19, "I": 6.06, "J": 0.86, "K": 3.62, "L": 5.27, "M": 3.32, "N": 8.16, "O": 5.19, "P": 1.94, "Q": 0.0, "R": 9.33, "S": 6.34, "T": 7.78, "U": 1.58, "V": 2.58, "W": 0.05, "X": 0.01, "Y": 0.53, "Z": 0.01, "Æ": 0.19, "Ø": 0.7, "Å": 1.43};
+const AB = "ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ";
+const $ = (id) => document.getElementById(id);
+const enc = new TextEncoder(), dec = new TextDecoder();
+const subtle = (window.crypto && window.crypto.subtle) || null;
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = (s) => Uint8Array.from(atob(s.trim()), c => c.charCodeAt(0));
+const hex = (buf) => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+const sha256 = async (s) => hex(await subtle.digest("SHA-256", enc.encode(s)));
+const norm = (s) => s.toUpperCase().replace(/[^A-ZÆØÅ0-9]/g, "");
+const esc = (s) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem("kryptolab-v1") || "{}"); } catch (e) { return this._m || {}; } },
+  set(v) { this._m = v; try { localStorage.setItem("kryptolab-v1", JSON.stringify(v)); } catch (e) {} },
+};
+
+/* ---------- navigation ---------- */
+function show(t) {
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("active", s.id === t));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.t === t ? "true" : "false"));
+  try { history.replaceState(null, "", "#" + t); } catch (e) {}
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.t));
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
+
+/* ---------- Caesar ---------- */
+const shift = (t, k) => [...t.toUpperCase()].map(ch => { const i = AB.indexOf(ch); return i < 0 ? ch : AB[((i + k) % 29 + 29) % 29]; }).join("");
+function drawAlpha() {
+  const k = +$("cKey").value; $("cKeyV").textContent = k;
+  $("cAlpha").innerHTML = [...AB].map(c => `<div class="top">${c}</div>`).join("") + [...AB].map(c => `<div class="bot">${shift(c, k)}</div>`).join("");
+}
+$("cKey").oninput = drawAlpha;
+$("cEnc").onclick = () => { $("cOut").textContent = shift($("cIn").value, +$("cKey").value); };
+$("cDec").onclick = () => { $("cOut").textContent = shift($("cIn").value, -$("cKey").value); };
+$("cBf").value = DATA.c2;
+$("cBfGo").onclick = () => {
+  const t = $("cBf").value; let rows = "";
+  for (let k = 1; k < 29; k++) rows += `<tr><td class="muted">${k}</td><td>${esc(shift(t, -k))}</td></tr>`;
+  $("cBfOut").innerHTML = `<table><tr><th>Nøkkel</th><th>Dekryptert tekst</th></tr>${rows}</table>`;
+};
+drawAlpha();
+
+/* ---------- Frequency / substitution ---------- */
+let sortFreq = false;
+function counts(t) { const c = {}; let n = 0; for (const ch of t.toUpperCase()) if (AB.includes(ch)) { c[ch] = (c[ch] || 0) + 1; n++; } return { c, n }; }
+function drawBars() {
+  const { c, n } = counts($("fIn").value);
+  let letters = [...AB];
+  if (sortFreq) letters.sort((a, b) => (c[b] || 0) - (c[a] || 0));
+  const max = Math.max(17, ...letters.map(l => n ? 100 * (c[l] || 0) / n : 0));
+  const ref = sortFreq ? [...AB].sort((a, b) => NOFREQ[b] - NOFREQ[a]) : [...AB];
+  $("fBars").innerHTML = letters.map((l, i) => {
+    const p = n ? 100 * (c[l] || 0) / n : 0, rl = ref[i], rp = NOFREQ[rl];
+    return `<div class="bar" title="${l}: ${p.toFixed(1)} % · norsk ${rl}: ${rp} %"><div class="pair"><div class="b1" style="height:${p / max * 100}%"></div><div class="b2" style="height:${rp / max * 100}%"></div></div><span>${l}${sortFreq ? "<br>" + rl : ""}</span></div>`;
+  }).join("");
+  $("fBars").setAttribute("aria-label", "Bokstavfrekvenser: " + letters.map(l => `${l} ${n ? (100 * (c[l] || 0) / n).toFixed(1) : 0} prosent`).join(", "));
+}
+function drawMap() {
+  $("fMap").innerHTML = [...AB].map(l => `<div><b>${l}</b><input type="text" maxlength="1" data-l="${l}" aria-label="Gjetning for ${l}"></div>`).join("");
+  $("fMap").querySelectorAll("input").forEach(inp => inp.oninput = () => { inp.value = inp.value.toUpperCase(); solve(); });
+}
+function solve() {
+  const m = {}; $("fMap").querySelectorAll("input").forEach(i => { if (i.value && AB.includes(i.value)) m[i.dataset.l] = i.value; });
+  $("fOut").innerHTML = [...$("fIn").value.toUpperCase()].map(ch => AB.includes(ch) ? (m[ch] ? `<span class="solved">${m[ch]}</span>` : `<span class="unk">·</span>`) : esc(ch)).join("");
+}
+$("fGo").onclick = () => { drawBars(); solve(); };
+$("fSort").onclick = () => { sortFreq = !sortFreq; $("fSort").textContent = sortFreq ? "Vis alfabetisk" : "Sorter etter hyppighet"; drawBars(); };
+$("fLoad").onclick = () => { $("fIn").value = DATA.c3; drawBars(); solve(); };
+$("fClear").onclick = () => { $("fMap").querySelectorAll("input").forEach(i => i.value = ""); solve(); };
+$("fIn").oninput = solve;
+drawMap(); drawBars();
+let gameKey = null;
+$("gKey").onclick = () => {
+  const p = [...AB]; const r = new Uint32Array(29); crypto.getRandomValues(r);
+  for (let i = p.length - 1; i > 0; i--) { const j = r[i] % (i + 1); [p[i], p[j]] = [p[j], p[i]]; }
+  gameKey = p; $("gKeyOut").textContent = [...AB].map((l, i) => `${l}→${p[i]}`).join("  ");
+};
+$("gEnc").onclick = () => {
+  if (!gameKey) $("gKey").onclick();
+  $("gOut").textContent = [...$("gIn").value.toUpperCase()].map(ch => { const i = AB.indexOf(ch); return i < 0 ? ch : gameKey[i]; }).join("");
+};
+$("gCopy").onclick = async () => { const t = "NØKKEL (til vennegruppa):\n" + $("gKeyOut").textContent + "\n\nCHIFFERTEKST:\n" + $("gOut").textContent; try { await navigator.clipboard.writeText(t); $("gCopy").textContent = "Kopiert ✓"; } catch (e) { $("gCopy").textContent = "Marker og kopier teksten manuelt"; } setTimeout(() => $("gCopy").textContent = "Kopier nøkkel og chiffertekst", 2500); };
+
+/* ---------- Vigenere ---------- */
+function vig(t, key, dir) {
+  const k = [...key.toUpperCase()].filter(c => AB.includes(c)); if (!k.length) return { out: t.toUpperCase(), align: "" };
+  let j = 0, align = "";
+  const out = [...t.toUpperCase()].map(ch => { const i = AB.indexOf(ch); if (i < 0) { align += ch === " " ? " " : " "; return ch; } const s = AB.indexOf(k[j % k.length]); align += k[j % k.length]; j++; return AB[((i + dir * s) % 29 + 29) % 29]; }).join("");
+  return { out, align };
+}
+function runVig(dir) { const r = vig($("vIn").value, $("vKey").value, dir); $("vOut").textContent = r.out; $("vAlign").textContent = "Tekst:   " + $("vIn").value.toUpperCase() + "\nKodeord: " + r.align; }
+$("vEnc").onclick = () => runVig(1); $("vDec").onclick = () => runVig(-1);
+
+/* ---------- Hash ---------- */
+async function doHash() {
+  if (!subtle) { $("hCmp").innerHTML = '<span class="bad">Nettleseren støtter ikke Web Crypto her. Åpne siden via https.</span>'; return; }
+  const a = await sha256($("h1").value), b = await sha256($("h2").value);
+  $("h1o").textContent = a; $("h2o").textContent = b;
+  let diff = 0; for (let i = 0; i < 64; i += 2) { let x = parseInt(a.substr(i, 2), 16) ^ parseInt(b.substr(i, 2), 16); while (x) { diff += x & 1; x >>= 1; } }
+  $("hCmp").innerHTML = a === b ? '<span class="ok">Hashene er like – tekstene er identiske.</span>' : `<span class="warn">${diff} av 256 biter er forskjellige</span> <span class="muted">(rundt halvparten er typisk – skredeffekten)</span>`;
+}
+$("h1").oninput = doHash; $("h2").oninput = doHash;
+$("dLoad").onclick = () => { $("dTarget").value = DATA.pwHash; $("dList").value = DATA.cands.join("\n"); };
+$("dGo").onclick = async () => {
+  const target = $("dTarget").value.trim().toLowerCase(); const words = $("dList").value.split(/\n/).map(w => w.trim()).filter(Boolean);
+  const t0 = performance.now(); let found = null;
+  for (const w of words) if ((await sha256(w)) === target) { found = w; break; }
+  const ms = (performance.now() - t0).toFixed(1);
+  $("dOut").innerHTML = found ? `<span class="ok">Funnet: <b class="mono">${esc(found)}</b></span> <span class="muted">etter ${ms} ms av ${words.length} ord</span>` : `<span class="bad">Ingen treff</span> <span class="muted">i ${words.length} ord (${ms} ms)</span>`;
+};
+
+/* ---------- AES ---------- */
+async function deriveKey(pass, salt) {
+  const base = await subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+  return subtle.deriveKey({ name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+$("aEnc").onclick = async () => {
+  if (!$("aPass").value) { $("aOut").innerHTML = '<span class="warn">Skriv inn et felles passord først.</span>'; return; }
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveKey($("aPass").value, salt);
+  const ct = await subtle.encrypt({ name: "AES-GCM", iv }, key, enc.encode($("aMsg").value));
+  $("aOut").textContent = `KL1.${b64(salt)}.${b64(iv)}.${b64(ct)}`;
+};
+$("aDec").onclick = async () => {
+  try {
+    const [tag, s, i, c] = $("aPkg").value.trim().split(".");
+    if (tag !== "KL1") throw new Error("format");
+    const key = await deriveKey($("aPass2").value, unb64(s));
+    const pt = await subtle.decrypt({ name: "AES-GCM", iv: unb64(i) }, key, unb64(c));
+    $("aDecOut").innerHTML = `<span class="ok">${esc(dec.decode(pt))}</span>`;
+  } catch (e) { $("aDecOut").innerHTML = '<span class="bad">Klarte ikke å dekryptere.</span> <span class="muted">Feil passord – eller pakken er endret. AES-GCM oppdager endringer.</span>'; }
+};
+$("aLoad").onclick = () => { $("aPkg").value = DATA.pkg; };
+
+/* ---------- Diffie-Hellman ---------- */
+function modpow(b, e, m) { b = BigInt(b) % BigInt(m); e = BigInt(e); m = BigInt(m); let r = 1n; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+function runDH() {
+  const p = +$("dhP").value, g = +$("dhG").value, a = +$("dhA").value, b = +$("dhB").value;
+  if (!(p > 2 && g > 1 && a > 0 && b > 0)) { $("dhOut").textContent = "Fyll inn positive heltall."; return; }
+  const A = modpow(g, a, p), B = modpow(g, b, p), sA = modpow(B, a, p), sB = modpow(A, b, p);
+  $("dhAo").textContent = `Sender offentlig:\nA = g^a mod p = ${g}^${a} mod ${p} = ${A}\n\nRegner ut:\nB^a mod p = ${B}^${a} mod ${p} = ${sA}`;
+  $("dhBo").textContent = `Sender offentlig:\nB = g^b mod p = ${g}^${b} mod ${p} = ${B}\n\nRegner ut:\nA^b mod p = ${A}^${b} mod ${p} = ${sB}`;
+  $("dhOut").innerHTML = sA === sB ? `<span class="ok">Begge fikk samme hemmelighet: <b>${sA}</b></span> – uten at den noen gang ble sendt. Eva så bare p=${p}, g=${g}, A=${A} og B=${B}.` : "Noe er galt – er p et primtall?";
+}
+["dhP", "dhG", "dhA", "dhB"].forEach(id => $(id).oninput = runDH); runDH();
+
+/* ---------- RSA ---------- */
+let rsaKeys = null;
+const fp = async (spkiB64) => (await sha256(spkiB64)).slice(0, 16).match(/.{4}/g).join(" ");
+$("rGen").onclick = async () => {
+  $("rFp").textContent = "Lager nøkler …";
+  rsaKeys = await subtle.generateKey({ name: "RSA-OAEP", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["encrypt", "decrypt"]);
+  const pub = b64(await subtle.exportKey("spki", rsaKeys.publicKey));
+  $("rPub").value = pub; $("rFp").innerHTML = `<span class="ok">Nøkkelpar laget.</span> Fingeravtrykk: <span class="mono">${await fp(pub)}</span>`;
+};
+$("rEnc").onclick = async () => {
+  try {
+    const pk = await subtle.importKey("spki", unb64($("rTheirPub").value), { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]);
+    const m = enc.encode($("rMsg").value); if (m.length > 190) throw new Error("lang");
+    $("rOut").textContent = b64(await subtle.encrypt({ name: "RSA-OAEP" }, pk, m));
+  } catch (e) { $("rOut").innerHTML = e.message === "lang" ? '<span class="warn">Meldingen er for lang for RSA alene (maks ca. 190 byte). Derfor brukes RSA i praksis bare til å sende en AES-nøkkel.</span>' : '<span class="bad">Ugyldig offentlig nøkkel. Lim inn hele nøkkelen fra partneren.</span>'; }
+};
+$("rDec").onclick = async () => {
+  if (!rsaKeys) { $("rDecOut").innerHTML = '<span class="warn">Lag nøkkelparet ditt først (steg 1).</span>'; return; }
+  try { $("rDecOut").innerHTML = `<span class="ok">${esc(dec.decode(await subtle.decrypt({ name: "RSA-OAEP" }, rsaKeys.privateKey, unb64($("rCt").value))))}</span>`; }
+  catch (e) { $("rDecOut").innerHTML = '<span class="bad">Klarte ikke å dekryptere.</span> <span class="muted">Ble meldingen kryptert med DIN offentlige nøkkel? Har du laget nye nøkler siden?</span>'; }
+};
+
+/* ---------- Signature ---------- */
+let sigKeys = null;
+$("sGen").onclick = async () => {
+  sigKeys = await subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  $("sPub").value = b64(await subtle.exportKey("spki", sigKeys.publicKey));
+};
+$("sSign").onclick = async () => {
+  if (!sigKeys) await $("sGen").onclick();
+  $("sOut").textContent = b64(await subtle.sign({ name: "ECDSA", hash: "SHA-256" }, sigKeys.privateKey, enc.encode($("sMsg").value)));
+};
+$("vGo").onclick = async () => {
+  try {
+    const pk = await subtle.importKey("spki", unb64($("vPub").value), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+    const ok = await subtle.verify({ name: "ECDSA", hash: "SHA-256" }, pk, unb64($("vSig").value), enc.encode($("vMsg").value));
+    $("vOut").innerHTML = ok ? '<span class="ok">✓ Gyldig signatur</span>' : '<span class="bad">✗ Ugyldig signatur</span>';
+  } catch (e) { $("vOut").innerHTML = '<span class="bad">✗ Kunne ikke kontrollere</span> <span class="muted" style="font-size:14px">(sjekk nøkkel og signatur)</span>'; }
+};
+$("vLoadA").onclick = () => { $("vPub").value = DATA.pub; $("vMsg").value = DATA.mA; $("vSig").value = DATA.sigA; $("vOut").textContent = ""; };
+$("vLoadB").onclick = () => { $("vPub").value = DATA.pub; $("vMsg").value = DATA.mB; $("vSig").value = DATA.sigB; $("vOut").textContent = ""; };
+
+/* ---------- Password ---------- */
+const COMMON = ["123456","123456789","12345678","password","passord","qwerty","111111","123123","abc123","iloveyou","admin","welcome","sommer","vinter","fotball","minecraft","hemmelig","norge123","passord1","passord123","qwerty123","000000","1234567890","dragon","monkey"];
+function fmtTime(s) {
+  const u = [["år", 31557600], ["døgn", 86400], ["timer", 3600], ["minutter", 60], ["sekunder", 1]];
+  if (s < 1) return "under 1 sekund";
+  if (s > 31557600 * 1e12) return "> 1000 mrd. år";
+  for (const [n, v] of u) if (s >= v) { const x = s / v; return (x >= 1e6 ? x.toExponential(1).replace("e+", "·10^") : Math.round(x).toLocaleString("nb-NO")) + " " + n; }
+}
+function pwCalc() {
+  const p = $("pIn").value; let pool = 0;
+  if (/[a-zæøå]/.test(p)) pool += 29; if (/[A-ZÆØÅ]/.test(p)) pool += 29; if (/[0-9]/.test(p)) pool += 10; if (/[^a-zA-Z0-9æøåÆØÅ]/.test(p)) pool += 33;
+  const len = [...p].length, bits = len * Math.log2(pool || 1), secs = Math.pow(2, bits) / 2 / 1e10;
+  $("pLen").textContent = len; $("pPool").textContent = pool + " tegn";
+  $("pComb").textContent = bits ? "≈ 2^" + Math.round(bits) : "–"; $("pTime").textContent = p ? fmtTime(secs) : "–";
+  $("pMeter").style.width = Math.min(100, bits / 1.28) + "%";
+  const low = p.toLowerCase().replace(/[^a-zæøå0-9]/g, "");
+  const common = COMMON.some(c => low === c || (low.startsWith(c) && low.length - c.length <= 4));
+  $("pWarn").innerHTML = !p ? "" : common ? '<span class="bad">Advarsel: Dette ligner et svært vanlig passord. Det står på alle angriperes lister og knekkes nesten umiddelbart.</span>' : bits < 50 ? '<span class="warn">Kort passord. Gjør det lengre – lengde betyr mest.</span>' : bits < 80 ? '<span class="muted">Middels. En passordfrase på fire–fem ord er bedre.</span>' : '<span class="ok">Sterkt mot rå kraft – forutsatt at det er unikt og ikke har lekket.</span>';
+}
+$("pIn").oninput = pwCalc; pwCalc();
+
+/* ---------- Missions ---------- */
+const M = [
+  { t: "Cæsar med kjent nøkkel", m: "caesar", q: `Dekrypter med nøkkel 3:<div class="out big" style="margin-top:6px">${DATA.c1}</div>` },
+  { t: "Cæsar med ukjent nøkkel", m: "caesar", q: `Du vet ikke nøkkelen. Bruk rå kraft og skriv hele klarteksten:<div class="out" style="margin-top:6px">${DATA.c2}</div>` },
+  { t: "Frekvensanalyse", m: "freq", q: `En lengre tekst er kryptert med et substitusjonschiffer. Last den inn i modul 02 og knekk den. Hva er svaret i siste setning?` },
+  { t: "Vigenère", m: "vig", q: `Kodeordet er <span class="mono">IKM</span>. Hva er det siste ordet i meldingen?<div class="out" style="margin-top:6px">${DATA.c4}</div>` },
+  { t: "Er filen endret?", m: "hash", q: `Den offisielle SHA-256-summen for installasjonsteksten er<div class="out" style="margin-top:6px;font-size:12px">${DATA.official}</div>Hvilken av versjonene er ekte? Svar A, B eller C.<div class="out" style="margin-top:6px;font-size:13px">A: ${esc(DATA.files.A)}\nB: ${esc(DATA.files.B)}\nC: ${esc(DATA.files.C)}</div>` },
+  { t: "Ordbokangrep", m: "hash", q: `Et passord har lekket som en SHA-256-hash. Bruk ordbokangrepet i modul 04 (knappen «Last inn oppdrag 6»). Hvilket passord var det?` },
+  { t: "AES-pakken", m: "aes", q: `En AES-kryptert pakke ligger i modul 05 (knappen «Last inn oppdrag 7»). Passordet er Cæsar-kryptert med nøkkel 3: <span class="mono">HQLJPD</span>. Hva er kodeordet i meldingen?` },
+  { t: "Ekte eller falsk?", m: "sig", q: `Læreren har signert én av to meldinger om prøven. Kontroller begge i modul 08. Hvilken er ekte? Svar A eller B.` },
+  { t: "Diffie-Hellman", m: "dh", q: `p = 23 og g = 5. Du er Bob med hemmelig tall 15. Alice sender deg A = 8. Hva blir den felles hemmeligheten?` },
+  { t: "Sterkest passord", m: "pw", q: `Hvilket passord tar lengst tid å knekke med rå kraft? Svar A, B, C eller D.<div class="out" style="margin-top:6px">A: P@ss0rd!\nB: Tr0ll123\nC: hoppe-blå-kaffe-turnsko\nD: Qx7!kL</div>` },
+];
+function renderMissions() {
+  const st = store.get(); let done = 0;
+  $("mList").innerHTML = M.map((x, i) => {
+    const n = i + 1, ok = !!st[n]; if (ok) done++;
+    return `<div class="mission${ok ? " done" : ""}" id="m${n}"><h3><span>${n}. ${x.t}</span><span class="pts">${ok ? "✓ løst" : "1 poeng"}</span></h3>
+      <div>${x.q}</div>
+      <div class="row" style="margin-top:10px"><div class="col" style="min-width:160px"><label for="a${n}">Svar</label><input type="text" id="a${n}" autocomplete="off"></div>
+      <div><button class="btn" data-chk="${n}">Sjekk</button></div><div><button class="btn ghost" data-go2="${x.m}">Åpne verktøy</button></div></div>
+      <div class="status" id="s${n}" aria-live="polite">${ok ? '<span class="ok">Riktig – godt jobbet!</span>' : ""}</div></div>`;
+  }).join("");
+  $("score").textContent = `${done} / ${M.length} oppdrag`;
+  document.querySelectorAll("[data-chk]").forEach(b => b.onclick = () => check(+b.dataset.chk));
+  document.querySelectorAll("[data-go2]").forEach(b => b.onclick = () => show(b.dataset.go2));
+  document.querySelectorAll("#mList input").forEach(inp => inp.onkeydown = (e) => { if (e.key === "Enter") check(+inp.id.slice(1)); });
+}
+async function check(n) {
+  const v = $("a" + n).value; if (!v.trim()) return;
+  const ok = (await sha256(norm(v))) === HASHES[n];
+  if (ok) { const st = store.get(); st[n] = true; store.set(st); renderMissions(); }
+  else $("s" + n).innerHTML = '<span class="bad">Ikke riktig ennå – prøv igjen.</span>';
+}
+$("mReset").onclick = () => { store.set({}); renderMissions(); };
+renderMissions();
+
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (document.getElementById(h) && document.getElementById(h).tagName === "SECTION") show(h); });
+const start = (location.hash || "#start").slice(1);
+show(document.getElementById(start) ? start : "start");
+if (!subtle) document.querySelector("main").insertAdjacentHTML("afterbegin", '<div class="card bad">Web Crypto er ikke tilgjengelig. Åpne Kryptolab via https (for eksempel fra GitHub Pages) for at hashing, AES, RSA og signatur skal virke.</div>');
+</script>
+</body>
+</html>

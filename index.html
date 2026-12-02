@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasikkerhet – Vg1 IKM</title>
+<meta name="description" content="Presentasjoner, interaktive apper, oppgaver og NDLA-ressurser om datasikkerhet for Vg1 IT og medieproduksjon.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: et tydelig, praktisk kart for lærer og elever – rolig, ingen pynt.
+IDEA: et T-banekart. Fem temaer er stasjoner på én linje; appene er sidegrener.
+PICTURE: linjekartet i SVG, stort, øverst, med klikkbare stasjoner.
+COLOUR and TYPE: hvit grunn, linjefarger rød/blå/gul/grønn, svart tekst; natt #0e1116. Figtree 800 + Figtree.
+LAYOUT: kart øverst, deretter presentasjoner, apper, to-skjerm-guide, kompetansemål og ressurser.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f4);--muted:light-dark(#525a63,#a3acb6);--soft:light-dark(#f3f5f7,#171b21);--line:light-dark(#dfe3e8,#2a3038);
+--c1:#0a5cff;--c2:#e6261f;--c3:#ffb400;--c4:#00a05a;--c5:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Segoe UI",system-ui,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;gap:18px;align-items:center;padding:12px max(5vw,16px);overflow-x:auto}
+header.nav b{font-weight:800;white-space:nowrap;flex:none}
+header.nav a{flex:none;text-decoration:none;color:var(--muted);font-size:15px;white-space:nowrap;padding:8px 2px}
+header.nav a:hover{color:var(--ink)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px;font-weight:800}
+.lead{font-size:17px;color:var(--muted);max-width:68ch;margin:0}
+.map{margin-top:28px;background:var(--soft);border-radius:20px;padding:12px}
+.map svg{display:block;width:100%;height:auto}
+.map a:focus-visible circle{stroke:var(--ink);stroke-width:5}
+.st-label{font:800 17px Figtree,Arial,sans-serif;fill:var(--ink)}
+.st-sub{font:400 13px Figtree,Arial,sans-serif;fill:var(--muted)}
+.app-label{font:600 14px Figtree,Arial,sans-serif;fill:var(--ink)}
+.decks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:22px}
+.deck{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.deck .thumb{display:block;aspect-ratio:16/9;background:var(--soft);position:relative}
+.deck .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.deck .num{position:absolute;left:12px;top:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;border:4px solid #fff}
+.deck .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.deck h3{margin:0;font-size:20px;line-height:1.2}
+.deck p{margin:0;color:var(--muted);font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--muted)}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:22px}
+.app{border-radius:18px;padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:6px;color:#fff;min-height:190px}
+.app b{font-size:22px;font-weight:800}
+.app span{opacity:.92;font-size:15px}
+.app em{font-style:normal;margin-top:auto;font-size:13px;opacity:.85}
+.app:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:22px;counter-reset:s}
+.step{background:var(--soft);border-radius:18px;padding:18px 20px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:17px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font:600 13px Figtree,Arial,sans-serif;background:var(--bg)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+td.dots{white-space:nowrap}
+.d{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;margin:0 2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:20px}
+.links{list-style:none;padding:0;margin:8px 0 0}
+.links li{padding:9px 0;border-bottom:1px solid var(--line)}
+.links a{font-weight:600}
+.links small{display:block;color:var(--muted);font-size:13px}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.map circle.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{r:17}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <b>Datasikkerhet</b>
+  <a href="#presentasjoner">Presentasjoner</a><a href="#apper">Apper</a><a href="#presentere">Presentere</a><a href="#kompetansemal">Kompetansemål</a><a href="#ressurser">Ressurser</a>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h1>Datasikkerhet for Vg1 IT og medieproduksjon</h1>
+  <p class="lead">Fem presentasjoner, fire interaktive apper og lenker til NDLA – samlet på ett kart. Velg en stasjon for å starte.</p>
+  <div class="map" id="map" aria-label="Kart over temaer og apper"></div>
+</div></section>
+
+<section class="band" id="presentasjoner" style="background:var(--soft)"><div class="wrap">
+  <h2>Presentasjoner</h2>
+  <p class="lead">Vis dem i nettleseren med presentatørvisning, eller last ned PowerPoint-filen. Alle har talenotater, kompetansemål og lenker på lysbildene.</p>
+  <div class="decks" id="decks"></div>
+</div></section>
+
+<section class="band" id="apper"><div class="wrap">
+  <h2>Interaktive apper</h2>
+  <p class="lead">Laget til opplegget. Alt kjører i nettleseren, ingenting sendes noe sted, og fremgangen lagres bare lokalt hos eleven.</p>
+  <div class="apps" id="apps"></div>
+</div></section>
+
+<section class="band" id="presentere" style="background:var(--soft)"><div class="wrap">
+  <h2>Presenter med to skjermer – som i PowerPoint</h2>
+  <p class="lead">Presentasjonene bruker reveal.js. Presentatørvisningen viser notater, neste lysbilde og en tidtaker i et eget vindu på din skjerm, mens publikum ser lysbildet på skjerm 2.</p>
+  <div class="steps">
+    <div class="step"><h3>Utvid skjermen</h3><p>Koble til projektoren og velg <b>Utvid</b> med <kbd>Win</kbd> + <kbd>P</kbd>.</p></div>
+    <div class="step"><h3>Åpne presentatørvisning</h3><p>Åpne presentasjonen og trykk <b>Presentatørvisning</b> eller <kbd>S</kbd>. Tillat popup-vinduer første gang.</p></div>
+    <div class="step"><h3>Send lysbildene til skjerm 2</h3><p>Trykk <b>Vis på skjerm 2</b> i presentasjonsvinduet (Chrome og Edge). Ellers: dra vinduet dit og trykk <kbd>F</kbd>.</p></div>
+    <div class="step"><h3>Styr fra notatvinduet</h3><p>Bruk piltastene i notatvinduet. <kbd>B</kbd> gir svart skjerm, <kbd>O</kbd> gir oversikt.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="kompetansemal"><div class="wrap">
+  <h2>Kompetansemål</h2>
+  <p class="lead">Fra læreplanen for Vg1 informasjonsteknologi og medieproduksjon (IKM01-01). Prikkene viser hvilke presentasjoner som dekker målet.</p>
+  <div class="scroll"><table class="stack" id="goals"><thead><tr><th>Programfag</th><th>Kompetansemål</th><th>Presentasjon</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="ressurser" style="background:var(--soft)"><div class="wrap">
+  <h2>Ressurser</h2>
+  <div class="cols">
+    <div><h3>NDLA – Teknologiforståelse</h3><ul class="links" id="ndla"></ul></div>
+    <div><h3>Andre interaktive verktøy</h3><ul class="links" id="ext"></ul></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Laget for Vg1 IT og medieproduksjon. Presentasjonene bruker <a href="https://revealjs.com/">reveal.js</a> (MIT-lisens). Fakta er sjekket mot kildene som er oppgitt på lysbildene. Statistikk og trusselvurderinger oppdateres årlig – sjekk de nyeste kildene.</div></footer>
+
+<script>
+{
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const DECKS = [
+  { n: 1, c: "var(--c1)", slug: "1-kontoer-passord-sporing", t: "Kontoer, passord og sporing", d: "Svindel med KI, autentisering, nye passordråd, passnøkler, KIT-modellen og sporing på nett.", pptx: "Datasikkerhet 1 - Kontoer, passord og sporing.pptx", app: "kontosjekk", tags: ["Svindel", "Totrinn", "KIT", "Sporing"] },
+  { n: 2, c: "var(--c2)", slug: "2-skadelig-programvare", t: "Skadelig programvare", d: "Typer skadevare, smitteveier, statistikk og norske eksempler: Hydro, Østre Toten og Bremanger.", pptx: "Datasikkerhet 2 - Skadelig programvare.pptx", app: "angrepet", tags: ["Løsepengevirus", "Phishing", "Backup"] },
+  { n: 3, c: "var(--c3)", slug: "3-grunnprinsipper-risiko-sletting", t: "Grunnprinsipper, risiko og sletting", d: "NSMs grunnprinsipper, risikomatrise, sikker sletting, anmeldelse, aktører og personvern.", pptx: "Datasikkerhet 3 - Grunnprinsipper, risiko, sletting og organisasjoner.pptx", app: "risikolab", tags: ["NSM", "Risiko", "Sletting", "GDPR"] },
+  { n: 4, c: "var(--c4)", slug: "4-kryptering", t: "Kryptering", d: "Fra Cæsar til AES, RSA, HTTPS, hashing og post-kvantekryptografi.", pptx: "Datasikkerhet 4 - Kryptering.pptx", app: "kryptolab", tags: ["Symmetrisk", "Asymmetrisk", "HTTPS"] },
+  { n: 5, c: "var(--c5)", slug: "5-kryptering-ovinger", t: "Kryptering – praktiske øvinger", d: "Ni øvinger i Kryptolab med fasit i notatene, opplegg for 90 minutter og vurderingskriterier.", pptx: "Datasikkerhet 5 - Kryptering, praktiske øvinger.pptx", app: "kryptolab", tags: ["Øvinger", "Fasit", "Vurdering"] },
+];
+const APPS = {
+  kontosjekk: { t: "Kontosjekk", d: "Phishing-detektiv, vet/har/er, «Er dette totrinn?» og KIT-sortering.", c: "#4F46E5", deck: 1 },
+  angrepet: { t: "Angrepet!", d: "Hendelsesspill: skolen rammes av løsepengevirus. Pluss skadevare-quiz og backup-planlegger.", c: "#B91C1C", deck: 2 },
+  risikolab: { t: "Risikolab", d: "Egen risikomatrise, NSMs grunnprinsipper, sletting, behandlingsgrunnlag og «Hvem kontakter du?».", c: "#2F6B8A", deck: 3 },
+  kryptolab: { t: "Kryptolab", d: "Ni moduler fra Cæsar til RSA og signaturer, og ti oppdrag med automatisk retting.", c: "#0F766E", deck: "4–5" },
+};
+document.getElementById("decks").innerHTML = DECKS.map(k => `<article class="deck">
+  <a class="thumb" href="presentasjoner/${k.slug}/" aria-label="Åpne ${esc(k.t)}"><img src="presentasjoner/${k.slug}/lysbilder/01.jpg" alt="" loading="lazy" width="1600" height="900"><span class="num" style="background:${k.c}">${k.n}</span></a>
+  <div class="body"><h3>${esc(k.t)}</h3><p>${esc(k.d)}</p><div class="tags">${k.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+  <div class="acts"><a class="btn main" href="presentasjoner/${k.slug}/">Presenter</a><a class="btn" href="filer/${encodeURIComponent(k.pptx)}" download>PowerPoint</a><a class="btn" href="apper/${k.app}/">${esc(APPS[k.app].t)}</a></div></div></article>`).join("");
+document.getElementById("apps").innerHTML = Object.entries(APPS).map(([id, a]) => `<a class="app" href="apper/${id}/" style="background:${a.c}"><b>${esc(a.t)}</b><span>${esc(a.d)}</span><em>Hører til presentasjon ${a.deck}</em></a>`).join("");
+
+/* Kart */
+const map = () => {
+  const el = document.getElementById("map"), w = Math.max(320, el.clientWidth - 24), narrow = w < 700;
+  const H = narrow ? 640 : 360, SH = ["Kontoer og passord", "Skadevare", "Risiko og sletting", "Kryptering", "Øvinger"], cols = ["#0a5cff", "#e6261f", "#ffb400", "#00a05a", "#00a05a"];
+  let s = `<svg viewBox="0 0 ${w} ${H}" role="img" aria-label="Linjekart med fem presentasjoner og fire apper">`;
+  if (!narrow) {
+    const y = 140, x0 = 90, x1 = w - 90, step = (x1 - x0) / 4, xs = DECKS.map((_, i) => x0 + i * step);
+    for (let i = 0; i < 4; i++) s += `<line x1="${xs[i]}" y1="${y}" x2="${xs[i + 1]}" y2="${y}" stroke="${cols[i]}" stroke-width="12" stroke-linecap="round"/>`;
+    // app-grener
+    const br = [["kontosjekk", 0], ["angrepet", 1], ["risikolab", 2], ["kryptolab", 3.5]];
+    br.forEach(([id, i]) => { const x = x0 + i * step, c = APPS[id].c; s += `<path d="M${x} ${y} L${x} ${y + 90} L${x + 36} ${y + 126}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><a href="apper/${id}/"><circle cx="${x + 40}" cy="${y + 130}" r="9" fill="var(--bg)" stroke="${c}" stroke-width="5"/><text class="app-label" x="${x + 56}" y="${y + 135}">${esc(APPS[id].t)}</text></a>`; });
+    DECKS.forEach((k, i) => { const x = xs[i], an = i === 0 ? "start" : i === 4 ? "end" : "middle", tx = i === 0 ? x - 15 : i === 4 ? x + 15 : x;
+      s += `<a href="presentasjoner/${k.slug}/"><circle class="${i === 0 ? "pulse" : ""}" cx="${x}" cy="${y}" r="15" fill="var(--bg)" stroke="${cols[i]}" stroke-width="7"/><text class="st-label" x="${tx}" y="${y - 44}" text-anchor="${an}">${k.n}. ${esc(SH[i])}</text><text class="st-sub" x="${tx}" y="${y - 24}" text-anchor="${an}">${k.tags.slice(0, 2).join(" · ")}</text></a>`; });
+  } else {
+    const x = 40, y0 = 40, step = (H - 80) / 4;
+    for (let i = 0; i < 4; i++) s += `<line x1="${x}" y1="${y0 + i * step}" x2="${x}" y2="${y0 + (i + 1) * step}" stroke="${cols[i]}" stroke-width="10" stroke-linecap="round"/>`;
+    DECKS.forEach((k, i) => { const y = y0 + i * step, a = APPS[k.app];
+      s += `<a href="presentasjoner/${k.slug}/"><circle cx="${x}" cy="${y}" r="13" fill="var(--bg)" stroke="${cols[i]}" stroke-width="6"/><text class="st-label" x="${x + 28}" y="${y + 2}">${k.n}. ${esc(SH[i])}</text></a>`;
+      if (i !== 4) s += `<a href="apper/${k.app}/"><text class="app-label" x="${x + 28}" y="${y + 24}" fill="${a.c}">↳ ${esc(a.t)}</text></a>`; });
+  }
+  el.innerHTML = s + "</svg>";
+};
+const ro = new ResizeObserver(map); ro.observe(document.getElementById("map"));
+
+/* Kompetansemål */
+const G = [
+  ["Teknologiforståelse", "gjøre rede for hvordan internett fungerer, og hvordan det blir brukt til kommunikasjon og lagring", [4, 5]],
+  ["Teknologiforståelse", "utforske og beskrive digitale trusler, verdier og sårbarheter i samfunnet", [1, 2, 3, 4, 5]],
+  ["Teknologiforståelse", "gjøre rede for hvordan man behandler informasjon og personopplysninger i tråd med gjeldende regelverk", [1, 3]],
+  ["Teknologiforståelse", "vurdere, anbefale og kvalitetssikre tiltak som reduserer risiko for uønsket spredning av data", [1, 2, 3, 4, 5]],
+  ["Teknologiforståelse", "gjøre rede for hvordan hensynet til bærekraft påvirker anskaffelse, drift og avhending av utstyr og materiell", [3]],
+  ["Produksjon og historiefortelling", "utøve kildekritikk og etisk refleksjon og anvende relevante regelverk i egen produksjon", [1, 2]],
+  ["Produksjon og historiefortelling", "forstå hvordan teknologi og sikkerhet kan påvirke åpne og demokratiske prosesser og utøve etisk refleksjon knyttet til hvordan teknologi kan påvirke disse prosessene", [2, 4]],
+];
+document.querySelector("#goals tbody").innerHTML = G.map(([f, t, d]) => `<tr><td>${esc(f)}</td><td>«${esc(t)}»</td><td class="dots">${d.map(n => `<span class="d" style="background:${["#0a5cff", "#e6261f", "#c98a00", "#00a05a", "#00a05a"][n - 1]}" title="Presentasjon ${n}">${n}</span>`).join("")}</td></tr>`).join("");
+
+const N = "https://ndla.no/r/teknologiforstaelse-im-ikm-vg1/";
+const NDLA = [
+  ["Hvordan autentiserer vi oss?", "hvordan-autentiserer-vi-oss/c1dda89b6d", "Fagstoff · 1"], ["Oppgaver om autentisering", "oppgaver-om-autentisering/56ef1dc75c", "Oppgave · 1"],
+  ["Phishing – nettfisking", "phishing---nettfisking/7b385ab16f", "Fagstoff · 1 og 2"], ["Hvordan spores vi på nett?", "hvordan-spores-vi-pa-nett/65c1a779fb", "Fagstoff · 1"],
+  ["IT-sikkerhet", "it-sikkerhet/314670eaec", "Fagstoff · 2"], ["Gruppeoppgave om utpressing på nett", "gruppeoppgave-om-utpressing-pa-nett/9fb3abea08", "Oppgave · 2"],
+  ["Vurdere risiko", "vurdere-risiko/3ef5e8dda1", "Fagstoff · 3"], ["Oppgaver om risikovurdering", "oppgaver-om-risikovurdering/74e010ef5b", "Oppgave · 3"],
+  ["Sikker sletting", "sikker-sletting/52d69005a3", "Fagstoff · 3"], ["Personvernprinsippene", "personvernprinsippene/80da5a4576", "Fagstoff · 3"],
+  ["Kryptering", "kryptering/c26fa37af3", "Fagstoff · 4"], ["Krypteringslek", "krypteringslek/7ab7341df5", "Oppgave · 4 og 5"],
+];
+document.getElementById("ndla").innerHTML = NDLA.map(([t, u, s]) => `<li><a href="${N + u}">${esc(t)}</a><small>${esc(s)}</small></li>`).join("");
+const EXT = [
+  ["Du bestemmer (Datatilsynet og Udir)", "https://www.dubestemmer.no/", "Personvern, digitale spor og uønskede hendelser"],
+  ["Jigsaw Phishing Quiz", "https://phishingquiz.withgoogle.com/", "Ekte eller phishing? (engelsk)"],
+  ["Cover Your Tracks (EFF)", "https://coveryourtracks.eff.org/", "Hvor sporbar er nettleseren din?"],
+  ["Have I Been Pwned", "https://haveibeenpwned.com/", "Har e-posten din vært i en datalekkasje?"],
+  ["CyberChef (GCHQ)", "https://gchq.github.io/CyberChef/", "Koding, kryptering og hashing"],
+  ["CrypTool Online", "https://www.cryptool.org/en/cto/", "Chiffer og Enigma-simulator"],
+  ["PhotoRec", "https://www.cgsecurity.org/wiki/PhotoRec", "Gjenopprett «slettede» filer (praktisk øving)"],
+  ["NSMs grunnprinsipper for IKT-sikkerhet", "https://nsm.no/grunnprinsipper-ikt", "Fire kategorier, 21 prinsipper"],
+];
+document.getElementById("ext").innerHTML = EXT.map(([t, u, s]) => `<li><a href="${u}">${esc(t)}</a><small>${esc(s)}</small></li>`).join("");
+}
+</script>
+</body>
+</html>
